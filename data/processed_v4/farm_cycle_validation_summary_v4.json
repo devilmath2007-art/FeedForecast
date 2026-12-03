@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "checks": 25,
+  "protected_files": 273,
+  "farms": 30,
+  "products": 27,
+  "farm_product_combinations": 270,
+  "actual_event_combinations": 270,
+  "origins": 360,
+  "horizon": 7,
+  "result_rows": 136080,
+  "statistics_rows": 97200,
+  "max_aggregation_difference_kg": 1.8189894035458565e-12,
+  "future_mutation_checks": 3,
+  "exceptions": [
+    {
+      "policy": "주문일 2회 미만: A/B 예측 0",
+      "count": 0
+    },
+    {
+      "policy": "최근 주문 5회 미만: 확보한 주문 평균",
+      "count": 0
+    },
+    {
+      "policy": "B 소비 7~29일: 관측일 평균",
+      "count": 0
+    },
+    {
+      "policy": "B 소비 7일 미만: A 최근 주문량 대체",
+      "count": 0
+    },
+    {
+      "policy": "지연 예상일을 주기만큼 전진한 기준일/농가/상품",
+      "count": 0
+    },
+    {
+      "policy": "지나간 예정 주문 횟수(미래로 이월 수량 추가 없음)",
+      "count": 0
+    }
+  ]
+}

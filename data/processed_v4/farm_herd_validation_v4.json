@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "result_rows": 68040,
+  "coefficient_rows": 9,
+  "coefficient_models": 3,
+  "coefficient_training_rows_per_feed": 42870,
+  "coefficient_excluded_farm_feed_days": 2790,
+  "coefficient_evaluation_mutation": "PASS",
+  "future_features": [
+    {
+      "origin_date": "2025-11-20",
+      "status": "PASS",
+      "scope": "미래 주문 변조/미래 소비 삭제/미공개 두수 삭제/특징 완전 일치"
+    },
+    {
+      "origin_date": "2026-05-19",
+      "status": "PASS",
+      "scope": "미래 주문 변조/미래 소비 삭제/미공개 두수 삭제/특징 완전 일치"
+    },
+    {
+      "origin_date": "2026-11-14",
+      "status": "PASS",
+      "scope": "미래 주문 변조/미래 소비 삭제/미공개 두수 삭제/특징 완전 일치"
+    }
+  ],
+  "future_prediction_mutation": "PASS",
+  "max_future_feature_difference": 0.0,
+  "missing_herd_or_cycle_eval_decisions": 0,
+  "protected_files": 287,
+  "comparison_scope": "37-1 설명변수 확장의 고정 비교만 수행. 38단계/튜닝 미수행."
+}

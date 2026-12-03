@@ -1,0 +1,1584 @@
+{
+  "unit_tests": {
+    "stage41": 74,
+    "stage42": 35
+  },
+  "http_checks": 391,
+  "passed": 391,
+  "checks": [
+    {
+      "name": "stage41_unittest",
+      "status": "PASS"
+    },
+    {
+      "name": "stage42_unittest",
+      "status": "PASS"
+    },
+    {
+      "name": "/health",
+      "status": "PASS"
+    },
+    {
+      "name": "/openapi.json",
+      "status": "PASS"
+    },
+    {
+      "name": "/docs",
+      "status": "PASS"
+    },
+    {
+      "name": "/redoc",
+      "status": "PASS"
+    },
+    {
+      "name": "/api/v1/models/current",
+      "status": "PASS"
+    },
+    {
+      "name": "/api/v1/data/status",
+      "status": "PASS"
+    },
+    {
+      "name": "/api/v1/status",
+      "status": "PASS"
+    },
+    {
+      "name": "first_demand_success",
+      "status": "PASS"
+    },
+    {
+      "name": "warm_demand_success",
+      "status": "PASS"
+    },
+    {
+      "name": "warm_no_model_reload",
+      "status": "PASS"
+    },
+    {
+      "name": "demand_repeat_within_precision",
+      "status": "PASS"
+    },
+    {
+      "name": "first_full_partial",
+      "status": "PASS"
+    },
+    {
+      "name": "subsequent_full_partial",
+      "status": "PASS"
+    },
+    {
+      "name": "full_repeat_tables_within_precision",
+      "status": "PASS"
+    },
+    {
+      "name": "inventory/projection_success",
+      "status": "PASS"
+    },
+    {
+      "name": "inventory/projection_saved_reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "inventory/risk_success",
+      "status": "PASS"
+    },
+    {
+      "name": "inventory/risk_saved_reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase/recommendation_success",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase/recommendation_saved_reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "evaluation_MAE",
+      "status": "PASS"
+    },
+    {
+      "name": "WAPE_null",
+      "status": "PASS"
+    },
+    {
+      "name": "http_error_{'horizon_days': 9}",
+      "status": "PASS"
+    },
+    {
+      "name": "safe_error_{'horizon_days': 9}",
+      "status": "PASS"
+    },
+    {
+      "name": "http_error_{'forecast_base_date': '2026-11-20'}",
+      "status": "PASS"
+    },
+    {
+      "name": "safe_error_{'forecast_base_date': '2026-11-20'}",
+      "status": "PASS"
+    },
+    {
+      "name": "http_error_{'forecast_base_date': '2026-11-22'}",
+      "status": "PASS"
+    },
+    {
+      "name": "safe_error_{'forecast_base_date': '2026-11-22'}",
+      "status": "PASS"
+    },
+    {
+      "name": "http_error_{'business_id': 999999}",
+      "status": "PASS"
+    },
+    {
+      "name": "safe_error_{'business_id': 999999}",
+      "status": "PASS"
+    },
+    {
+      "name": "http_error_{'model_path': 'C:/arbitrary.joblib'}",
+      "status": "PASS"
+    },
+    {
+      "name": "safe_error_{'model_path': 'C:/arbitrary.joblib'}",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent_scope_1",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent_scope_2",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_farm_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_forecast_base_date",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_forecast_date",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_horizon_day",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_last_order_date",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_mean_order_interval_days",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_recent_5_mean_order_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_recent_7_mean_consumption_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_recent_30_mean_consumption_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_order_probability",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_predicted_order_occurs",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_conditional_quantity_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_predicted_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_model",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_model_version",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_model_training_to",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_farm_is_confirmed_order",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_forecast_base_date",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_forecast_date",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_horizon_day",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_model",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_model_version",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_model_training_to",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_is_confirmed_order",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_predicted_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_base_feed_code",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_product_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_model",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_model_version",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_model_training_to",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_forecast_base_date",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_predicted_weekly_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_forecast_from",
+      "status": "PASS"
+    },
+    {
+      "name": "forecast_weekly_forecast_to",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_lot_id",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_lot_number",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_manufactured_on",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_expires_on",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_quality_status",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_block_reason",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_quality_status_changed_at",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_created_at",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_updated_at",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_book_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_is_active",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_supply_status",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_safety_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_expired",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_quality_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_product_blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_available_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_unavailable_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_expired_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_quality_blocked_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "lot_expiring_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "available_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "available_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "available_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "available_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "available_livestock_type",
+      "status": "PASS"
+    },
+    {
+      "name": "available_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "available_package_weight_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_safety_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_supply_status",
+      "status": "PASS"
+    },
+    {
+      "name": "available_supply_block_reason",
+      "status": "PASS"
+    },
+    {
+      "name": "available_supply_status_changed_at",
+      "status": "PASS"
+    },
+    {
+      "name": "available_is_active",
+      "status": "PASS"
+    },
+    {
+      "name": "available_created_at",
+      "status": "PASS"
+    },
+    {
+      "name": "available_updated_at",
+      "status": "PASS"
+    },
+    {
+      "name": "available_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "available_book_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_available_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_unavailable_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_expired_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_quality_blocked_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "available_expiring_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_purchase_order_item_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_purchase_order_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_supplier_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_ordered_qty_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_expected_receipt_date",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_ordered_at",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_purchase_order_status",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_created_at",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_updated_at",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_supplier_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_received_to_base_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_remaining_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_overdue",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_receipts_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_order_item_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_order_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_ordered_qty_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_farm_id",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_ordered_at",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_expected_delivery_date",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_order_status",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_data_source",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_created_at",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_updated_at",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_shipped_to_base_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_remaining_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_overdue",
+      "status": "PASS"
+    },
+    {
+      "name": "pending_orders_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_analysis_date",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_previous_physical_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_previous_backlog_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_previous_net_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_incoming_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_recommended_incoming_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_expired_remaining_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_planned_demand_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_fulfilled_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_new_unmet_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_carry_unmet_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_physical_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_net_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_safety_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_below_safety",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_forecast_base_date",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_model_version",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_forecast_planned_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_confirmed_pending_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_scheduled_receipt_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_delayed_receipt_assumed_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "projection_future_order_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_current_available_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_safety_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_total_forecast_orders_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_total_planned_demand_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_scheduled_receipts_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_min_net_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_ending_net_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_ending_physical_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_first_safety_breach",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_first_shortage_date",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_shortage_days",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_max_shortage_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_unmet_at_due_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_ending_backlog_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_expiry_loss_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_inventory_risk",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_supply_restricted",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_data_status",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_product_final_protection_status",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_shortage_products",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_safety_breach_products",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_first_shortage_date",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_unmet_at_due_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_ending_backlog_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_expiry_loss_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_business_min_net_sum_of_product_min_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_scenario_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_scenario_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_scenario_shortage_products",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_scenario_safety_breach_products",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_scenario_first_shortage_date",
+      "status": "PASS"
+    },
+    {
+      "name": "risk_scenario_unmet_at_due_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_forecast_base_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_safety_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_selected_supplier_id",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_lead_time_days",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_earliest_receipt_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_target_receipt_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_safety_order_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_shortage_last_order_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_pure_required_7d_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_recommended_7d_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_final_recommended_qty_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_full_protection_calculable",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_reference_review_days",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_protection_days",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_additional_forecast_from",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_additional_forecast_to",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_order_multiple_status",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_execution_context",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_status",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_urgent",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_reference_protection_days",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_assumed_receipt_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_feasible_order_date",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_past_order_deadline",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation_normal_lead_can_prevent_first_shortage",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_supplier_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_supplier_id",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_lead_time_days",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_is_active_link",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_created_at",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_updated_at",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_business_id_supplier",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_supplier_name",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_is_active_supplier",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_business_id_product",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_is_active",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_supply_status",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_eligible",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_reference_multiple_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_operational_order_multiple_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_minimum_order_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_reference_review_days",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_operational_review_days",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_completed_receipt_details",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_mean_actual_lead_days",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_late_receipt_details",
+      "status": "PASS"
+    },
+    {
+      "name": "suppliers_calendar_basis",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_analysis_date",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_previous_physical_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_previous_backlog_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_previous_net_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_incoming_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_recommended_incoming_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_expired_remaining_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_planned_demand_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_fulfilled_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_new_unmet_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_carry_unmet_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_physical_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_net_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_safety_stock_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_below_safety",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_business_id",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_product_name",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_product_code",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_feed_type",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_feeding_stage",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_forecast_base_date",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_model_version",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_forecast_planned_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_confirmed_pending_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_scheduled_receipt_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_delayed_receipt_assumed_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_future_order_kg",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_projection_recommendation_assumption",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_rows",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_scenario",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_business_id_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_product_id",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_product_code_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_product_name_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_feed_type_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_feeding_stage_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_current_available_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_safety_stock_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_total_forecast_orders_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_total_planned_demand_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_scheduled_receipts_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_min_net_stock_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_ending_net_stock_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_ending_physical_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_first_safety_breach_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_first_shortage_date_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_shortage_days_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_max_shortage_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_unmet_at_due_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_ending_backlog_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_expiry_loss_kg_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_inventory_risk_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_supply_restricted_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_data_status_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_final_protection_status_before",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_business_id_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_product_code_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_product_name_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_feed_type_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_feeding_stage_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_current_available_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_safety_stock_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_total_forecast_orders_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_total_planned_demand_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_scheduled_receipts_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_min_net_stock_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_ending_net_stock_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_ending_physical_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_first_safety_breach_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_first_shortage_date_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_shortage_days_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_max_shortage_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_unmet_at_due_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_ending_backlog_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_expiry_loss_kg_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_inventory_risk_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_supply_restricted_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_data_status_after",
+      "status": "PASS"
+    },
+    {
+      "name": "purchase_before_after_final_protection_status_after",
+      "status": "PASS"
+    },
+    {
+      "name": "partial_final_quantity_null",
+      "status": "PASS"
+    },
+    {
+      "name": "date_rules",
+      "status": "PASS"
+    },
+    {
+      "name": "original_7day_total",
+      "status": "PASS"
+    },
+    {
+      "name": "owned_server_normal_shutdown",
+      "status": "PASS"
+    },
+    {
+      "name": "owned_server_port_closed",
+      "status": "PASS"
+    },
+    {
+      "name": "preservation",
+      "status": "PASS"
+    }
+  ],
+  "port": 8000,
+  "port_8000_occupied": false,
+  "actual_uvicorn_HTTP": true,
+  "server_shutdown": true,
+  "preservation": {
+    "files": 2431,
+    "changed": [],
+    "missing": [],
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "signature": "a6256be25ff048006f22d5d2d6b4b75befd2cb3ecb47c4b995f3b47990158aea",
+  "business_id": 3,
+  "product_id": 20,
+  "role": "classifier",
+  "rows": 120960,
+  "features": 21,
+  "elapsed_seconds": 2.031,
+  "sha256": "396dd5ed3078145d8fc862e5d7ba6ed8e30ae19022412ba86ca18ff048a6a602",
+  "file": "b3_p20_classifier.joblib",
+  "n_estimators": 100,
+  "max_depth": 12,
+  "min_samples_leaf": 5,
+  "random_state": 42,
+  "n_jobs": -1
+}

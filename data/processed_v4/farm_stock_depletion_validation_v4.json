@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "interpretation": "conditional proxy only; no absolute farmer stock/depletion claim",
+  "rows": 68040,
+  "relative_rows": 493020,
+  "combinations": 270,
+  "missing_initial": true,
+  "missing_actual_receipt_date": true,
+  "reported_profiles": 0,
+  "threshold_training_only": true,
+  "threshold_tuning": false,
+  "threshold_offsets_IQR": [
+    -0.5,
+    0.0,
+    0.5
+  ],
+  "within_one_training_IQR": 231,
+  "nominal_FDR_shift_count": 212,
+  "order_period_consumption_correlation": 0.9999999999786128,
+  "future_receipt_consumption_mutation": "PASS",
+  "future_receipts_in_forecast": "0 assumed; no actual future shipment/receipt used",
+  "absolute_depletion_date": "NOT_IDENTIFIABLE",
+  "protected_files": 309,
+  "elapsed_seconds": 105.75
+}

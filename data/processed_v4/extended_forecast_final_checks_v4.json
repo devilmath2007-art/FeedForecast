@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "extended_rf saved metrics independently recomputed",
+      "status": "PASS",
+      "groups": 108,
+      "rows": 272160
+    },
+    {
+      "test": "farm_herd saved metrics independently recomputed",
+      "status": "PASS",
+      "groups": 27,
+      "rows": 68040
+    },
+    {
+      "test": "feature importance row count / sums",
+      "status": "PASS",
+      "rows": 2052
+    },
+    {
+      "test": "extended_rf prior file hashes",
+      "status": "PASS",
+      "files": 287
+    },
+    {
+      "test": "farm_herd prior file hashes",
+      "status": "PASS",
+      "files": 287
+    }
+  ]
+}

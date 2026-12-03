@@ -1,0 +1,23 @@
+{
+  "status": "INVALID_INPUT",
+  "operation": "http_request",
+  "run_id": "5e5de94f267c4962bc90885ddada3703",
+  "data_id": null,
+  "forecast_base_date": null,
+  "forecast_start": null,
+  "forecast_end": null,
+  "model_name": null,
+  "model_version": null,
+  "training_to": null,
+  "data": {},
+  "unit": "kg",
+  "policies": {},
+  "warnings": [],
+  "missing": [],
+  "elapsed_seconds": 0.0,
+  "error": {
+    "code": "REQUEST_SCHEMA_INVALID",
+    "message": "요청 필드·자료형·날짜·지원 범위를 확인하세요.",
+    "details": {}
+  }
+}

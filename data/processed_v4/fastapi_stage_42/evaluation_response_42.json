@@ -1,0 +1,92 @@
+{
+  "status": "OK",
+  "operation": "evaluate_forecast",
+  "run_id": "275bd1d5892d4827aca9fafc0f092956",
+  "data": {
+    "overall": [
+      {
+        "model": "MODEL",
+        "scope": "product_macro_mean",
+        "MAE": 1.0,
+        "RMSE": 1.0,
+        "MAE_7days": 7.0,
+        "Bias": 1.0,
+        "WAPE": 25.0,
+        "evaluation_rows": 7,
+        "origins": 1,
+        "actual_evaluation_case_kg": 28.0,
+        "predicted_evaluation_case_kg": 35.0,
+        "actual_unique_target_kg": 28.0
+      },
+      {
+        "model": "MODEL",
+        "scope": "all_product_cases_micro",
+        "MAE": 1.0,
+        "RMSE": 1.0,
+        "MAE_7days": 7.0,
+        "Bias": 1.0,
+        "WAPE": 25.0,
+        "evaluation_rows": 7,
+        "origins": 1,
+        "actual_evaluation_case_kg": 28.0,
+        "predicted_evaluation_case_kg": 35.0,
+        "actual_unique_target_kg": 28.0
+      }
+    ],
+    "product": [
+      {
+        "model": "MODEL",
+        "business_id": 1,
+        "product_id": 1,
+        "MAE": 1.0,
+        "RMSE": 1.0,
+        "MAE_7days": 7.0,
+        "Bias": 1.0,
+        "WAPE": 25.0,
+        "evaluation_rows": 7,
+        "origins": 1,
+        "actual_evaluation_case_kg": 28.0,
+        "predicted_evaluation_case_kg": 35.0,
+        "actual_unique_target_kg": 28.0
+      }
+    ],
+    "business": [
+      {
+        "model": "MODEL",
+        "business_id": 1,
+        "scope": "sum_products_first",
+        "MAE": 1.0,
+        "RMSE": 1.0,
+        "MAE_7days": 7.0,
+        "Bias": 1.0,
+        "WAPE": 25.0,
+        "evaluation_rows": 7,
+        "origins": 1,
+        "actual_evaluation_case_kg": 28.0,
+        "predicted_evaluation_case_kg": 35.0,
+        "actual_unique_target_kg": 28.0
+      }
+    ],
+    "classification": []
+  },
+  "warnings": [],
+  "error": null,
+  "api_version": "v1",
+  "data_version": "V4",
+  "data_type": "SIMULATED",
+  "data_id": null,
+  "forecast_base_date": null,
+  "forecast_start": null,
+  "forecast_end": null,
+  "model_name": null,
+  "model_version": null,
+  "training_to": null,
+  "unit": "kg",
+  "policies": {
+    "actual_complete_through": "2020-01-08",
+    "actual_confirmed": true,
+    "automatic_retraining": false
+  },
+  "missing": [],
+  "elapsed_seconds": 0.0779999999795109
+}

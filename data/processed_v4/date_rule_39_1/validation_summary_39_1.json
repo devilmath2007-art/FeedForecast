@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": 54,
+  "failed": 0,
+  "protected_files": 758,
+  "allowed_modified_files": 2,
+  "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "training_to": "2026-11-20",
+  "forecast_base_date": "2026-11-21",
+  "prediction_seconds": 12.484,
+  "validation_seconds": 76.828,
+  "actual_oracle_validation": false,
+  "operational_fixtures_written": false
+}
