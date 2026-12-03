@@ -1,0 +1,13 @@
+{
+  "baseline_files": 3029,
+  "changed": [
+    "web/static/js/basic.js",
+    "web/static/js/inventory.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_added": [],
+  "new_tests": [
+    "tests/stage60_2/test_conditions.mjs"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/docs",
+      "status": 200
+    },
+    {
+      "path": "/redoc",
+      "status": 200
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M15",
+      "status": 200,
+      "run_id": "20261127T160036_1cf964b2",
+      "product_count": 27,
+      "metrics": {
+        "available_stock_kg": "261997.7299999999987",
+        "book_stock_kg": "261997.7299999999987",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "139000.00",
+        "overdue_receipts_kg": "28000.00",
+        "safety_breach_products": 14,
+        "shortage_products": 8,
+        "unmet_demand_kg": "28193.779097204320805",
+        "first_shortage_date": "2026-11-23",
+        "partial_purchase_kg": "44663.497239890555568",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "139000.00"
+      }
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M16&run_id=737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "run_id": "737573912aff4d9ab804d31b959db9cd",
+      "product_count": 27,
+      "metrics": {
+        "available_stock_kg": "261997.7299999999987",
+        "book_stock_kg": "261997.7299999999987",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "139000.00",
+        "overdue_receipts_kg": "28000.00",
+        "safety_breach_products": 14,
+        "shortage_products": 8,
+        "unmet_demand_kg": "28193.779097204320805",
+        "first_shortage_date": "2026-11-23",
+        "partial_purchase_kg": "44663.497239890555568",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "139000.00"
+      }
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M17&run_id=737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "run_id": "737573912aff4d9ab804d31b959db9cd",
+      "product_count": 27,
+      "metrics": {
+        "available_stock_kg": "261997.7299999999987",
+        "book_stock_kg": "261997.7299999999987",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "139000.00",
+        "overdue_receipts_kg": "28000.00",
+        "safety_breach_products": 14,
+        "shortage_products": 8,
+        "unmet_demand_kg": "28193.779097204320805",
+        "first_shortage_date": "2026-11-23",
+        "partial_purchase_kg": "44663.497239890555568",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "139000.00"
+      }
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M18&run_id=3ed6d5bcc6104eb2a6ae66ea047b7600&scenario=NO_FUTURE_RECEIPTS",
+      "status": 200,
+      "run_id": "3ed6d5bcc6104eb2a6ae66ea047b7600",
+      "product_count": 1,
+      "metrics": {
+        "available_stock_kg": "3063.1",
+        "book_stock_kg": "3063.1",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "0",
+        "overdue_receipts_kg": "0",
+        "safety_breach_products": 1,
+        "shortage_products": 0,
+        "unmet_demand_kg": "0.0",
+        "first_shortage_date": null,
+        "partial_purchase_kg": null,
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "0.0"
+      }
+    }
+  ],
+  "passed": true,
+  "analysis_executed": false,
+  "server_restarted": true
+}

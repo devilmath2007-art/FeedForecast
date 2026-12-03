@@ -1,0 +1,3 @@
+C:\PythonStudy\FeedForecast\tests\stage52\build_views.py:35: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  weekday=daily.assign(weekday=daily.date.dt.dayofweek)
+{"views": 10, "rows": {"monthly": 1647, "yearly": 162, "statistics": 27, "moving_average": 49302, "product_correlation": 216, "weekday": 189, "herd_monthly": 1800, "herd_mean": 30, "farm_statistics": 270, "regression_saved": 36}, "fit": false}

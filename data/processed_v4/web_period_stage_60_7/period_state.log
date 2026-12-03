@@ -1,0 +1,7 @@
+PASS version response after navigation cannot replace filters or trigger hidden refresh
+PASS table sorting retains applied version instead of draft version
+PASS period correlation sends both IDs, version and actual date window
+PASS valid period table remains READY when an interval graph lacks enough events
+{"passed":4,"tests":["version response after navigation cannot replace filters or trigger hidden refresh","table sorting retains applied version instead of draft version","period correlation sends both IDs, version and actual date window","valid period table remains READY when an interval graph lacks enough events"]}
+(node:45644) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "baseline_files": 2880,
+  "baseline_code_hashes": 186,
+  "changed": [
+    "feedforecast/web_result_store.py",
+    "tests/stage52/test_basic_web.py",
+    "web/catalog/basic_pages.json",
+    "web/catalog/datasets.json",
+    "web/catalog/research_pages.json",
+    "web/static/js/app.js",
+    "web/static/js/basic.js",
+    "web/static/js/history.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "method": "기존 파일 size/mtime_ns 대조, 비수정 코드·AGENTS SHA256 대조. 독립 복사 대상605개 파일은 원본/복사본 SHA256 대조. 대용량 프로젝트 전체 해시 재계산은 미수행."
+}

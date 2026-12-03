@@ -1,0 +1,19 @@
+{
+  "hwp_name": "기말 프로젝트 1차 데이터베이스 설계.hwp",
+  "hwp_sha256": "236549cbe0771852667b57b09ddd387524ac87722094efb71d7f09206aa69f67",
+  "extracted_text_sha256": "ab2cc799c4680d25de78ec158bb08889e5f7eb0cb7a2705b21dc1b46debe10d4",
+  "hwp_matches_text": true,
+  "table_count": 22,
+  "column_count": 160,
+  "error_message_design": {
+    "type": "VARCHAR2(1000 CHAR)",
+    "nn": false,
+    "design_line": 258
+  },
+  "error_message_runtime_schema": {
+    "type": "VARCHAR2(1000 CHAR)",
+    "nn": true
+  },
+  "sql_ddl_files": [],
+  "actual_Oracle_connection": false
+}

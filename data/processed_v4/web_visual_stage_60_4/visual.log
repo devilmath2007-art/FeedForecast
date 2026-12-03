@@ -1,0 +1,9 @@
+test_corrected_http_png_and_downloads (test_visual.VisualContracts.test_corrected_http_png_and_downloads) ... ok
+test_dashboard_m07_saved_scope_date_and_quantities_match (test_visual.VisualContracts.test_dashboard_m07_saved_scope_date_and_quantities_match) ... ok
+test_five_corrected_files_source_and_registry (test_visual.VisualContracts.test_five_corrected_files_source_and_registry) ... ok
+test_glossary_only_four_contextual_definitions_changed (test_visual.VisualContracts.test_glossary_only_four_contextual_definitions_changed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.630s
+
+OK

@@ -1,0 +1,11 @@
+{
+  "run_id": "forecast_20261127T141216_f78d56de",
+  "archive_directory": "C:\\PythonStudy\\FeedForecast\\data\\processed_v4\\future_demand_runs_v4\\tsrfh_20261121_20261127T140107_d8c80dd7\\2026-11-21\\forecast_20261127T141216_f78d56de",
+  "model_version": "tsrfh_20261121_20261127T140107_d8c80dd7",
+  "forecast_base_date": "2026-11-21",
+  "forecast_from": "2026-11-22",
+  "forecast_to": "2026-11-28",
+  "total_predicted_kg": 282674.0718345081,
+  "is_confirmed_order": false,
+  "inventory_analysis_performed": false
+}

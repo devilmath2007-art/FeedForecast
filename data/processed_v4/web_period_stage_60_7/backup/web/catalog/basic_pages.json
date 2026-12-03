@@ -1,0 +1,215 @@
+[
+  {
+    "menu_id": "M02",
+    "checklist_ids": [
+      "A002",
+      "A003"
+    ],
+    "title": "데이터 현황 및 V2·V3·V4 구축 과정",
+    "purpose": "데이터 버전·품질·상품 분할과 수량 보존의 근거를 확인합니다.",
+    "interpretation": "V4 현재 표와 V3 비교·원본 설명을 별도 자료로 표시합니다. 빈 표는 누락이 아니라 승인된 미입력 상태일 수 있습니다.",
+    "limitations": "새 DB 검증/재구축은 실행하지 않습니다. 원본 설명과 현재 V4 수량을 혼용하지 않습니다.",
+    "term_ids": [
+      "PK",
+      "FK",
+      "allocation",
+      "feeding-stage",
+      "package-weight",
+      "confirmed-order",
+      "simulated",
+      "NULL"
+    ],
+    "datasets": [
+      "basic_table_summary",
+      "basic_v3_summary",
+      "basic_mapping",
+      "basic_quantity_comparison",
+      "basic_supplier_policy",
+      "basic_coefficients"
+    ],
+    "documents": [
+      "basic_doc_01",
+      "basic_doc_02",
+      "basic_doc_03",
+      "basic_doc_04",
+      "basic_doc_05"
+    ],
+    "graphs": [],
+    "execution": "신규 분석 실행 탭에서 현재 화면 개별 실행 또는 선택 항목 일괄 실행이 가능합니다. 무학습 관측 집계만 수행하고 새 실행ID로 저장합니다. 기존 회귀 재적합은 제외합니다."
+  },
+  {
+    "menu_id": "M03",
+    "checklist_ids": [
+      "A004",
+      "A005"
+    ],
+    "title": "일별·월별·연도별 기초 통계",
+    "purpose": "확정 주문의 일별·월별·연도별 분포와 합계를 확인합니다.",
+    "interpretation": "월/연은 기존 일별 수요를 달력 단위로 합산했습니다. 첫·마지막 달과 해는 부분 기간입니다.",
+    "limitations": "저장 월·연 표의 날짜 필터는 버킷 시작일 기준입니다. 임의 기간 재집계는 신규 실행에서 관측기간을 지정하며 결과는 별도 이력으로 저장합니다.",
+    "term_ids": [
+      "confirmed-order",
+      "aggregation",
+      "calendar-year",
+      "partial-period",
+      "zero-demand",
+      "kg"
+    ],
+    "datasets": [
+      "basic_daily",
+      "basic_monthly",
+      "basic_yearly"
+    ],
+    "documents": [
+      "basic_doc_07"
+    ],
+    "graphs": [],
+    "execution": "신규 분석 실행 탭에서 현재 화면 개별 실행 또는 선택 항목 일괄 실행이 가능합니다. 무학습 관측 집계만 수행하고 새 실행ID로 저장합니다. 기존 회귀 재적합은 제외합니다."
+  },
+  {
+    "menu_id": "M04",
+    "checklist_ids": [
+      "A006"
+    ],
+    "title": "평균·분산·표준편차·변동계수",
+    "purpose": "상품별 평균·분산·표준편차·변동계수와 무주문일을 비교합니다.",
+    "interpretation": "표본 분산/표준편차는 ddof=1, CV는 std/mean×100입니다. 기존05 로그와 비교할 수 있습니다.",
+    "limitations": "전체 기간 기술통계이며 예측 성능이 아닙니다. 평균0의 CV와 표본 부족의 분산/std는 NULL입니다.",
+    "term_ids": [
+      "mean",
+      "variance",
+      "std",
+      "CV",
+      "median",
+      "sample-size",
+      "zero-demand",
+      "NULL"
+    ],
+    "datasets": [
+      "basic_statistics"
+    ],
+    "documents": [
+      "basic_doc_08"
+    ],
+    "graphs": [],
+    "execution": "신규 분석 실행 탭에서 현재 화면 개별 실행 또는 선택 항목 일괄 실행이 가능합니다. 무학습 관측 집계만 수행하고 새 실행ID로 저장합니다. 기존 회귀 재적합은 제외합니다."
+  },
+  {
+    "menu_id": "M05",
+    "checklist_ids": [
+      "A007"
+    ],
+    "title": "상관관계 및 이동평균",
+    "purpose": "상품쌍 상관·산점도와 MA7/MA14/MA30을 확인합니다.",
+    "interpretation": "상관표는 같은 사업자의 전체 기간 상품쌍을 양방향으로 제공합니다. 새 산점도는 실제 짝지어진 일별 수요, 이동평균은 상품별 과거 관측 창입니다.",
+    "limitations": "상관은 인과관계가 아닙니다. 초기 이동평균의 필요한 관측 부족은 NULL입니다. 정적 그림은 현재 필터를 반영하지 않습니다.",
+    "term_ids": [
+      "correlation",
+      "scatter",
+      "MA7",
+      "MA14",
+      "MA30",
+      "rolling-window",
+      "causality",
+      "paired-observation",
+      "NULL"
+    ],
+    "datasets": [
+      "basic_moving_average",
+      "basic_product_correlation"
+    ],
+    "documents": [
+      "basic_doc_15"
+    ],
+    "graphs": [
+      "basic_graph_01",
+      "basic_graph_02",
+      "basic_graph_03",
+      "basic_graph_04",
+      "basic_graph_05",
+      "basic_graph_06",
+      "basic_graph_07",
+      "basic_graph_08",
+      "basic_graph_09",
+      "basic_graph_26",
+      "basic_graph_27"
+    ],
+    "execution": "신규 분석 실행 탭에서 현재 화면 개별 실행 또는 선택 항목 일괄 실행이 가능합니다. 무학습 관측 집계만 수행하고 새 실행ID로 저장합니다. 기존 회귀 재적합은 제외합니다."
+  },
+  {
+    "menu_id": "M06",
+    "checklist_ids": [
+      "A008",
+      "A009",
+      "A010",
+      "A011"
+    ],
+    "title": "농가별 사육 두수·성장 단계·주문 주기·소비량·회귀",
+    "purpose": "농가별 두수·단계·주문 주기·소비량·회귀 연구를 확인합니다.",
+    "interpretation": "동일 날짜 주문은 하나의 일별 사건입니다. 원본 월별 두수는 농가 코드를 연결하고 원본월·1421일 이동 기준일·이용가능일을 함께 표시합니다.",
+    "limitations": "기존09 회귀는 전체 기간 설명용 저장 로그이며 재적합하지 않았습니다. 높은 R²는 미래 예측/인과 보장이 아닙니다. 37-1 학습기간 전용 계수와 구분합니다.",
+    "term_ids": [
+      "herd",
+      "feeding-stage",
+      "farm-code",
+      "source-month",
+      "date-shift",
+      "as-of",
+      "cycle",
+      "order-quantity",
+      "consumption",
+      "regression",
+      "R2",
+      "coefficient",
+      "intercept",
+      "interaction",
+      "residual",
+      "relative-difference",
+      "cycle-quantity",
+      "weekday",
+      "causality",
+      "simulated"
+    ],
+    "datasets": [
+      "basic_farm_statistics",
+      "basic_herd_monthly",
+      "basic_herd_mean",
+      "basic_weekday",
+      "basic_regression_saved",
+      "basic_trained_coefficients",
+      "supplement56_herd",
+      "supplement56_profiles",
+      "supplement56_availability",
+      "supplement56_training"
+    ],
+    "documents": [
+      "basic_doc_06",
+      "basic_doc_09",
+      "basic_doc_10",
+      "basic_doc_11",
+      "basic_doc_12",
+      "basic_doc_13",
+      "basic_doc_14"
+    ],
+    "graphs": [
+      "basic_graph_10",
+      "basic_graph_11",
+      "basic_graph_12",
+      "basic_graph_13",
+      "basic_graph_14",
+      "basic_graph_15",
+      "basic_graph_16",
+      "basic_graph_17",
+      "basic_graph_18",
+      "basic_graph_19",
+      "basic_graph_20",
+      "basic_graph_21",
+      "basic_graph_22",
+      "basic_graph_23",
+      "basic_graph_24",
+      "basic_graph_25",
+      "basic_graph_28"
+    ],
+    "execution": "신규 분석 실행 탭에서 현재 화면 개별 실행 또는 선택 항목 일괄 실행이 가능합니다. 무학습 관측 집계만 수행하고 새 실행ID로 저장합니다. 기존 회귀 재적합은 제외합니다."
+  }
+]

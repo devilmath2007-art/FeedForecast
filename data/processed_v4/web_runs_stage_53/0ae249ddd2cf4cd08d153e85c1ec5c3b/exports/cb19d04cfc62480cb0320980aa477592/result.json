@@ -1,0 +1,68 @@
+{
+  "status": "OK",
+  "operation": "web_descriptive_analysis",
+  "run_id": "cb19d04cfc62480cb0320980aa477592",
+  "data_id": "f10423f28111e3a595e115815ceb0f2ddc47d721d1f09c7ad72acd139740c33f",
+  "forecast_base_date": "2026-11-21",
+  "forecast_start": null,
+  "forecast_end": null,
+  "model_name": null,
+  "model_version": null,
+  "training_to": null,
+  "data": {
+    "statistics": [
+      {
+        "business_id": 1,
+        "product_id": 1,
+        "days": 21,
+        "mean_kg": 34.44523809523809,
+        "variance_kg2": 7476.019236190476,
+        "std_kg": 86.46397652311902,
+        "total_kg": 723.3499999999999,
+        "median_kg": 0.0,
+        "cv_percent": 251.01866413015824
+      }
+    ],
+    "farm_summary": [
+      {
+        "business_id": 1,
+        "farm_id": 1,
+        "product_id": 1,
+        "order_days": 3,
+        "qty_mean_kg": 241.11666666666667,
+        "order_total_kg": 723.35,
+        "interval_mean": 9.0,
+        "interval_std": 0.0,
+        "interval_median": 9.0,
+        "interval_min": 9.0,
+        "interval_max": 9.0,
+        "consumption_total_kg": 564.63,
+        "consumption_days": 21,
+        "daily_consumption_mean_kg": 26.887142857142855
+      }
+    ],
+    "herd_monthly": []
+  },
+  "unit": "kg",
+  "policies": {
+    "automatic_training": false,
+    "observed_from": "2026-11-01",
+    "observed_to": "2026-11-21",
+    "regression_refit": false,
+    "variance_ddof": 1,
+    "herd_availability": "다음 원본월 시작일+1421일 가정; 참고 관측표",
+    "web_scope": {
+      "business_id": "1",
+      "product_id": "1",
+      "farm_id": "1",
+      "forecast_base_date": "2026-11-21",
+      "date_from": "2026-11-01",
+      "date_to": "2026-11-21",
+      "is_partial": true
+    }
+  },
+  "warnings": [],
+  "missing": [],
+  "elapsed_seconds": 0.0,
+  "error": null
+}

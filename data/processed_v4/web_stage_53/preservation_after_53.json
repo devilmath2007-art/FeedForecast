@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "baseline_files": 2680,
+  "changed": [
+    "AGENTS.md",
+    "api/main.py",
+    "api/web_routes.py",
+    "feedforecast/web_result_store.py",
+    "tests/stage52/test_basic_web.py",
+    "web/catalog/basic_pages.json",
+    "web/catalog/menus.json",
+    "web/glossary/terms_ko.json",
+    "web/templates/layout.html",
+    "web/static/js/app.js",
+    "web/static/js/basic.js",
+    "web/static/js/components/common.js",
+    "web/static/js/components/glossary.js",
+    "web/static/js/components/graph.js",
+    "web/static/js/components/table.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "method": "모든 기존 파일 크기·mtime_ns 및 비수정 기존 코드 SHA256 대조. 대용량 원본·연구모델 전체 내용 재해시는 하지 않음. 운영 입력/모델 해시는 실행 검증에서 확인."
+}

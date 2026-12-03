@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "models": 16,
+  "rows_per_model": 68040,
+  "origins": 360,
+  "products": 27,
+  "checks": 1011,
+  "failed": 0,
+  "old_files_preserved": 526,
+  "graphs": 14,
+  "bootstrap_reused_statistics": 4,
+  "bootstrap_new_statistics": 5,
+  "trained_models": 0,
+  "operating_settings_changed": false,
+  "operating_proposal": "TWO_STAGE_RF_HARD pending user review and operational/input/version validation",
+  "elapsed_seconds": 13.625,
+  "final_audit_checks": 24,
+  "upper_group_checks": 432
+}

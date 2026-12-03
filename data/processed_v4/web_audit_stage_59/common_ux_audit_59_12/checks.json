@@ -1,0 +1,46 @@
+{
+  "terms": 165,
+  "unique_ids": true,
+  "required_text_fields": true,
+  "context_specific_formulas": [
+    {
+      "term_id": "safety-stock",
+      "formula": "화면 개수 = BASE에서 first_safety_breach가 있는 상품 수",
+      "project_usage": "7일 예상 재고와 상품별 기준 비교"
+    },
+    {
+      "term_id": "shortage",
+      "formula": "상품 수 = BASE에서 inventory_risk가 부족인 상품 수",
+      "project_usage": "저장된 BASE 위험 결과"
+    },
+    {
+      "term_id": "unmet-demand",
+      "formula": "화면 합계 = BASE 상품별 unmet_at_due_kg 합",
+      "project_usage": "미충족 수요 위험 요약"
+    },
+    {
+      "term_id": "partial",
+      "formula": "화면 합계 = BASE의 recommended_7d_kg 합",
+      "project_usage": "40-3 부분 발주 검토"
+    }
+  ],
+  "browser": {
+    "dictionary_MAE_results": 2,
+    "NO_FUTURE_RECEIPTS_safety_products": 25,
+    "safety_help_formula_mentions_BASE": true,
+    "keyboard_tooltip_visible": true,
+    "keyboard_dialog_opened": true,
+    "footer_reuses_same_text": true,
+    "dictionary_reuses_same_text": true,
+    "graph_zoom": "125%",
+    "svg_background": "#ffffff",
+    "svg_text_color": "#213a56",
+    "gallery_total": 153,
+    "initial_previews": 12,
+    "typed_search_results": 1,
+    "original_download_sha256_match": true,
+    "gallery_link_menu": "M09",
+    "console_errors": 0
+  },
+  "browser_automation_note": "fill+Tab did not commit gallery change in this tool path; sequential keyboard input+Tab succeeded. Not counted as product defect."
+}

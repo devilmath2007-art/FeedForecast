@@ -1,0 +1,552 @@
+{
+  "checks": [
+    {
+      "path": "/web-api/execution/runs/737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.2092167999362573
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M15&run_id=legacy",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.2846478000283241
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M15&run_id=737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.2683901999844238
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M16&run_id=legacy",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.17001660005189478
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M16&run_id=737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.12538939993828535
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M17&run_id=legacy",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1845575999468565
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M17&run_id=737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1546199000440538
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M18&run_id=legacy",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.21247539995238185
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M18&run_id=737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.14396739995572716
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M18",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.16600209998432547
+    },
+    {
+      "path": "/web-api/inventory/view?menu_id=M18&scenario=NO_FUTURE_RECEIPTS",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.18718849995639175
+    },
+    {
+      "path": "/web-api/table/inventory54_01?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.01817500009201467
+    },
+    {
+      "path": "/web-api/table/inventory54_02?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.021153799956664443
+    },
+    {
+      "path": "/web-api/table/inventory54_03?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.33779309992678463
+    },
+    {
+      "path": "/web-api/table/inventory54_04?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03979319997597486
+    },
+    {
+      "path": "/web-api/graph/inventory54_05",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.033962400048039854
+    },
+    {
+      "path": "/web-api/graph/inventory54_06",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.045521500054746866
+    },
+    {
+      "path": "/web-api/graph/inventory54_07",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.021432399982586503
+    },
+    {
+      "path": "/web-api/table/inventory54_08?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.025710599962621927
+    },
+    {
+      "path": "/web-api/document/inventory54_09",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03040369995869696
+    },
+    {
+      "path": "/web-api/graph/inventory54_10",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02003730006981641
+    },
+    {
+      "path": "/web-api/graph/inventory54_11",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02070539991836995
+    },
+    {
+      "path": "/web-api/graph/inventory54_12",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02633860008791089
+    },
+    {
+      "path": "/web-api/graph/inventory54_13",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.022245200001634657
+    },
+    {
+      "path": "/web-api/table/inventory54_14?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.025248700054362416
+    },
+    {
+      "path": "/web-api/table/inventory54_15?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027951400028541684
+    },
+    {
+      "path": "/web-api/document/inventory54_16",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.01906079996842891
+    },
+    {
+      "path": "/web-api/graph/inventory54_17",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.020401400048285723
+    },
+    {
+      "path": "/web-api/table/inventory54_18?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02106249995995313
+    },
+    {
+      "path": "/web-api/table/inventory54_19?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.015335200005210936
+    },
+    {
+      "path": "/web-api/document/inventory54_20",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.01973659999202937
+    },
+    {
+      "path": "/web-api/table/inventory54_21?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.020712399971671402
+    },
+    {
+      "path": "/web-api/table/inventory54_22?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0230169000569731
+    },
+    {
+      "path": "/web-api/graph/inventory54_23",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0230329999467358
+    },
+    {
+      "path": "/web-api/graph/inventory54_24",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.026094299973919988
+    },
+    {
+      "path": "/web-api/table/inventory54_25?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0392066000495106
+    },
+    {
+      "path": "/web-api/table/inventory54_26?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.10244669998064637
+    },
+    {
+      "path": "/web-api/graph/inventory54_27",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02433080004993826
+    },
+    {
+      "path": "/web-api/table/inventory54_28?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.023427399923093617
+    },
+    {
+      "path": "/web-api/graph/inventory54_29",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02023430005647242
+    },
+    {
+      "path": "/web-api/table/inventory54_30?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02502249996177852
+    },
+    {
+      "path": "/web-api/table/inventory54_31?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.023365900036878884
+    },
+    {
+      "path": "/web-api/table/inventory54_32?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.024897800059989095
+    },
+    {
+      "path": "/web-api/table/inventory54_33?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.025813000043854117
+    },
+    {
+      "path": "/web-api/table/inventory54_34?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02173080004286021
+    },
+    {
+      "path": "/web-api/table/inventory54_35?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.022316400078125298
+    },
+    {
+      "path": "/web-api/table/inventory54_36?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.10849939996842295
+    },
+    {
+      "path": "/web-api/table/inventory54_37?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02819490002002567
+    },
+    {
+      "path": "/web-api/document/inventory54_38",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.022603899938985705
+    },
+    {
+      "path": "/web-api/document/inventory54_39",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.019827799987979233
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.05043860001023859
+    },
+    {
+      "path": "/web-api/inventory/view?run_id=3ed6d5bcc6104eb2a6ae66ea047b7600",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.10138410003855824
+    },
+    {
+      "path": "/web-api/inventory/view?run_id=3ed6d5bcc6104eb2a6ae66ea047b7600&scenario=SUM_INDEPENDENT",
+      "status": 404,
+      "expected": 404,
+      "seconds": 0.05914480006322265
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 202,
+      "expected": 202,
+      "seconds": 0.0356364999897778
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 409,
+      "expected": 409,
+      "seconds": 0.00704499997664243
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027362599968910217
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.010608799988403916
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.01345590001437813
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1721605999628082
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.005475700017996132
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.477290999959223
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.25584450003225356
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.6388040001038462
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.574745999998413
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.2269732999848202
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.49006540002301335
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.33415469992905855
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.37146860000211746
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.3891620000358671
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031824099947698414
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.005735000013373792
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.040405399980954826
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.5469046999933198
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.23643629997968674
+    },
+    {
+      "path": "/web-api/execution/runs/6eeb6260b1644c488f34e36e8a8d5f0b",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.032760399975813925
+    }
+  ],
+  "full_run_id": "737573912aff4d9ab804d31b959db9cd",
+  "full_seconds": 103.46433630003594,
+  "full_stages": [
+    {
+      "operation": "inventory",
+      "status": "WARNING",
+      "elapsed_seconds": 13.843999999924563
+    },
+    {
+      "operation": "inventory_risk",
+      "status": "WARNING",
+      "elapsed_seconds": 2.062000000034459
+    },
+    {
+      "operation": "purchase",
+      "status": "PARTIAL",
+      "elapsed_seconds": 10.952999999979511
+    }
+  ],
+  "full_prediction_executed": false,
+  "partial_run_id": "3ed6d5bcc6104eb2a6ae66ea047b7600",
+  "partial_seconds": 35.092219799989834,
+  "partial_prediction_executed": false,
+  "failure_run_id": "6eeb6260b1644c488f34e36e8a8d5f0b",
+  "tables_compared": [
+    {
+      "role": "inventory_lot_balance",
+      "rows": 8475,
+      "passed": true
+    },
+    {
+      "role": "inventory_available",
+      "rows": 27,
+      "passed": true
+    },
+    {
+      "role": "inventory_expected_receipts",
+      "rows": 18,
+      "passed": true
+    },
+    {
+      "role": "inventory_pending_shipments",
+      "rows": 33,
+      "passed": true
+    },
+    {
+      "role": "inventory_daily",
+      "rows": 1323,
+      "passed": true
+    },
+    {
+      "role": "inventory_expiry",
+      "rows": 0,
+      "passed": true
+    },
+    {
+      "role": "inventory_shipping_conversion",
+      "rows": 1890,
+      "passed": true
+    },
+    {
+      "role": "risk_product",
+      "rows": 189,
+      "passed": true
+    },
+    {
+      "role": "risk_business",
+      "rows": 21,
+      "passed": true
+    },
+    {
+      "role": "risk_scenarios",
+      "rows": 7,
+      "passed": true
+    },
+    {
+      "role": "purchase_recommendations",
+      "rows": 189,
+      "passed": true
+    },
+    {
+      "role": "purchase_candidates",
+      "rows": 54,
+      "passed": true
+    },
+    {
+      "role": "purchase_projection_with_recommendation",
+      "rows": 1323,
+      "passed": true
+    },
+    {
+      "role": "purchase_comparison",
+      "rows": 189,
+      "passed": true
+    }
+  ],
+  "old_pointer_unchanged": true,
+  "completed_result_preserved": true
+}

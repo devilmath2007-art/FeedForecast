@@ -1,0 +1,185 @@
+{
+  "launch": "run_api.py",
+  "base_url": "http://127.0.0.1:8000",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.07376830000430346
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/config",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009603100013919175
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/dashboard",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.04453069996088743
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/table/forecast_weekly?page_size=20",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.024404000025242567
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/download/forecast_weekly?business_id=2",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01847270003054291
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/graph/business_forecast_png",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.028694000095129013
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.014482100028544664
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/status",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 12.473914199974388
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/data/status",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 1.8510215999558568
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/current",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.18698200001381338
+    },
+    {
+      "method": "GET",
+      "path": "/docs",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.02000350004527718
+    },
+    {
+      "method": "GET",
+      "path": "/redoc",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.014974000048823655
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "http": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.044033900019712746
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/forecast/demand",
+      "http": 422,
+      "expected": 422,
+      "passed": true,
+      "seconds": 0.007546300068497658
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/inventory/projection",
+      "http": 422,
+      "expected": 422,
+      "passed": true,
+      "seconds": 0.023996500065550208
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/inventory/risk",
+      "http": 422,
+      "expected": 422,
+      "passed": true,
+      "seconds": 0.0018071000231429935
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/purchase/recommendation",
+      "http": 422,
+      "expected": 422,
+      "passed": true,
+      "seconds": 0.004162999917753041
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analysis/run",
+      "http": 422,
+      "expected": 422,
+      "passed": true,
+      "seconds": 0.0020082000410184264
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/evaluation/forecast",
+      "http": 422,
+      "expected": 422,
+      "passed": true,
+      "seconds": 0.024084299919195473
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/table/unknown",
+      "http": 404,
+      "expected": 404,
+      "passed": true,
+      "seconds": 0.017277300008572638
+    },
+    {
+      "method": "GET",
+      "path": "/web-api/graph/unknown",
+      "http": 404,
+      "expected": 404,
+      "passed": true,
+      "seconds": 0.013985199970193207
+    },
+    {
+      "method": "GET",
+      "path": "/static/%2e%2e/%2e%2e/AGENTS.md",
+      "http": 404,
+      "expected": 404,
+      "passed": true,
+      "seconds": 0.015166299999691546
+    }
+  ],
+  "passed": 22,
+  "analysis_success_requests_sent": 0,
+  "training_requests_sent": 0
+}

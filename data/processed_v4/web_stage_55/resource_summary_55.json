@@ -1,0 +1,27 @@
+{
+  "pages": 10,
+  "new_registered": 263,
+  "csv": 122,
+  "documents": 29,
+  "graphs_new": 112,
+  "gallery_graphs": 153,
+  "archive_runs": 6,
+  "models": [
+    "Historical Mean",
+    "MA7",
+    "MA14",
+    "MA30",
+    "Random Forest",
+    "Farm Cycle A",
+    "Farm Cycle B",
+    "RF-0",
+    "RF-A",
+    "RF-B",
+    "RF-C",
+    "Farm Cycle C",
+    "TWO_STAGE_RF_HARD",
+    "TWO_STAGE_RF_EXPECTED",
+    "HYBRID_FARM_CYCLE_RF",
+    "RELATIVE_STOCK_THRESHOLD_PROXY"
+  ]
+}

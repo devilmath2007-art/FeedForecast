@@ -1,0 +1,98 @@
+{
+  "csv_checks": [
+    {
+      "id": "research55_065",
+      "rows": 5,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_066",
+      "rows": 18,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_067",
+      "rows": 3,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_070",
+      "rows": 5,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_071",
+      "rows": 9,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_072",
+      "rows": 40,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_076",
+      "rows": 263,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_077",
+      "rows": 5,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_078",
+      "rows": 66,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_097",
+      "rows": 8,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_098",
+      "rows": 16,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_099",
+      "rows": 20,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_100",
+      "rows": 20,
+      "raw_csv_match": true
+    },
+    {
+      "id": "research55_101",
+      "rows": 45,
+      "raw_csv_match": true
+    }
+  ],
+  "id_filter_error": {
+    "integer_ui_total": 0,
+    "original_decimal_text_total": 1,
+    "source_row": {
+      "scope": "product",
+      "arm": "A",
+      "business_id": "1.0",
+      "product_id": "1.0",
+      "rows": "28",
+      "origins": "4",
+      "MAE": "12.485385514642784",
+      "RMSE": "20.811347121904824",
+      "MAE_7days": "52.69031017789496",
+      "Bias": "1.8170015840346372",
+      "WAPE": "2.9910872016427277",
+      "origin_date": null
+    }
+  },
+  "actual_prediction_match": {
+    "rows": 7,
+    "plot_points": 7,
+    "model": "TWO_STAGE_RF_HARD",
+    "origin": "2025-11-20"
+  }
+}

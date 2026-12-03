@@ -1,0 +1,15 @@
+{
+  "baseline_files": 3043,
+  "changed": [
+    "feedforecast/web_research.py",
+    "data/processed_v4/web_audit_stage_59/web_audit_report_59.md"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_added": [],
+  "new_tests": [
+    "tests/stage60_3/test_ids.py"
+  ],
+  "original_audit_prefix_sha256": "d790db3357d0d7d1ddfe4550798ff31cc70837f1302f5ae8cb17c116e8b9d513",
+  "original_audit_prefix_preserved": true
+}

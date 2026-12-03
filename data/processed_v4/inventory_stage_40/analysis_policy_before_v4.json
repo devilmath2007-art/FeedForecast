@@ -1,0 +1,14 @@
+{
+  "hypotheses": null,
+  "comment": "사전 수치 가설 없음. 결과는 사후 해석으로 보고한다.",
+  "primary": "DESIGN_MAX",
+  "comparisons": [
+    "SUM_INDEPENDENT",
+    "SUM_EMPIRICAL_DELIVERY"
+  ],
+  "expiry": "expires_on 당일 포함; FEFO는 분석 가정",
+  "overdue_receipts": "기본 반영 제외; 별도 가정 시나리오만 다음날 회수",
+  "overdue_shipments": "기본 다음날 처리 가정; 미일정 별도 시나리오",
+  "incoming_unknown_life": "7일 분석에서 가용 가정; 신규 제조/만료일 생성 안 함",
+  "review": "원본 5일은 모의 참고값; 현재 운영 정책으로 확정하지 않음"
+}

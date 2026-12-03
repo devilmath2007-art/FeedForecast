@@ -1,0 +1,39 @@
+test_changed_uncertified_input_rejected (test_execution.ContractTests.test_changed_uncertified_input_rejected) ... ok
+test_future_observations_do_not_change_model_inputs (test_execution.ContractTests.test_future_observations_do_not_change_model_inputs) ... ok
+test_get_no_execution (test_execution.ContractTests.test_get_no_execution) ... ok
+test_openapi_unchanged (test_execution.ContractTests.test_openapi_unchanged) ... ok
+test_origin_protection (test_execution.ContractTests.test_origin_protection) ... ok
+test_schema (test_execution.ContractTests.test_schema) ... ok
+test_scope_and_horizon (test_execution.ContractTests.test_scope_and_horizon) ... ok
+test_submission_http_accepted (test_execution.ContractTests.test_submission_http_accepted) ... ok
+test_duplicate_and_live_elapsed (test_execution.JobTests.test_duplicate_and_live_elapsed) ... ok
+test_error_preserves_previous (test_execution.JobTests.test_error_preserves_previous) ... web job failed b0f8ac63891f4a16a9df99630f150d0f
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 94, in _run
+    result=r.require(r.service.forecast_demand(bundle,as_of=scope['forecast_base_date']))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage53\test_execution.py", line 105, in <lambda>
+    self.resources.service.forecast_demand=lambda *a,**kw:(_ for _ in ()).throw(ValueError('시험 오류'))
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage53\test_execution.py", line 105, in <genexpr>
+    self.resources.service.forecast_demand=lambda *a,**kw:(_ for _ in ()).throw(ValueError('시험 오류'))
+ValueError: 시험 오류
+ok
+test_inrun_data_change (test_execution.JobTests.test_inrun_data_change) ... web job failed d48e4872ce5c4e91b74b1e6583044954
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 100, in _run
+    if self.signatures()!=evidence['source_hashes']:raise WebDataError('실행 중 자료 변경 감지. 결과를 완료로 등록하지 않았습니다.',409)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+feedforecast.web_result_store.WebDataError: 실행 중 자료 변경 감지. 결과를 완료로 등록하지 않았습니다.
+ok
+test_integrity (test_execution.JobTests.test_integrity) ... ok
+test_interrupted_recovery (test_execution.JobTests.test_interrupted_recovery) ... ok
+test_partial_sums_and_immutable (test_execution.JobTests.test_partial_sums_and_immutable) ... ok
+test_path_rejected (test_execution.JobTests.test_path_rejected) ... ok
+test_project_move_blocks_original_path (test_execution.JobTests.test_project_move_blocks_original_path) ... ok
+test_reopen_and_moved_root (test_execution.JobTests.test_reopen_and_moved_root) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 63.745s
+
+OK

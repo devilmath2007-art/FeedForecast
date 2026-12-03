@@ -1,0 +1,156 @@
+[{"name": "data_missing", "health_200": true, "http": 503, "expected": 503, "passed": true}, {"name": "wrong_project_root", "health_200": true, "http": 503, "expected": 503, "passed": true}, {"name": "metadata_missing", "health_200": true, "http": 503, "expected": 503, "passed": true}, {"name": "model_file_missing", "health_200": true, "http": 503, "expected": 503, "passed": true}, {"name": "wrong_model_version", "health_200": true, "http": 503, "expected": 503, "passed": true}, {"name": "wrong_request_date", "health_200": true, "http": 409, "expected": 409, "passed": true}, {"name": "unsupported_product", "health_200": true, "http": 404, "expected": 404, "passed": true}]
+unhandled request failure
+Traceback (most recent call last):
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 1839, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 2894, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 1865, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 1328, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\routes.py", line 36, in status
+    d=data_status(r);info=r.require(r.service.get_model_info());m=info.data['metadata']
+      ^^^^^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\routes.py", line 18, in data_status
+    b=r.bundle();resolved=r.require(r.service.resolve_forecast_base_date(b));d=resolved.data
+      ^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\dependencies.py", line 30, in bundle
+    signature=tuple((str(p),hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\dependencies.py", line 30, in <genexpr>
+    signature=tuple((str(p),hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths)
+                                           ^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\FeedForecast_Standalone_Test_43\\FeedForecast Portable Copy\\.verification\\faults_lxwqwskp\\no_files\\businesses.csv'
+unhandled request failure
+Traceback (most recent call last):
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 1839, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 2894, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 1865, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 1328, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\routes.py", line 36, in status
+    d=data_status(r);info=r.require(r.service.get_model_info());m=info.data['metadata']
+      ^^^^^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\routes.py", line 18, in data_status
+    b=r.bundle();resolved=r.require(r.service.resolve_forecast_base_date(b));d=resolved.data
+      ^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\api\dependencies.py", line 27, in bundle
+    paths=[settings.data_dir/(name+'.csv') for name in schema(settings)]
+                                                       ^^^^^^^^^^^^^^^^
+  File "C:\FeedForecast_Standalone_Test_43\FeedForecast Portable Copy\feedforecast\data_loader.py", line 9, in schema
+    def schema(settings=None):return json.loads((settings or Settings()).schema_path.read_text(encoding='utf-8'))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\.conda\envs\condamin\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\FeedForecast_Standalone_Test_43\\FeedForecast Portable Copy\\.verification\\faults_lxwqwskp\\no_files\\etl\\oracle_v3_schema.json'
+analysis failure run=64dc80b73d814288826959d5bb7f9b32 operation=get_model_info error={'code': 'MODEL_NOT_FOUND', 'message': '모델 버전 메타데이터 없음', 'details': {'version': 'tsrfh_20261120_20261127T150105_ffd792f4'}}
+analysis failure run=cf8d03867b9a4b4299a4d1de9ce153b0 operation=get_model_info error={'code': 'MODEL_INTEGRITY_FAILED', 'message': 'C:\\FeedForecast_Standalone_Test_43\\FeedForecast Portable Copy\\.verification\\faults_lxwqwskp\\models\\tsrfh_20261120_20261127T150105_ffd792f4\\b1_p1_classifier.joblib', 'details': {}}
+analysis failure run=aebebcebb1384314b2891c3e4ce2f953 operation=get_model_info error={'code': 'MODEL_NOT_FOUND', 'message': '모델 버전 메타데이터 없음', 'details': {'version': 'NONEXISTENT'}}
+analysis failure run=16218697e5334bc1b7551216c61b091e operation=forecast_demand error={'code': 'MODEL_DATE_RULE_VIOLATION', 'message': 'training_from <= training_to < forecast_base_date 필요', 'details': {}}
+analysis failure run=c3a1be927b834f08b230c35e163e34b4 operation=http_request error={'code': 'PRODUCT_NOT_FOUND', 'message': '상품 없음', 'details': {}}

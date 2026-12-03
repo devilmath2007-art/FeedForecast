@@ -1,0 +1,25 @@
+{
+  "baseline_files": 2998,
+  "changed": [
+    "api/web_research_routes.py",
+    "api/web_routes.py",
+    "feedforecast/basic_web_analysis.py",
+    "feedforecast/web_research.py",
+    "feedforecast/web_result_store.py",
+    "web/static/js/app.js",
+    "web/static/js/basic.js",
+    "web/static/js/execution.js",
+    "web/static/js/history.js",
+    "web/static/js/inventory.js",
+    "web/static/js/research.js",
+    "web/static/js/components/common.js",
+    "web/static/js/components/table.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_added": [],
+  "new_tests": [
+    "tests/stage60_1/test_empty.py",
+    "tests/stage60_1/test_query_state.mjs"
+  ]
+}

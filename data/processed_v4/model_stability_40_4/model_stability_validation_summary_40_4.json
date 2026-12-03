@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": 75,
+  "failed": 0,
+  "protected_files": 2003,
+  "product_rows": 27972,
+  "farm_rows": 279720,
+  "new_models": 162,
+  "operating_models_changed": false,
+  "monthly_prediction_fits": 0,
+  "additional_independent_check_seconds": 5.016
+}

@@ -1,0 +1,16 @@
+﻿dataset,rows,compared_columns,max_absolute_numeric_difference,absolute_tolerance_kg,exact_dates_and_states,status
+forecast_farm,1890,22,9.094947017729282e-13,1e-07,True,PASS
+forecast_product,189,15,9.094947017729282e-13,1e-07,True,PASS
+forecast_weekly,27,13,3.637978807091713e-12,1e-07,True,PASS
+inventory_lots,8475,28,0.0,1e-07,True,PASS
+inventory_available,27,21,0.0,1e-07,True,PASS
+pending_receipts,18,15,0.0,1e-07,True,PASS
+pending_shipments,33,15,0.0,1e-07,True,PASS
+all_7_scenario_projection,1323,29,7.275957614183426e-12,1e-07,True,PASS
+product_risk,189,26,7.275957614183426e-12,1e-07,True,PASS
+scenario_comparison,7,7,7.275957614183426e-12,1e-07,True,PASS
+recommendations,189,30,3.637978807091713e-12,1e-07,True,PASS
+supplier_candidates,54,26,0.0,1e-07,True,PASS
+recommendation_effect_projection,1323,30,7.275957614183426e-12,1e-07,True,PASS
+business_risk,21,9,1.0913936421275139e-11,1e-07,True,PASS
+recommendation_before_after,189,50,7.275957614183426e-12,1e-07,True,PASS

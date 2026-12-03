@@ -1,0 +1,122 @@
+[
+  {
+    "name": "OpenAPI original 10-route contract unchanged",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /health",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /api/v1/data/status",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /api/v1/models/current",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /api/v1/status",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/forecast/demand",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/inventory/projection",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/inventory/risk",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/purchase/recommendation",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/analysis/run",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST evaluation input guard",
+    "status": "PASS"
+  },
+  {
+    "name": "documentation /docs",
+    "status": "PASS"
+  },
+  {
+    "name": "documentation /redoc",
+    "status": "PASS"
+  },
+  {
+    "name": "period table CSV rows same",
+    "status": "PASS"
+  },
+  {
+    "name": "partial month observed days and kg",
+    "status": "PASS"
+  },
+  {
+    "name": "saved forecast inventory risk purchase base M15",
+    "status": "PASS",
+    "data_version": "V4",
+    "forecast_base_date": "2026-11-21",
+    "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+    "source_run_id": "forecast_20261127T150809_457c7484",
+    "prediction_executed": false
+  },
+  {
+    "name": "saved forecast inventory risk purchase base M16",
+    "status": "PASS",
+    "data_version": "V4",
+    "forecast_base_date": "2026-11-21",
+    "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+    "source_run_id": "forecast_20261127T150809_457c7484",
+    "prediction_executed": false
+  },
+  {
+    "name": "saved forecast inventory risk purchase base M17",
+    "status": "PASS",
+    "data_version": "V4",
+    "forecast_base_date": "2026-11-21",
+    "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+    "source_run_id": "forecast_20261127T150809_457c7484",
+    "prediction_executed": false
+  },
+  {
+    "name": "prior approved real forecast input identity exact",
+    "status": "PASS"
+  },
+  {
+    "name": "data version dates remain separate",
+    "status": "PASS"
+  },
+  {
+    "name": "new demand completion DOES NOT extend inventory closure",
+    "status": "PASS",
+    "error": {
+      "code": "FORECAST_BASE_MISMATCH",
+      "message": "39-1 최신 예측과 재고 공통 완료 기준일/모델이 일치해야 합니다.",
+      "details": {}
+    },
+    "forecast_base": "2026-11-23",
+    "inventory_complete_through": "2026-11-21"
+  },
+  {
+    "name": "read checks created no analysis runs",
+    "status": "PASS"
+  },
+  {
+    "name": "actual period graph points equal table/CSV quantities",
+    "status": "PASS",
+    "points": 2
+  },
+  {
+    "name": "five U06 originals/corrections and source metric hashes preserved",
+    "status": "PASS",
+    "figures": 5
+  }
+]

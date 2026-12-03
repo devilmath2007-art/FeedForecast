@@ -1,0 +1,5 @@
+﻿oracle_column,oracle_type,source,conversion,validation
+forecast_id,NUMBER(19),Oracle IDENTITY,자동생성/반환값 바인딩,"UK(run_id,forecast_date), FK/7일연속/비음수; 실제 Oracle 실행 없음"
+run_id,NUMBER(19),상품별 forecast_runs INSERT 반환 PK,자동생성/반환값 바인딩,"UK(run_id,forecast_date), FK/7일연속/비음수; 실제 Oracle 실행 없음"
+forecast_date,DATE,product.forecast_date,"YYYY-MM-DD, base+1..7","UK(run_id,forecast_date), FK/7일연속/비음수; 실제 Oracle 실행 없음"
+predicted_demand_kg,"NUMBER(12,2)",product.predicted_kg,농가 합산 후 HALF_UP2자리. 원 예측 유지,"UK(run_id,forecast_date), FK/7일연속/비음수; 실제 Oracle 실행 없음"

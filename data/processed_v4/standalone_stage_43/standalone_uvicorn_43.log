@@ -1,0 +1,22 @@
+INFO:     Started server process [36660]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8122 (Press CTRL+C to quit)
+INFO:     127.0.0.1:8129 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8131 - "POST /api/v1/analysis/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8144 - "POST /api/v1/analysis/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8147 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8148 - "GET /api/v1/data/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8149 - "GET /api/v1/models/current HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8150 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8151 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8152 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8153 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8154 - "POST /api/v1/inventory/projection HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8160 - "POST /api/v1/inventory/risk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8164 - "POST /api/v1/purchase/recommendation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8165 - "POST /api/v1/evaluation/forecast HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [36660]

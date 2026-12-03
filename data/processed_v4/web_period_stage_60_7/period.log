@@ -1,0 +1,15 @@
+test_01_common_window_null_and_sample_variance (test_period.PeriodTests.test_01_common_window_null_and_sample_variance) ... ok
+test_02_dashboard_past_and_future_are_separate (test_period.PeriodTests.test_02_dashboard_past_and_future_are_separate) ... ok
+test_03_versions_and_filtered_overview (test_period.PeriodTests.test_03_versions_and_filtered_overview) ... ok
+test_04_partial_month_year_table_plot_csv_equal (test_period.PeriodTests.test_04_partial_month_year_table_plot_csv_equal) ... ok
+test_05_selected_statistics_match_daily_and_metric_units (test_period.PeriodTests.test_05_selected_statistics_match_daily_and_metric_units) ... ok
+test_06_period_correlation_and_prior_ma (test_period.PeriodTests.test_06_period_correlation_and_prior_ma) ... ok
+test_07_farm_period_isolated_events_consumption (test_period.PeriodTests.test_07_farm_period_isolated_events_consumption) ... ok
+test_08_importance_graph_uses_same_filtered_saved_rows (test_period.PeriodTests.test_08_importance_graph_uses_same_filtered_saved_rows) ... ok
+test_09_names_preserve_original_identifiers (test_period.PeriodTests.test_09_names_preserve_original_identifiers) ... ok
+test_10_zero_cv_null_consumption_and_same_day_events (test_period.PeriodTests.test_10_zero_cv_null_consumption_and_same_day_events) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 20.213s
+
+OK

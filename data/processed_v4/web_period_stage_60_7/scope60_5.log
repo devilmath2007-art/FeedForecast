@@ -1,0 +1,8 @@
+PASS U13 importing applied compound scope preserves string identifiers and never submits
+PASS U13 invalid ownership and missing applied result cannot overwrite valid execution scope
+PASS U13 importing all scope clears previous partial selection
+PASS U04 duplicate submit while disconnected does not POST
+PASS U13 research import requires a supported model and preserves an explicit origin, without training
+{"passed":5,"tests":["U13 importing applied compound scope preserves string identifiers and never submits","U13 invalid ownership and missing applied result cannot overwrite valid execution scope","U13 importing all scope clears previous partial selection","U04 duplicate submit while disconnected does not POST","U13 research import requires a supported model and preserves an explicit origin, without training"]}
+(node:46676) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

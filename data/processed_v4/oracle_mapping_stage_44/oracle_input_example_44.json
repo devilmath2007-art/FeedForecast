@@ -1,0 +1,401 @@
+{
+  "contract_status": "PROPOSAL_NOT_ACCEPTED_BY_CURRENT_HTTP_API",
+  "contract_version": "proposal44-v1",
+  "data_version": "V4",
+  "data_type": "SIMULATED",
+  "sample_only": true,
+  "analysis_ready": false,
+  "omitted_history": true,
+  "reason": "실제 V4 일부 행 발췌. 전체 과거이력/초기원장/연속소비가 빠져 분석 실행용 아님",
+  "snapshot_ref": "EXAMPLE_REFERENCE_NOT_DB_COLUMN",
+  "model_ref": {
+    "model_name": "TWO_STAGE_RF_HARD",
+    "version": "tsrfh_20261120_20261127T150105_ffd792f4"
+  },
+  "scope": {
+    "business_ids": [
+      "1"
+    ],
+    "authorization_verified": false
+  },
+  "metadata": {
+    "coverage": {
+      "orders": {
+        "complete_from": "2021-11-22",
+        "complete_through": "2026-11-21",
+        "incomplete_dates": []
+      },
+      "consumption": {
+        "complete_from": "2021-11-22",
+        "complete_through": "2026-11-21",
+        "incomplete_dates": []
+      }
+    },
+    "inventory_coverage": {
+      "complete_through": "2026-11-21",
+      "evidence": "인증V4 22CSV 전체 해시와 생성범위",
+      "status_snapshot_assumption": true
+    },
+    "data_policy": {
+      "order_sources": [
+        "SIMULATED"
+      ],
+      "consumption_sources": [
+        "SIMULATED"
+      ]
+    },
+    "evidence": {
+      "kind": "CERTIFIED_V4_FULL_SIMULATION"
+    },
+    "reference_policy": {
+      "multiple_by_base_feed": {
+        "P001": 1000.0,
+        "P002": 2000.0,
+        "P003": 2000.0
+      },
+      "review_days": 5,
+      "operationally_approved": false
+    }
+  },
+  "example_coverage_is_full_source_not_this_sample": true,
+  "tables": {
+    "businesses": [
+      {
+        "business_id": "1",
+        "business_number": "0000000001",
+        "business_name": "가상 사료 유통업체 1",
+        "contact_number": null,
+        "address": null,
+        "is_active": "Y",
+        "created_at": null,
+        "updated_at": null
+      }
+    ],
+    "products": [
+      {
+        "product_id": "1",
+        "business_id": "1",
+        "product_code": "P001-G",
+        "product_name": "육성기용 볏짚",
+        "livestock_type": "한우",
+        "feeding_stage": "GROWING",
+        "package_weight_kg": "20.00",
+        "safety_stock_kg": "579.89",
+        "supply_status": "AVAILABLE",
+        "supply_block_reason": null,
+        "supply_status_changed_at": "2021-11-22T00:00:00",
+        "is_active": "Y",
+        "created_at": null,
+        "updated_at": null
+      }
+    ],
+    "farms": [
+      {
+        "farm_id": "1",
+        "business_id": "1",
+        "farm_name": "가상 농가 F001",
+        "contact_number": null,
+        "address": null,
+        "delivery_lead_days": null,
+        "is_active": "Y",
+        "created_at": null,
+        "updated_at": null
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "87",
+        "farm_id": "1",
+        "ordered_at": "2021-11-28T00:00:00",
+        "expected_delivery_date": "2021-11-29",
+        "order_status": "CONFIRMED",
+        "data_source": "SIMULATED",
+        "created_at": null,
+        "updated_at": null
+      }
+    ],
+    "order_items": [
+      {
+        "order_item_id": "259",
+        "order_id": "87",
+        "product_id": "1",
+        "ordered_qty_kg": "212.32"
+      }
+    ],
+    "farm_daily_consumptions": [
+      {
+        "consumption_id": "1",
+        "farm_id": "1",
+        "product_id": "1",
+        "usage_date": "2021-11-22",
+        "consumed_kg": "28.75",
+        "data_source": "SIMULATED",
+        "created_at": null
+      },
+      {
+        "consumption_id": "10",
+        "farm_id": "1",
+        "product_id": "1",
+        "usage_date": "2021-11-23",
+        "consumed_kg": "30.87",
+        "data_source": "SIMULATED",
+        "created_at": null
+      }
+    ],
+    "lots": [
+      {
+        "lot_id": "1",
+        "product_id": "1",
+        "lot_number": "L0000001-G",
+        "manufactured_on": null,
+        "expires_on": "2022-11-22",
+        "quality_status": "AVAILABLE",
+        "block_reason": null,
+        "quality_status_changed_at": "2021-11-22T00:00:00",
+        "created_at": null,
+        "updated_at": null
+      }
+    ],
+    "stock_movements": [
+      {
+        "movement_id": "292",
+        "lot_id": "1",
+        "quantity_delta_kg": "-212.32",
+        "idempotency_key": "V4:98:G",
+        "reason": null,
+        "occurred_at": "2021-11-29T00:00:00"
+      }
+    ],
+    "supplier_products": [],
+    "suppliers": [],
+    "purchase_order_items": [],
+    "purchase_orders": [],
+    "receipt_items": [],
+    "receipts": [],
+    "shipment_items": [
+      {
+        "shipment_item_id": "259",
+        "shipment_id": "87",
+        "order_item_id": "259",
+        "lot_id": "1",
+        "shipped_qty_kg": "212.32",
+        "movement_id": "292"
+      }
+    ],
+    "shipments": [
+      {
+        "shipment_id": "87",
+        "shipment_status": "CONFIRMED",
+        "shipped_at": "2021-11-29T00:00:00",
+        "created_at": null,
+        "updated_at": null
+      }
+    ]
+  },
+  "numeric_encoding": "십진문자열; 향후 수신 adapter 필요",
+  "timestamp_convention_proposed": "Asia/Seoul local ISO, Oracle TIMESTAMP(6) 무시간대",
+  "current_HTTP_request": {
+    "method": "POST",
+    "endpoint": "/api/v1/analysis/run",
+    "body": {
+      "business_id": 1,
+      "horizon_days": 7,
+      "detail": "product"
+    }
+  },
+  "full_source_structure": {
+    "businesses": {
+      "columns": [
+        "business_id",
+        "business_number",
+        "business_name",
+        "contact_number",
+        "address",
+        "is_active",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 3
+    },
+    "products": {
+      "columns": [
+        "product_id",
+        "business_id",
+        "product_code",
+        "product_name",
+        "livestock_type",
+        "feeding_stage",
+        "package_weight_kg",
+        "safety_stock_kg",
+        "supply_status",
+        "supply_block_reason",
+        "supply_status_changed_at",
+        "is_active",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 27
+    },
+    "farms": {
+      "columns": [
+        "farm_id",
+        "business_id",
+        "farm_name",
+        "contact_number",
+        "address",
+        "delivery_lead_days",
+        "is_active",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 30
+    },
+    "farm_daily_consumptions": {
+      "columns": [
+        "consumption_id",
+        "farm_id",
+        "product_id",
+        "usage_date",
+        "consumed_kg",
+        "data_source",
+        "created_at"
+      ],
+      "rows": 493020
+    },
+    "suppliers": {
+      "columns": [
+        "supplier_id",
+        "business_id",
+        "supplier_name",
+        "contact_number",
+        "address",
+        "is_active",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 6
+    },
+    "supplier_products": {
+      "columns": [
+        "supplier_product_id",
+        "supplier_id",
+        "product_id",
+        "lead_time_days",
+        "is_active",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 54
+    },
+    "purchase_orders": {
+      "columns": [
+        "purchase_order_id",
+        "ordered_at",
+        "purchase_order_status",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 2518
+    },
+    "purchase_order_items": {
+      "columns": [
+        "purchase_order_item_id",
+        "purchase_order_id",
+        "supplier_product_id",
+        "ordered_qty_kg",
+        "expected_receipt_date"
+      ],
+      "rows": 7554
+    },
+    "receipts": {
+      "columns": [
+        "receipt_id",
+        "receipt_status",
+        "received_at",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 2816
+    },
+    "receipt_items": {
+      "columns": [
+        "receipt_item_id",
+        "receipt_id",
+        "purchase_order_item_id",
+        "lot_id",
+        "received_qty_kg",
+        "movement_id"
+      ],
+      "rows": 8448
+    },
+    "lots": {
+      "columns": [
+        "lot_id",
+        "product_id",
+        "lot_number",
+        "manufactured_on",
+        "expires_on",
+        "quality_status",
+        "block_reason",
+        "quality_status_changed_at",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 8475
+    },
+    "stock_movements": {
+      "columns": [
+        "movement_id",
+        "lot_id",
+        "quantity_delta_kg",
+        "idempotency_key",
+        "reason",
+        "occurred_at"
+      ],
+      "rows": 99135
+    },
+    "orders": {
+      "columns": [
+        "order_id",
+        "farm_id",
+        "ordered_at",
+        "expected_delivery_date",
+        "order_status",
+        "data_source",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 27421
+    },
+    "order_items": {
+      "columns": [
+        "order_item_id",
+        "order_id",
+        "product_id",
+        "ordered_qty_kg"
+      ],
+      "rows": 82263
+    },
+    "shipments": {
+      "columns": [
+        "shipment_id",
+        "shipment_status",
+        "shipped_at",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": 30220
+    },
+    "shipment_items": {
+      "columns": [
+        "shipment_item_id",
+        "shipment_id",
+        "order_item_id",
+        "lot_id",
+        "shipped_qty_kg",
+        "movement_id"
+      ],
+      "rows": 90660
+    }
+  }
+}

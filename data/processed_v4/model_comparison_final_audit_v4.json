@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "Historical Mean pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MA7 pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MA14 pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "MA30 pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Random Forest pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Farm Cycle A pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Farm Cycle B pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RF-0 pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RF-A pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RF-B pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RF-C pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Farm Cycle C pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "TWO_STAGE_RF_HARD pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "TWO_STAGE_RF_EXPECTED pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "HYBRID_FARM_CYCLE_RF pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "RELATIVE_STOCK_THRESHOLD_PROXY pooled WAPE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "상위 합산 지표 독립 대조",
+      "status": "PASS",
+      "detail": "432개 사업자/사료/성장단계 그룹 × 5지표"
+    },
+    {
+      "check": "상품별 16모형/상위3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "weekly 순위",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "완료된 구간 값 그대로 재사용",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "구간/0 포함 판정",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "흰색 배경 그래프",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "신규 학습/예측 메서드 호출 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "기존 입력/모델/ZIP 해시",
+      "status": "PASS",
+      "detail": "526개 파일"
+    }
+  ],
+  "upper_groups": 432,
+  "model_training_calls": 0,
+  "approval": "PENDING_USER_REVIEW",
+  "operating_settings_changed": false
+}

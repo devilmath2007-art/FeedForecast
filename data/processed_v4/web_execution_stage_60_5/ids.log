@@ -1,0 +1,8 @@
+test_all_54_original_rows_http_and_csv (test_ids.IdTests.test_all_54_original_rows_http_and_csv) ... ok
+test_csv_boundary_retains_null_zero_leading_zero_and_large_id (test_ids.IdTests.test_csv_boundary_retains_null_zero_leading_zero_and_large_id) ... ok
+test_lexical_scope_and_precision (test_ids.IdTests.test_lexical_scope_and_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.392s
+
+OK

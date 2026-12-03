@@ -1,0 +1,17 @@
+INFO:     Started server process [40904]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:9542 - "GET /web-api/forecast/view?horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9543 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9544 - "GET /web-api/forecast/view?run_id=275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9545 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9574 - "GET /web-api/execution/check HTTP/1.1" 200 OK
+analysis failure run=fa9a8c20afab45aaaf916cf55b2c14f0 operation=http_request error={'code': 'REQUESTED_DATE_NOT_COMPLETE', 'message': '요청 기준일은 공통 완료 구간에 있어야 합니다.', 'details': {}}
+INFO:     127.0.0.1:4941 - "GET /web-api/execution/check?forecast_base_date=2026-11-22 HTTP/1.1" 409 Conflict
+analysis failure run=4c697be089184efca994bdfa65e1d622 operation=http_request error={'code': 'MODEL_DATE_RULE_VIOLATION', 'message': 'training_from <= training_to < forecast_base_date 필요', 'details': {}}
+INFO:     127.0.0.1:2243 - "GET /web-api/execution/check?forecast_base_date=2026-11-20 HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:13132 - "POST /web-api/execution/runs HTTP/1.1" 200 OK

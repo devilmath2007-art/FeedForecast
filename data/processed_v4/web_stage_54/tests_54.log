@@ -1,0 +1,21 @@
+test_catalog_covers_all_50_items (test_inventory_web.Contracts.test_catalog_covers_all_50_items) ... ok
+test_dates_from_metadata_not_selected_upper (test_inventory_web.Contracts.test_dates_from_metadata_not_selected_upper) ... ok
+test_effect_alias_business_filter (test_inventory_web.Contracts.test_effect_alias_business_filter) ... ok
+test_get_never_computes (test_inventory_web.Contracts.test_get_never_computes) ... ok
+test_input_scope_restrictions (test_inventory_web.Contracts.test_input_scope_restrictions) ... ok
+test_scenario_filter_and_download (test_inventory_web.Contracts.test_scenario_filter_and_download) ... ok
+test_scope_and_unsupported_scenario (test_inventory_web.Contracts.test_scope_and_unsupported_scenario) ... ok
+test_summary_matches_original (test_inventory_web.Contracts.test_summary_matches_original) ... ok
+test_table_unknown_filter_does_not_silently_ignore (test_inventory_web.Contracts.test_table_unknown_filter_does_not_silently_ignore) ... ok
+test_terms_complete (test_inventory_web.Contracts.test_terms_complete) ... ok
+test_dependency_chain_once_and_selected_summary (test_inventory_web.Pipeline.test_dependency_chain_once_and_selected_summary) ... ok
+test_early_failure_does_not_call_purchase (test_inventory_web.Pipeline.test_early_failure_does_not_call_purchase) ... ok
+test_legacy_reuse_no_prediction (test_inventory_web.Pipeline.test_legacy_reuse_no_prediction) ... ok
+test_live_lease_prevents_false_interruption_and_duplicate (test_inventory_web.Pipeline.test_live_lease_prevents_false_interruption_and_duplicate) ... ok
+test_reuse_rejects_model_date_or_partial_scope (test_inventory_web.Pipeline.test_reuse_rejects_model_date_or_partial_scope) ... ok
+test_table_filter_preserves_before_ids (test_inventory_web.Pipeline.test_table_filter_preserves_before_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.156s
+
+OK

@@ -1,0 +1,58 @@
+{
+  "bootstrap_checks": [
+    {
+      "id": "research55_071",
+      "rows": 9,
+      "includes_zero_consistent": true
+    },
+    {
+      "id": "research55_072",
+      "rows": 40,
+      "includes_zero_consistent": true
+    }
+  ],
+  "monthly_training_dates_strict": [
+    {
+      "month": "2026-08",
+      "training_to": "2026-07-30",
+      "first_origin": "2026-07-31"
+    },
+    {
+      "month": "2026-09",
+      "training_to": "2026-08-30",
+      "first_origin": "2026-08-31"
+    },
+    {
+      "month": "2026-10",
+      "training_to": "2026-09-29",
+      "first_origin": "2026-09-30"
+    }
+  ],
+  "old_evaluation_date_audit": {
+    "training_to": "2025-11-20",
+    "first_origin": "2025-11-20",
+    "last_origin": "2026-11-14",
+    "all_origins": 360,
+    "equal_origins": 1,
+    "strict_origins": 359,
+    "all_rows": 68040,
+    "strict_rows": 67851,
+    "excluded_rows": 189,
+    "existing_model_files": 54,
+    "note": "기존 평가를 엄격 날짜 조건으로 재집계한 결과이며 운영 모델의 마지막 하루 학습 제외 효과가 아님."
+  },
+  "graph_original_matches": 4,
+  "legend_issue": {
+    "verified_image": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
+    "generation_code": "analysis_v4/model_stability_reporting_40_4.py:30",
+    "actual_bars": "A blue / B orange",
+    "legend": "A gray line / B blue"
+  },
+  "browser": {
+    "id_filter_zero_rows": true,
+    "without_id_filter_A_product_rows": 27,
+    "monthly_B_macro_rows": 3,
+    "actual_prediction_rows": 7,
+    "monthly_MAE_modal_loaded": true
+  }
+}

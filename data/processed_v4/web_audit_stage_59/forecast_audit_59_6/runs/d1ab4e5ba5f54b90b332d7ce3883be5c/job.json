@@ -1,0 +1,24 @@
+{
+  "run_id": "d1ab4e5ba5f54b90b332d7ce3883be5c",
+  "state": "FAILED",
+  "operations": [
+    "statistics"
+  ],
+  "scope": {
+    "business_id": "1",
+    "product_id": "1",
+    "farm_id": "1",
+    "forecast_base_date": "2026-11-22",
+    "date_from": "2026-11-01",
+    "date_to": "2026-11-21",
+    "is_partial": true
+  },
+  "data_version": "V4",
+  "created_at": "2026-12-01T15:25:58.072186+09:00",
+  "started_at": "2026-12-01T15:25:58.078197+09:00",
+  "completed_at": "2026-12-01T15:26:00.475279+09:00",
+  "elapsed_seconds": 2.402512799948454,
+  "error": "REQUESTED_DATE_NOT_COMPLETE",
+  "tables": [],
+  "automatic_training": false
+}

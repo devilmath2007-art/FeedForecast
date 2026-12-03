@@ -1,0 +1,90 @@
+﻿record_type,path,files,bytes,MiB,GiB,measurement,content_read,note
+scope_total,data,2480,2705372638,2580.044,2.519575,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/integrated,19,9010680,8.593,0.008392,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/operational_models_v4,111,137824311,131.440,0.128359,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/operational_models_v4_39_1,111,137896203,131.508,0.128426,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/oracle_v3,61,52616187,50.179,0.049003,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/oracle_v4,59,85351518,81.398,0.079490,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/original,13,8125647,7.749,0.007568,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed,8,15677657,14.951,0.014601,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4,1759,1855340375,1769.390,1.727920,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/reference,3,99240,0.095,0.000092,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/validation_models_v4_40_4,333,403329304,384.645,0.375630,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/[DIRECT_FILES],3,101516,0.097,0.000095,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+scope_total,data/processed_v4,1759,1855340375,1769.390,1.727920,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/additional_models_work_v4,167,256645294,244.756,0.239020,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/api_documentation_stage_45,12,1084202,1.034,0.001010,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/date_rule_39_1,944,1041334560,993.094,0.969818,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/fastapi_stage_42,32,36121492,34.448,0.033641,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/figures,66,4214893,4.020,0.003925,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/final_validation_stage_46_47,34,36231749,34.553,0.033743,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/future_demand_runs_v4,44,2674179,2.550,0.002491,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/future_validation_runs_v4,2,12920,0.012,0.000012,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/inventory_stage_40,179,19149488,18.262,0.017834,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/logs,12,226755,0.216,0.000211,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/model_stability_40_4,56,59582570,56.822,0.055491,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/modularization_stage_41,15,516683,0.493,0.000481,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/oracle_integration_stage_44,1,450875,0.430,0.000420,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/oracle_mapping_stage_44,27,779895,0.744,0.000726,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/standalone_stage_43,39,21665544,20.662,0.020178,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+directory_or_direct_files,data/processed_v4/[DIRECT_FILES],129,374649276,357.293,0.348919,"중지 전 동일 작업의 파일 stat 재사용. 조사 시작 시점, 신규50 산출물 제외",아니오,TOTAL과 하위 폴더는 중첩이므로 합산하지 않음
+large_file,data/processed_v4/two_stage_rf_farm_predictions_v4.csv,1,66309464,63.238,0.061756,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/hybrid_farm_forecast_results_v4.csv,1,49606002,47.308,0.046199,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/additional_models_work_v4/base_features.npy,1,40461248,38.587,0.037682,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/ma_forecast_results_v4.csv,1,39821430,37.977,0.037087,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_stock_depletion_analysis_v4.csv,1,37841739,36.089,0.035243,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/extended_rf_forecast_results_v4.csv,1,37461670,35.726,0.034889,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v4/reports/rounding_differences.csv,1,37324474,35.595,0.034761,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/model_stability_40_4/model_stability_farm_predictions_40_4.csv,1,33683916,32.123,0.031371,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_stock_depletion_sensitivity_results_v4.csv,1,30945270,29.512,0.028820,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/additional_models_work_v4/cycle_b_predictions.npy,1,26974208,25.725,0.025122,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/two_stage_rf_forecast_results_v4.csv,1,21187947,20.206,0.019733,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_cycle_statistics_v4.csv,1,21068711,20.093,0.019622,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v4/farm_daily_consumptions.csv,1,20501128,19.551,0.019093,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/model_stability_40_4/fixed_farm_predictions_reused_40_4.csv,1,18729854,17.862,0.017444,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_cycle_forecast_results_v4.csv,1,18670163,17.805,0.017388,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/standalone_stage_43/cold_full_response_43.json,1,18213963,17.37,0.016963,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/final_validation_stage_46_47/cold_full_response.json,1,18213905,17.37,0.016963,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/fastapi_stage_42/full_response_42.json,1,18212937,17.369,0.016962,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v4/reports/transaction_id_mapping.csv,1,13741085,13.105,0.012797,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/final_validation_stage_46_47/inventory_projection_response.json,1,12396369,11.822,0.011545,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/fastapi_stage_42/inventory_projection_response_42.json,1,12396355,11.822,0.011545,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed/ma_forecast_results_v3.csv,1,11770438,11.225,0.010962,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/hybrid_forecast_results_v4.csv,1,11155578,10.639,0.010389,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/rf_forecast_results_v4.csv,1,10502377,10.016,0.009781,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v3/reports/rounding_differences.csv,1,10204780,9.732,0.009504,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_stock_depletion_forecast_results_v4.csv,1,10202398,9.73,0.009502,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_herd_forecast_results_v4.csv,1,9698842,9.25,0.009033,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v3/farm_daily_consumptions.csv,1,6714844,6.404,0.006254,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/original/farm_daily_consumption.csv,1,6528480,6.226,0.006080,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v3/audit_shifted/original/farm_daily_consumption.csv,1,6528480,6.226,0.006080,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v3/reports/consumption_id_mapping.csv,1,5694079,5.43,0.005303,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/oracle_v3/reports/id_mapping.csv,1,5636515,5.375,0.005249,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b1_p9_regressor.joblib,1,5223973,4.982,0.004865,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4_39_1/tsrfh_20261120_20261127T150105_ffd792f4/b1_p9_regressor.joblib,1,5209008,4.968,0.004851,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-10/tsrfh_20260929_20261127T163254_d1d6b1e0/b1_p9_regressor.joblib,1,5131726,4.894,0.004779,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b3_p27_regressor.joblib,1,5108425,4.872,0.004758,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4_39_1/tsrfh_20261120_20261127T150105_ffd792f4/b3_p27_regressor.joblib,1,5104159,4.868,0.004754,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-09-20/A/tsrfh_20260920_20261127T152337_94345c12/b1_p9_regressor.joblib,1,5103995,4.868,0.004753,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-09-20/B/tsrfh_20260919_20261127T152719_d15e0757/b1_p9_regressor.joblib,1,5099923,4.864,0.004750,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-09/tsrfh_20260830_20261127T162926_62adfc40/b3_p27_regressor.joblib,1,5044538,4.811,0.004698,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-09/tsrfh_20260830_20261127T162926_62adfc40/b1_p9_regressor.joblib,1,5043776,4.81,0.004697,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-09-20/A/tsrfh_20260920_20261127T152337_94345c12/b3_p27_regressor.joblib,1,5035465,4.802,0.004690,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-08/tsrfh_20260730_20261127T162603_26d34f4d/b3_p27_regressor.joblib,1,5029147,4.796,0.004684,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-10/tsrfh_20260929_20261127T163254_d1d6b1e0/b3_p27_regressor.joblib,1,5025155,4.792,0.004680,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-09-20/B/tsrfh_20260919_20261127T152719_d15e0757/b3_p27_regressor.joblib,1,5020545,4.788,0.004676,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/farm_stock_depletion_order_events_v4.csv,1,5010598,4.778,0.004666,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b1_p8_regressor.joblib,1,5006690,4.775,0.004663,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4_39_1/tsrfh_20261120_20261127T150105_ffd792f4/b1_p8_regressor.joblib,1,4991895,4.761,0.004649,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-06-19/B/tsrfh_20260618_20261127T152010_7a093d9a/b3_p27_regressor.joblib,1,4975229,4.745,0.004634,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4_39_1/tsrfh_20261120_20261127T150105_ffd792f4/b2_p18_regressor.joblib,1,4972428,4.742,0.004631,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-06-19/A/tsrfh_20260619_20261127T151646_d189d69f/b3_p27_regressor.joblib,1,4970426,4.74,0.004629,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b2_p18_regressor.joblib,1,4964026,4.734,0.004623,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-08/tsrfh_20260730_20261127T162603_26d34f4d/b1_p9_regressor.joblib,1,4946296,4.717,0.004607,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b1_p7_regressor.joblib,1,4931932,4.703,0.004593,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/validation_models_v4_40_4/2026-10/tsrfh_20260929_20261127T163254_d1d6b1e0/b1_p8_regressor.joblib,1,4926582,4.698,0.004588,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4_39_1/tsrfh_20261120_20261127T150105_ffd792f4/b1_p7_regressor.joblib,1,4907068,4.68,0.004570,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b2_p16_regressor.joblib,1,4902825,4.676,0.004566,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4/tsrfh_20261121_20261127T140107_d8c80dd7/b2_p17_regressor.joblib,1,4900566,4.674,0.004564,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/operational_models_v4_39_1/tsrfh_20261120_20261127T150105_ffd792f4/b2_p16_regressor.joblib,1,4899077,4.672,0.004563,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님
+large_file,data/processed_v4/date_rule_39_1/validation_models/2026-06-19/B/tsrfh_20260618_20261127T152010_7a093d9a/b1_p9_regressor.joblib,1,4884074,4.658,0.004549,파일 stat,CSV는 헤더만; 그 외 본문 미열람,삭제/이동/재압축하지 않음. 모델·npy는 웹 노출 대상 아님

@@ -1,0 +1,20 @@
+test_actual_prediction_plot_from_stored (test_research_web.ResearchTests.test_actual_prediction_plot_from_stored) ... ok
+test_all_sixteen_metrics_equal_original (test_research_web.ResearchTests.test_all_sixteen_metrics_equal_original) ... ok
+test_bootstrap_and_adverse_research_not_hidden (test_research_web.ResearchTests.test_bootstrap_and_adverse_research_not_hidden) ... ok
+test_gallery_pagination_filters_and_download (test_research_web.ResearchTests.test_gallery_pagination_filters_and_download) ... ok
+test_get_does_not_predict_or_train (test_research_web.ResearchTests.test_get_does_not_predict_or_train) ... ok
+test_glossary_complete (test_research_web.ResearchTests.test_glossary_complete) ... ok
+test_identical_result_deltas_and_null (test_research_web.ResearchTests.test_identical_result_deltas_and_null) ... ok
+test_interrupted_separate_without_mutation (test_research_web.ResearchTests.test_interrupted_separate_without_mutation) ... ok
+test_old_conditions_not_falsely_equal (test_research_web.ResearchTests.test_old_conditions_not_falsely_equal) ... ok
+test_openapi_preserved (test_research_web.ResearchTests.test_openapi_preserved) ... ok
+test_paths_and_cross_history_tables_rejected (test_research_web.ResearchTests.test_paths_and_cross_history_tables_rejected) ... ok
+test_png_catalog_all_and_same_path (test_research_web.ResearchTests.test_png_catalog_all_and_same_path) ... ok
+test_safe_evaluation_schema (test_research_web.ResearchTests.test_safe_evaluation_schema) ... ok
+test_selected_raw_details_and_actuals (test_research_web.ResearchTests.test_selected_raw_details_and_actuals) ... ok
+test_small_tables_and_large_guard (test_research_web.ResearchTests.test_small_tables_and_large_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.376s
+
+OK

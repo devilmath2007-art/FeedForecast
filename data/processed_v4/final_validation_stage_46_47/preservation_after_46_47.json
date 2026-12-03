@@ -1,0 +1,13 @@
+{
+  "baseline_files": 2562,
+  "unchanged": 2558,
+  "authorized_modified_files": [
+    "feedforecast\\contracts.py",
+    "feedforecast\\data_loader.py",
+    "feedforecast\\data_validation.py",
+    "feedforecast\\outputs.py"
+  ],
+  "unexpected_changes": [],
+  "missing": [],
+  "status": "PASS"
+}

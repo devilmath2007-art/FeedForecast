@@ -1,0 +1,28 @@
+INFO:     Started server process [23024]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5951 (Press CTRL+C to quit)
+INFO:     127.0.0.1:5956 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5957 - "POST /api/v1/analysis/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8537 - "POST /api/v1/analysis/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14355 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14356 - "GET /api/v1/data/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14361 - "GET /api/v1/models/current HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14362 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14363 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14364 - "POST /api/v1/inventory/projection HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14375 - "POST /api/v1/inventory/risk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14378 - "POST /api/v1/purchase/recommendation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14382 - "POST /api/v1/evaluation/forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14383 - "POST /api/v1/forecast/demand HTTP/1.1" 422 Unprocessable Entity
+analysis failure run=6cf206a09fa4407fb7097c37b12695a6 operation=http_request error={'code': 'BUSINESS_NOT_FOUND', 'message': '사업자 없음', 'details': {}}
+INFO:     127.0.0.1:14384 - "POST /api/v1/forecast/demand HTTP/1.1" 404 Not Found
+analysis failure run=760c3c04900245dba477f4c5c03d3dc1 operation=http_request error={'code': 'BUSINESS_PRODUCT_MISMATCH', 'message': '상품 소속 불일치', 'details': {}}
+INFO:     127.0.0.1:14385 - "POST /api/v1/forecast/demand HTTP/1.1" 400 Bad Request
+analysis failure run=2c2f39eba71544ad852ffbfbd4a8eb76 operation=forecast_demand error={'code': 'MODEL_DATE_RULE_VIOLATION', 'message': 'training_from <= training_to < forecast_base_date 필요', 'details': {}}
+INFO:     127.0.0.1:14386 - "POST /api/v1/forecast/demand HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:14390 - "POST /api/v1/forecast/demand HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23024]

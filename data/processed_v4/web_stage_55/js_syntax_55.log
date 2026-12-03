@@ -1,0 +1,5 @@
+PASS web/static/js/research.js
+PASS web/static/js/history.js
+PASS web/static/js/app.js
+PASS web/static/js/execution.js
+PASS web/static/js/components/table.js

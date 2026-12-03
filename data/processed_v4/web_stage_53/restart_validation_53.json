@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/docs",
+      "status": 200
+    },
+    {
+      "path": "/redoc",
+      "status": 200
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200
+    },
+    {
+      "path": "/web-api/forecast/view?horizon=1",
+      "status": 200
+    },
+    {
+      "path": "/web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8",
+      "status": 200
+    },
+    {
+      "path": "/web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?page_size=1",
+      "status": 200
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "prediction_executed": false,
+  "server_restart": true
+}

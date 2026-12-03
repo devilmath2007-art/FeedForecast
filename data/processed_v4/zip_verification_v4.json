@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "zip_path": "C:\\PythonStudy\\FeedForecast\\Hanwoo_Oracle_Data_V4.zip",
+  "bytes": 18735076,
+  "MiB": 17.87,
+  "included_files": 59,
+  "table_csv_count": 22,
+  "missing_csv": [],
+  "CRC": "PASS",
+  "all_file_SHA256": "PASS",
+  "actual_extract_and_compare": "PASS",
+  "Korean_UTF8": "PASS",
+  "V3_zip_unchanged": true,
+  "sha256": "4653156f29bb4a2b2eff7a433b8a2ba2b131a32bee37c4b844ff42ab6387459b"
+}

@@ -1,0 +1,17 @@
+{
+  "baseline_files": 3091,
+  "changed": [
+    "web/templates/layout.html",
+    "web/static/js/app.js",
+    "web/static/js/execution.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_added": [],
+  "new_files": [
+    "tests/stage60_5/test_monitor.mjs",
+    "tests/stage60_5/test_scope.mjs",
+    "tests/stage60_5/test_status.py",
+    "web/static/js/components/run_monitor.js"
+  ]
+}

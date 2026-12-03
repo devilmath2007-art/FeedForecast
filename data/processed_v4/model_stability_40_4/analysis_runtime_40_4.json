@@ -1,0 +1,12 @@
+{
+  "total_seconds": 703.265,
+  "definition": "학습·배치 검증·통계 단계 실제 측정 합계(분리 실행 시 합산); 코드 작성 대기 시간과 마지막 보고/그림 저장 제외",
+  "training_seconds": 606.406,
+  "batch_prediction_validation_seconds": 74.70300000003772,
+  "analysis_seconds": 22.15600000001723,
+  "new_model_bytes": 402714343,
+  "new_models": 162,
+  "fixed_model_retraining": 0,
+  "report_graph_file_validation_seconds": 8.672,
+  "total_seconds_including_reporting": 711.937
+}

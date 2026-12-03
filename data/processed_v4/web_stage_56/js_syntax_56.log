@@ -1,0 +1,3 @@
+PASS web/static/js/app.js
+PASS web/static/js/basic.js
+PASS web/static/js/history.js

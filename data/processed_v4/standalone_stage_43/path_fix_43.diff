@@ -1,0 +1,16 @@
+--- before/feedforecast/data_loader.py
++++ after/feedforecast/data_loader.py
+@@ -69,7 +69,12 @@
+     from .model_manager import ModelManager
+     settings=settings or Settings()
+     if directory is None:
+-        pointer=json.loads((settings.project_root/'data/processed_v4/date_rule_39_1/latest_forecast_39_1.json').read_text(encoding='utf-8'));directory=pointer['archive_directory']
++        pointer=json.loads((settings.project_root/'data/processed_v4/date_rule_39_1/latest_forecast_39_1.json').read_text(encoding='utf-8'))
++        # 43단계: 과거 pointer의 PC 절대경로 대신 현재 프로젝트의 같은 실행을 찾는다.
++        # CSV/모델/계산은 바꾸지 않으며 명시적인 directory 인자는 그대로 지원한다.
++        runs=(settings.project_root/'data/processed_v4/date_rule_39_1/runs').resolve()
++        directory=(runs/pointer['version']/pointer['forecast_base_date']/Path(pointer['archive_directory']).name).resolve()
++        if not directory.is_relative_to(runs):raise AnalysisError('SAVED_FORECAST_PATH_INVALID','현재 프로젝트의 실행 경로가 필요합니다.')
+     folder=Path(directory);info=json.loads((folder/'execution_39_1.json').read_text(encoding='utf-8'));manager=ModelManager(settings);model,_=manager.info(info['version'])
+     # 과거 CSV에는 요청 fingerprint가 없으므로 인증된 원 입력과 직접 대조한다.
+     # 새 요청에 과거 결과의 식별자를 붙여 다른 날짜/자료를 섞는 것을 금지한다.

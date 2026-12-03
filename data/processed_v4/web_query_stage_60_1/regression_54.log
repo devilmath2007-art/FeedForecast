@@ -1,0 +1,15 @@
+test_catalog_covers_all_50_items (test_inventory_web.Contracts.test_catalog_covers_all_50_items) ... ok
+test_dates_from_metadata_not_selected_upper (test_inventory_web.Contracts.test_dates_from_metadata_not_selected_upper) ... ok
+test_effect_alias_business_filter (test_inventory_web.Contracts.test_effect_alias_business_filter) ... ok
+test_get_never_computes (test_inventory_web.Contracts.test_get_never_computes) ... ok
+test_input_scope_restrictions (test_inventory_web.Contracts.test_input_scope_restrictions) ... ok
+test_scenario_filter_and_download (test_inventory_web.Contracts.test_scenario_filter_and_download) ... ok
+test_scope_and_unsupported_scenario (test_inventory_web.Contracts.test_scope_and_unsupported_scenario) ... ok
+test_summary_matches_original (test_inventory_web.Contracts.test_summary_matches_original) ... ok
+test_table_unknown_filter_does_not_silently_ignore (test_inventory_web.Contracts.test_table_unknown_filter_does_not_silently_ignore) ... ok
+test_terms_complete (test_inventory_web.Contracts.test_terms_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.411s
+
+OK

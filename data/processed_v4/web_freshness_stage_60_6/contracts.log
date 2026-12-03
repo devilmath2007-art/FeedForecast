@@ -1,0 +1,7 @@
+test_get_no_execution (tests.stage53.test_execution.ContractTests.test_get_no_execution) ... ok
+test_openapi_unchanged (tests.stage53.test_execution.ContractTests.test_openapi_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.263s
+
+OK

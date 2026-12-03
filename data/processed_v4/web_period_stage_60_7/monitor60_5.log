@@ -1,0 +1,10 @@
+PASS temporary HTTP failure retries GET and restores actual elapsed/result without submit
+PASS three bounded retries pause and manual reconnect preserves active ID and last real elapsed
+PASS terminal result fetch failure retries restoration before releasing duplicate guard
+PASS server FAILED and INTERRUPTED are terminal states, communication errors are separate
+PASS obsolete response cannot overwrite newly connected run
+PASS hung request times out into bounded retry instead of permanent polling freeze
+PASS reload recovers retained active run without any new execution
+{"passed":7,"tests":["temporary HTTP failure retries GET and restores actual elapsed/result without submit","three bounded retries pause and manual reconnect preserves active ID and last real elapsed","terminal result fetch failure retries restoration before releasing duplicate guard","server FAILED and INTERRUPTED are terminal states, communication errors are separate","obsolete response cannot overwrite newly connected run","hung request times out into bounded retry instead of permanent polling freeze","reload recovers retained active run without any new execution"]}
+(node:45752) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,6 @@
+test_empty_errors_and_existing_openapi (test_empty.EmptyContractTests.test_empty_errors_and_existing_openapi) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.828s
+
+OK

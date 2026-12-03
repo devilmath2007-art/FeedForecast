@@ -1,0 +1,19 @@
+test_duplicate_and_live_elapsed (tests.stage53.test_execution.JobTests.test_duplicate_and_live_elapsed) ... ok
+test_error_preserves_previous (tests.stage53.test_execution.JobTests.test_error_preserves_previous) ... web job failed 3e79161808ba415289eccf9d5afd798f
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 116, in _run
+    result=r.require(r.service.forecast_demand(bundle,as_of=scope['forecast_base_date']))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage53\test_execution.py", line 105, in <lambda>
+    self.resources.service.forecast_demand=lambda *a,**kw:(_ for _ in ()).throw(ValueError('시험 오류'))
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage53\test_execution.py", line 105, in <genexpr>
+    self.resources.service.forecast_demand=lambda *a,**kw:(_ for _ in ()).throw(ValueError('시험 오류'))
+ValueError: 시험 오류
+ok
+test_interrupted_recovery (tests.stage53.test_execution.JobTests.test_interrupted_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.205s
+
+OK

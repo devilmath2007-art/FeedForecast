@@ -1,0 +1,215 @@
+[
+  {
+    "case": "all_base",
+    "available_rows": 27,
+    "daily_rows": 189,
+    "plot_and_csv_match": true,
+    "dates": [
+      {
+        "date": "2026-11-22",
+        "incoming_kg": "9000.00",
+        "plot_values": {
+          "physical_stock_kg": "221413.8548335503400",
+          "net_stock_kg": "221413.8548335503400",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "194900.2655192124625",
+          "net_stock_kg": "191599.72016088292181",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "incoming_kg": "84000.00",
+        "plot_values": {
+          "physical_stock_kg": "240277.7911599754944",
+          "net_stock_kg": "236977.24580164595371",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "207002.5482872390736",
+          "net_stock_kg": "197751.2481356219476",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-26",
+        "incoming_kg": "46000.00",
+        "plot_values": {
+          "physical_stock_kg": "214719.024688578022955",
+          "net_stock_kg": "205467.724536960896955",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "181046.50402522275512",
+          "net_stock_kg": "162184.405165275483245",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "141096.01327322349432",
+          "net_stock_kg": "112902.234176019173515",
+          "safety_stock_kg": "89462.48"
+        }
+      }
+    ]
+  },
+  {
+    "case": "all_delay",
+    "available_rows": 27,
+    "daily_rows": 189,
+    "plot_and_csv_match": true,
+    "dates": [
+      {
+        "date": "2026-11-22",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "212413.85483355033982",
+          "net_stock_kg": "212413.85483355033982",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "incoming_kg": "9000.00",
+        "plot_values": {
+          "physical_stock_kg": "194900.2655192124625",
+          "net_stock_kg": "191599.72016088292181",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "156277.7911599754944",
+          "net_stock_kg": "152977.24580164595371",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "incoming_kg": "84000.00",
+        "plot_values": {
+          "physical_stock_kg": "207002.5482872390736",
+          "net_stock_kg": "197751.2481356219476",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-26",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "168719.024688578022955",
+          "net_stock_kg": "159467.724536960896955",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "incoming_kg": "46000.00",
+        "plot_values": {
+          "physical_stock_kg": "181046.50402522275512",
+          "net_stock_kg": "162184.405165275483245",
+          "safety_stock_kg": "89462.48"
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "141096.01327322349432",
+          "net_stock_kg": "112902.234176019173515",
+          "safety_stock_kg": "89462.48"
+        }
+      }
+    ]
+  },
+  {
+    "case": "b1p1",
+    "available_rows": 1,
+    "daily_rows": 7,
+    "plot_and_csv_match": true,
+    "dates": [
+      {
+        "date": "2026-11-22",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "3063.1",
+          "net_stock_kg": "3063.1",
+          "safety_stock_kg": "579.89"
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "2718.0743167112432",
+          "net_stock_kg": "2718.0743167112432",
+          "safety_stock_kg": "579.89"
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "2233.45034330055",
+          "net_stock_kg": "2233.45034330055",
+          "safety_stock_kg": "579.89"
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "1600.0805452782338",
+          "net_stock_kg": "1600.0805452782338",
+          "safety_stock_kg": "579.89"
+        }
+      },
+      {
+        "date": "2026-11-26",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "1071.5958025725074",
+          "net_stock_kg": "1071.5958025725074",
+          "safety_stock_kg": "579.89"
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "322.81281517699165",
+          "net_stock_kg": "322.81281517699165",
+          "safety_stock_kg": "579.89"
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "incoming_kg": "0.0",
+        "plot_values": {
+          "physical_stock_kg": "322.81281517699165",
+          "net_stock_kg": "322.81281517699165",
+          "safety_stock_kg": "579.89"
+        }
+      }
+    ]
+  }
+]

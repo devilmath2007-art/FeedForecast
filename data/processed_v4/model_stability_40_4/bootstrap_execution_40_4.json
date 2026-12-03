@@ -1,0 +1,9 @@
+{
+  "seconds": 2.875,
+  "settings": {
+    "seed": 42,
+    "resamples": 1000,
+    "block_origins": 7,
+    "method": "월별 층화 비원형 이동블록. 같은 블록을 모든 모형/사업자/상품에 공동 추출. 월 경계 연결 없음."
+  }
+}

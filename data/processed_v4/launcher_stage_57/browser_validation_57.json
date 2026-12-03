@@ -1,0 +1,11 @@
+{
+  "method": "BAT의 기본 브라우저 자동 열기 후 실제 Windows Edge 접근성 트리 확인; 검증자가 새 브라우저 URL로 이동시킨 것이 아님",
+  "application": "Microsoft Edge",
+  "address": "http://127.0.0.1:8000/",
+  "page_title": "FeedForecast · AI 분석",
+  "heading": "종합 대시보드",
+  "scope": "전체 사업자3개/상품27개",
+  "saved_predicted_kg": "282,379.09",
+  "new_analysis_executed_on_load": false,
+  "passed": true
+}

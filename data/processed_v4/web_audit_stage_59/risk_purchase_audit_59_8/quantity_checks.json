@@ -1,0 +1,126 @@
+{
+  "scenario_checks": [
+    {
+      "scenario": "BASE",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "28193.779097204320805",
+      "partial_purchase": "44663.497239890555568",
+      "first_shortage": "2026-11-23"
+    },
+    {
+      "scenario": "NO_FUTURE_RECEIPTS",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "49261.982827064180712",
+      "partial_purchase": "118185.788273894876698",
+      "first_shortage": "2026-11-23"
+    },
+    {
+      "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "2255.269270944265505",
+      "partial_purchase": "16663.497239890554468",
+      "first_shortage": "2026-11-27"
+    },
+    {
+      "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "28193.779097204320805",
+      "partial_purchase": "44663.497239890555568",
+      "first_shortage": "2026-11-23"
+    },
+    {
+      "scenario": "RECEIPT_DELAY_1D",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "28193.779097204320805",
+      "partial_purchase": "44663.497239890555568",
+      "first_shortage": "2026-11-23"
+    },
+    {
+      "scenario": "SUM_EMPIRICAL_DELIVERY",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "23675.438859947270375",
+      "partial_purchase": "38304.180658786739268",
+      "first_shortage": "2026-11-23"
+    },
+    {
+      "scenario": "SUM_INDEPENDENT",
+      "checks": {
+        "safety": true,
+        "shortage": true,
+        "unmet": true,
+        "first_date": true,
+        "purchase": true,
+        "summary_csv_tolerance": true,
+        "final_null": true
+      },
+      "risk_rows": 27,
+      "purchase_rows": 27,
+      "unmet": "35296.135023878955805",
+      "partial_purchase": "56299.053639242714078",
+      "first_shortage": "2026-11-22"
+    }
+  ],
+  "candidate_rows": 54,
+  "supplier_owner_and_selected_lead_match": true,
+  "final_qty_blank_rows": 189
+}

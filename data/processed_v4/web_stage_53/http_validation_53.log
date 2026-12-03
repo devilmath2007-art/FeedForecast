@@ -1,0 +1,20 @@
+{
+  "new_forecast_id": "275afd58646a4b4f91f589b496843d37",
+  "batch_id": "8621ec839e3c4ffc88ecd2d1610a627c",
+  "forecast_elapsed_seconds": 27.447524999966845,
+  "api_timing": {
+    "queue_seconds": 1.600012183189392e-06,
+    "analysis_and_input_seconds": 25.64762810000684,
+    "new_model_objects_loaded": 54,
+    "model_resource_seconds": 3.9200706998817623,
+    "prediction_source": "computed",
+    "result_cache_used": false,
+    "last_data_preparation_seconds": 11.930553100071847
+  },
+  "api_call_seconds": 25.66405600006692,
+  "batch_elapsed_seconds": 10.523916599922813,
+  "rows_compared": 1890,
+  "api_web_equal": true,
+  "descriptive_vs_stage52_equal": true,
+  "restart_saved_query": true
+}

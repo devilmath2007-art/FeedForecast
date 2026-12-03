@@ -1,0 +1,9 @@
+﻿operation,seconds
+data_preparation_22_csv_once,0.7810000000172295
+model_metadata_hash_and_54_loads,3.1410000000032596
+demand_forecast_warm_models,5.422000000020489
+full_analysis_shared_data_models,11.78100000001723
+inventory_all_7_scenarios,3.452999999979511
+inventory_risk,0.4529999999795109
+purchase_analysis,2.344000000040978
+package_import_fresh_process,0.03254380001453683

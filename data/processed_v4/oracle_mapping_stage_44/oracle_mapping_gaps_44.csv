@@ -1,0 +1,17 @@
+﻿code,area,confirmed_fact,impact,required_action,status
+SCHEMA_NN_forecast_runs.error_message,설계/추출스키마 차이,"HWP nn=False, oracle_v3_schema.json nn=True",성공 실행 error_message=NULL이 현재 Python inventory 검증에서 거부됨,원문과 실제 DDL 확인 후 별도 수정 승인. 이번에는 스키마/코드 미수정,팀 협의/후속 구현
+HTTP_INPUT,현재 연결,HTTP AnalysisRequest는 옵션만 받고 tables 필드는422,Spring 조회거래를 현재HTTP에 직접 전달할 수 없음,후속 DTO/transport adapter 필요. 현재 in-process records와 구분,팀 협의/후속 구현
+SOURCE_POLICY,모델 호환,현재 운영모델 학습정책 SIMULATED/SIMULATED,Python 서비스에서 ACTUAL/REPORTED 입력은 SOURCE_POLICY_REVIEW_REQUIRED,자료출처를 속이지 말고 실제자료 모델정책 별도 협의,팀 협의/후속 구현
+COLLECTION_CLOSURE,업무확정,DB에 전체 자료마감/confirmed_at/상태변경 전체이력 컬럼 없음,무주문일0/과거 상태/미래누출 증명이 DB컬럼만으로 불가,조회 snapshot·마감 metadata·상태시점 보증 필요,팀 협의/후속 구현
+VIEW_SQL,View,설계에는6개 View 목적 설명만 있고 SQL/정확한alias 없음,실제View컬럼·시점조건·집계단위 검증불가,실제 DDL/View 결과와 팀 확인,팀 협의/후속 구현
+UNUSED_22_HEADERS,입력 인터페이스,재고 validator는22개 테이블 헤더를 요구하지만 논리계산16개,계정비밀번호를 전달할 이유 없음,외부입력경계에서 미사용표 빈헤더 대체정책을 별도정의; 현재함수 미수정,팀 협의/후속 구현
+IDENTIFIER_WIDTH,자료형,NUMBER(19) 전범위는 Java Long 범위보다 큼. pandas validation은float64도 경유,큰ID/JS number정밀도손실 가능,"전달 문자열/BigInteger, 현재시스템범위 보장과adapter검증",팀 협의/후속 구현
+VARCHAR_CSV_INFERENCE,실제 타입 손실,현재 load_csv의 pandas 추론으로 businesses.business_number 원문0000000001→정수1,앞자리0 손실. 예측은business_id를써서수량영향없지만원문문자열연동은부적합,Spring String/원문문자열전달을보존. 새예시/검증만dtype=str로읽고기존운영로더는미수정,팀 협의/후속 구현
+PK_MODEL_ALIGNMENT,식별자,현재모델은CSV business/product IDs에 매핑,다른OraclePK면 자동대응 안 됨,동일PK 유지 또는 명시양방향ID대응. 묵시재학습 금지,팀 협의/후속 구현
+ROUNDING_SUM,저장정밀도,원합 282379.089490297824365; 행별2자리합 282379.14,표시 총합과 일별DB합이0.05kg 차이,반올림경계 합의; 잔차를 임의재배분하지 않음,팀 협의/후속 구현
+STORAGE_SCOPE,결과저장,재고/위험/시나리오/부분발주 전용테이블 없음,예측결과표나실제발주/원장에 자동저장하면 의미훼손,JSON/별도보고서로반환; 추가DB설계는향후협의,팀 협의/후속 구현
+MOQ_REVIEW,발주정책,MOQ·운영발주배수·검토주기컬럼 없음,7일범위부분량만 계산가능,포장중량과구분. 최종발주량NULL/PARTIAL 유지,팀 협의/후속 구현
+HISTORY_RANGE,설명변수,30일은실행최소요건. 주기/최근5회/누적소비는그이전거래도사용,최근30일만조회하면동일예측 보장불가,전체관측기간/마지막주문이전요약상태를보존; 현재요약입력미구현,팀 협의/후속 구현
+SECURITY_BOUNDARY,사업자,HTTP 필터는인증아님. 전사업자계산후출력필터,필터만으로조회권한확보 안 됨,Spring 인증주체로tenant범위결정;서비스간접근보호는후속,팀 협의/후속 구현
+TIME_DISPLAY_47,기존문제,elapsed_seconds 헤더초기화0 문제,실측시간과혼동가능,47단계 대상으로 유지; 미수정,47단계 보류
+PATH_47,기존문제,과거writer절대경로/이전형식/과거도구이동성 잔존,범위밖형식호환은미보장,47단계 대상으로 유지; 예시에는실행절대경로없음,47단계 보류

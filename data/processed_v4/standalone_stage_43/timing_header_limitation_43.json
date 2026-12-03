@@ -1,0 +1,8 @@
+{
+  "observed_elapsed_seconds": 0.0,
+  "actual_cold_pipeline_seconds": 22.71280959993601,
+  "cause": "api.render -> AnalysisResult.child resets elapsed_seconds default",
+  "quantity_effect": false,
+  "existing_API_changed": false,
+  "warm_pipeline_detail_recorded": false
+}

@@ -1,0 +1,35 @@
+INFO:     Started server process [4256]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:3653 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3654 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3655 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3656 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3657 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3658 - "GET /api/v1/models/current HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3659 - "GET /api/v1/data/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3660 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3661 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3668 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3674 - "POST /api/v1/analysis/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12935 - "POST /api/v1/analysis/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9886 - "POST /api/v1/inventory/projection HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1396 - "POST /api/v1/inventory/risk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1416 - "POST /api/v1/purchase/recommendation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11098 - "POST /api/v1/evaluation/forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11099 - "POST /api/v1/evaluation/forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11100 - "POST /api/v1/forecast/demand HTTP/1.1" 422 Unprocessable Entity
+analysis failure run=185f558296164cd796571861552b8814 operation=forecast_demand error={'code': 'MODEL_DATE_RULE_VIOLATION', 'message': 'training_from <= training_to < forecast_base_date 필요', 'details': {}}
+INFO:     127.0.0.1:11101 - "POST /api/v1/forecast/demand HTTP/1.1" 409 Conflict
+analysis failure run=a745053704824884b883d2d8693a9d56 operation=forecast_demand error={'code': 'REQUESTED_DATE_NOT_COMPLETE', 'message': '요청 기준일은 공통 완료 구간에 있어야 합니다.', 'details': {'start': '2021-11-22', 'latest_complete': '2026-11-21', 'requested': '2026-11-22'}}
+INFO:     127.0.0.1:6181 - "POST /api/v1/forecast/demand HTTP/1.1" 409 Conflict
+analysis failure run=2d4f4a50c98645f788c29659e44c87c2 operation=http_request error={'code': 'BUSINESS_NOT_FOUND', 'message': '사업자 없음', 'details': {}}
+INFO:     127.0.0.1:6185 - "POST /api/v1/forecast/demand HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:6186 - "POST /api/v1/forecast/demand HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:6187 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6188 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4256]

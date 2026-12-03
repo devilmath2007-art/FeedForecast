@@ -1,0 +1,70 @@
+INFO:     Started server process [36300]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:1589 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1589 - "GET /static/css/app.css?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4384 - "GET /static/js/app.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1589 - "GET /static/js/basic.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4384 - "GET /static/js/execution.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6889 - "GET /static/js/components/graph.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10180 - "GET /static/js/components/common.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9937 - "GET /static/js/components/glossary.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3618 - "GET /static/js/components/table.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3618 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3618 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3618 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3618 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3618 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4563 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4563 - "GET /web-api/forecast/view?run_id=legacy&horizon=7 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:10437 - "POST /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9645 - "GET /web-api/forecast/view HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/execution/runs/275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10437 - "GET /web-api/table/job_275afd58646a4b4f91f589b496843d37_farm?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK

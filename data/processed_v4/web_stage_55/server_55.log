@@ -1,0 +1,67 @@
+INFO:     Started server process [1092]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:10793 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10793 - "GET /static/css/app.css?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2230 - "GET /static/js/app.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2230 - "GET /static/js/research.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10793 - "GET /static/js/history.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /static/js/inventory.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10856 - "GET /static/js/execution.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14025 - "GET /static/js/basic.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2743 - "GET /static/js/components/common.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10793 - "GET /static/js/components/graph.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2230 - "GET /static/js/components/table.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /static/js/components/glossary.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/inventory/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6044 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10199 - "GET /web-api/research/page/M08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10199 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10199 - "GET /web-api/table/research55_022?scope=product_macro_mean&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10199 - "GET /web-api/research/plot/research55_022?scope=product_macro_mean&metric=MAE HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/research/page/M10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/table/research55_017?scope=product_macro_mean&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/research/plot/research55_017?scope=product_macro_mean&metric=MAE HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:4767 - "POST /web-api/execution/runs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/execution/runs/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4767 - "GET /web-api/table/job_60c127b2e514426785523ad78e8cfa80_evaluation_overall?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11225 - "GET /web-api/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11225 - "GET /web-api/history/detail/archive_1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11225 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11225 - "GET /web-api/gallery?page=1&page_size=12&q= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11225 - "GET /web-api/graph/basic_graph_01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12711 - "GET /web-api/graph/basic_graph_02 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11603 - "GET /web-api/graph/basic_graph_04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11356 - "GET /web-api/graph/basic_graph_03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14062 - "GET /web-api/graph/basic_graph_05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6600 - "GET /web-api/graph/basic_graph_06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11225 - "GET /web-api/graph/basic_graph_07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12711 - "GET /web-api/graph/basic_graph_08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11356 - "GET /web-api/graph/basic_graph_09 HTTP/1.1" 200 OK

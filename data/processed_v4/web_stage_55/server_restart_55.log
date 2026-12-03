@@ -1,0 +1,590 @@
+INFO:     Started server process [15404]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:3825 - "GET /web-api/research/page/M07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3827 - "GET /web-api/research/page/M08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3829 - "GET /web-api/research/page/M09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3830 - "GET /web-api/research/page/M10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3831 - "GET /web-api/research/page/M11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3832 - "GET /web-api/research/page/M12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3833 - "GET /web-api/research/page/M13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3834 - "GET /web-api/research/page/M14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3835 - "GET /web-api/research/page/M19 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3838 - "GET /web-api/research/page/M21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3839 - "GET /web-api/table/research55_022?scope=product_macro_mean&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3840 - "GET /web-api/table/research55_001?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3841 - "GET /web-api/table/research55_003?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3842 - "GET /web-api/table/research55_015?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3843 - "GET /web-api/table/research55_016?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3844 - "GET /web-api/table/research55_017?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3845 - "GET /web-api/table/research55_018?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3846 - "GET /web-api/table/research55_019?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3847 - "GET /web-api/table/research55_020?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3848 - "GET /web-api/table/research55_021?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3849 - "GET /web-api/table/research55_022?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3850 - "GET /web-api/document/research55_023 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3851 - "GET /web-api/table/research55_040?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3852 - "GET /web-api/document/research55_041 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3853 - "GET /web-api/table/research55_042?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3856 - "GET /web-api/table/research55_043?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3857 - "GET /web-api/table/research55_044?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3858 - "GET /web-api/document/research55_045 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3859 - "GET /web-api/table/research55_046?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3860 - "GET /web-api/table/research55_047?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3861 - "GET /web-api/table/research55_053?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3862 - "GET /web-api/table/research55_054?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3863 - "GET /web-api/table/research55_055?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3864 - "GET /web-api/table/research55_056?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3865 - "GET /web-api/table/research55_057?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3866 - "GET /web-api/table/research55_058?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3867 - "GET /web-api/document/research55_064 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3868 - "GET /web-api/table/research55_065?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3871 - "GET /web-api/table/research55_066?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3872 - "GET /web-api/table/research55_067?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3873 - "GET /web-api/document/research55_068 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3874 - "GET /web-api/table/research55_070?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3875 - "GET /web-api/table/research55_071?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3876 - "GET /web-api/table/research55_072?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3877 - "GET /web-api/document/research55_074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3878 - "GET /web-api/document/research55_075 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3879 - "GET /web-api/table/research55_076?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3880 - "GET /web-api/table/research55_077?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3881 - "GET /web-api/table/research55_078?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3882 - "GET /web-api/document/research55_085 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3883 - "GET /web-api/document/research55_086 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3886 - "GET /web-api/table/research55_087?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3887 - "GET /web-api/table/research55_088?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3888 - "GET /web-api/table/research55_089?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3889 - "GET /web-api/table/research55_097?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3890 - "GET /web-api/table/research55_098?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3891 - "GET /web-api/table/research55_099?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3892 - "GET /web-api/table/research55_100?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3893 - "GET /web-api/table/research55_101?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3894 - "GET /web-api/document/research55_102 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3895 - "GET /web-api/table/research55_118?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3896 - "GET /web-api/table/research55_119?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3897 - "GET /web-api/document/research55_120 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3898 - "GET /web-api/table/research55_121?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3899 - "GET /web-api/table/research55_123?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3900 - "GET /web-api/table/research55_124?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3901 - "GET /web-api/document/research55_126 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3902 - "GET /web-api/document/research55_127 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3903 - "GET /web-api/table/research55_128?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3904 - "GET /web-api/table/research55_129?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3905 - "GET /web-api/table/research55_130?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3906 - "GET /web-api/table/research55_131?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3907 - "GET /web-api/table/research55_132?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3908 - "GET /web-api/document/research55_133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3909 - "GET /web-api/table/research55_134?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3910 - "GET /web-api/table/research55_135?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3911 - "GET /web-api/document/research55_136 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3912 - "GET /web-api/table/research55_137?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3913 - "GET /web-api/table/research55_138?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3914 - "GET /web-api/table/research55_139?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3915 - "GET /web-api/table/research55_140?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3916 - "GET /web-api/table/research55_141?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3917 - "GET /web-api/table/research55_142?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3918 - "GET /web-api/table/research55_143?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3919 - "GET /web-api/document/research55_144 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3920 - "GET /web-api/table/research55_145?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3921 - "GET /web-api/table/research55_146?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3922 - "GET /web-api/document/research55_147 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3923 - "GET /web-api/table/research55_148?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3924 - "GET /web-api/table/research55_149?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3925 - "GET /web-api/document/research55_150 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3926 - "GET /web-api/document/research55_151 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3927 - "GET /web-api/table/research55_152?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3928 - "GET /web-api/table/research55_153?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3929 - "GET /web-api/table/research55_154?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3930 - "GET /web-api/table/research55_155?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3931 - "GET /web-api/table/research55_156?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3932 - "GET /web-api/table/research55_157?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3933 - "GET /web-api/table/research55_158?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3934 - "GET /web-api/table/research55_159?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3935 - "GET /web-api/table/research55_160?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3936 - "GET /web-api/table/research55_161?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3937 - "GET /web-api/table/research55_162?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3940 - "GET /web-api/table/research55_163?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3941 - "GET /web-api/table/research55_164?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3942 - "GET /web-api/table/research55_165?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3943 - "GET /web-api/table/research55_166?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3944 - "GET /web-api/table/research55_167?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3945 - "GET /web-api/table/research55_168?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3946 - "GET /web-api/table/research55_169?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3947 - "GET /web-api/table/research55_170?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3948 - "GET /web-api/table/research55_171?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3949 - "GET /web-api/table/research55_172?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3950 - "GET /web-api/table/research55_173?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3951 - "GET /web-api/table/research55_174?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3952 - "GET /web-api/document/research55_175 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3953 - "GET /web-api/document/research55_176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3954 - "GET /web-api/table/research55_177?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3955 - "GET /web-api/table/research55_178?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3956 - "GET /web-api/table/research55_179?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3957 - "GET /web-api/table/research55_180?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3958 - "GET /web-api/table/research55_181?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3959 - "GET /web-api/table/research55_182?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3960 - "GET /web-api/table/research55_183?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3961 - "GET /web-api/table/research55_184?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3962 - "GET /web-api/table/research55_185?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3965 - "GET /web-api/table/research55_186?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3966 - "GET /web-api/table/research55_187?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3967 - "GET /web-api/table/research55_188?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3968 - "GET /web-api/table/research55_189?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3969 - "GET /web-api/table/research55_190?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3970 - "GET /web-api/table/research55_191?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3971 - "GET /web-api/table/research55_192?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3972 - "GET /web-api/table/research55_193?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3973 - "GET /web-api/table/research55_194?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3974 - "GET /web-api/table/research55_195?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3975 - "GET /web-api/table/research55_196?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3976 - "GET /web-api/table/research55_197?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3977 - "GET /web-api/table/research55_198?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3978 - "GET /web-api/table/research55_199?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3979 - "GET /web-api/document/research55_200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3980 - "GET /web-api/document/research55_201 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3981 - "GET /web-api/table/research55_202?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3982 - "GET /web-api/table/research55_203?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3983 - "GET /web-api/table/research55_204?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3984 - "GET /web-api/table/research55_205?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3985 - "GET /web-api/document/research55_206 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3986 - "GET /web-api/document/research55_245 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3987 - "GET /web-api/document/research55_246 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3988 - "GET /web-api/document/research55_247 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3991 - "GET /web-api/document/research55_248 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3992 - "GET /web-api/table/research55_249?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3995 - "GET /web-api/document/research55_250 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3996 - "GET /web-api/graph/basic_graph_01?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4077 - "GET /web-api/research/page/M07 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4078 - "GET /web-api/research/page/M08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4079 - "GET /web-api/research/page/M09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4080 - "GET /web-api/research/page/M10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4081 - "GET /web-api/research/page/M11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4082 - "GET /web-api/research/page/M12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4083 - "GET /web-api/research/page/M13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4084 - "GET /web-api/research/page/M14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4085 - "GET /web-api/research/page/M19 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4086 - "GET /web-api/research/page/M21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4087 - "GET /web-api/table/research55_022?scope=product_macro_mean&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4088 - "GET /web-api/table/research55_001?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4089 - "GET /web-api/table/research55_003?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4090 - "GET /web-api/table/research55_015?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4091 - "GET /web-api/table/research55_016?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4092 - "GET /web-api/table/research55_017?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4093 - "GET /web-api/table/research55_018?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4094 - "GET /web-api/table/research55_019?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4095 - "GET /web-api/table/research55_020?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4096 - "GET /web-api/table/research55_021?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4097 - "GET /web-api/table/research55_022?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4098 - "GET /web-api/document/research55_023 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4099 - "GET /web-api/table/research55_040?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4100 - "GET /web-api/document/research55_041 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4101 - "GET /web-api/table/research55_042?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4102 - "GET /web-api/table/research55_043?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4103 - "GET /web-api/table/research55_044?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4104 - "GET /web-api/document/research55_045 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4105 - "GET /web-api/table/research55_046?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4106 - "GET /web-api/table/research55_047?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4107 - "GET /web-api/table/research55_053?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4108 - "GET /web-api/table/research55_054?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4109 - "GET /web-api/table/research55_055?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4110 - "GET /web-api/table/research55_056?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4111 - "GET /web-api/table/research55_057?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4112 - "GET /web-api/table/research55_058?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4113 - "GET /web-api/document/research55_064 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4114 - "GET /web-api/table/research55_065?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4115 - "GET /web-api/table/research55_066?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4116 - "GET /web-api/table/research55_067?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4117 - "GET /web-api/document/research55_068 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4118 - "GET /web-api/table/research55_070?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4119 - "GET /web-api/table/research55_071?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4120 - "GET /web-api/table/research55_072?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4121 - "GET /web-api/document/research55_074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4122 - "GET /web-api/document/research55_075 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4123 - "GET /web-api/table/research55_076?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4124 - "GET /web-api/table/research55_077?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4125 - "GET /web-api/table/research55_078?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4126 - "GET /web-api/document/research55_085 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4127 - "GET /web-api/document/research55_086 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4128 - "GET /web-api/table/research55_087?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4129 - "GET /web-api/table/research55_088?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4130 - "GET /web-api/table/research55_089?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4131 - "GET /web-api/table/research55_097?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4132 - "GET /web-api/table/research55_098?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4133 - "GET /web-api/table/research55_099?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4134 - "GET /web-api/table/research55_100?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4135 - "GET /web-api/table/research55_101?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4136 - "GET /web-api/document/research55_102 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4137 - "GET /web-api/table/research55_118?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4138 - "GET /web-api/table/research55_119?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4139 - "GET /web-api/document/research55_120 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4140 - "GET /web-api/table/research55_121?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4141 - "GET /web-api/table/research55_123?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4142 - "GET /web-api/table/research55_124?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4143 - "GET /web-api/document/research55_126 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4144 - "GET /web-api/document/research55_127 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4145 - "GET /web-api/table/research55_128?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4146 - "GET /web-api/table/research55_129?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4147 - "GET /web-api/table/research55_130?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4148 - "GET /web-api/table/research55_131?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4149 - "GET /web-api/table/research55_132?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4150 - "GET /web-api/document/research55_133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4151 - "GET /web-api/table/research55_134?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4152 - "GET /web-api/table/research55_135?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4153 - "GET /web-api/document/research55_136 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4154 - "GET /web-api/table/research55_137?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4155 - "GET /web-api/table/research55_138?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4156 - "GET /web-api/table/research55_139?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4157 - "GET /web-api/table/research55_140?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4158 - "GET /web-api/table/research55_141?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4159 - "GET /web-api/table/research55_142?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4160 - "GET /web-api/table/research55_143?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4161 - "GET /web-api/document/research55_144 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4162 - "GET /web-api/table/research55_145?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4163 - "GET /web-api/table/research55_146?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4164 - "GET /web-api/document/research55_147 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4165 - "GET /web-api/table/research55_148?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4166 - "GET /web-api/table/research55_149?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4167 - "GET /web-api/document/research55_150 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4168 - "GET /web-api/document/research55_151 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4169 - "GET /web-api/table/research55_152?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4170 - "GET /web-api/table/research55_153?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4171 - "GET /web-api/table/research55_154?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4172 - "GET /web-api/table/research55_155?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4173 - "GET /web-api/table/research55_156?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4174 - "GET /web-api/table/research55_157?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4175 - "GET /web-api/table/research55_158?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4176 - "GET /web-api/table/research55_159?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4177 - "GET /web-api/table/research55_160?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4179 - "GET /web-api/table/research55_161?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4180 - "GET /web-api/table/research55_162?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4181 - "GET /web-api/table/research55_163?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4182 - "GET /web-api/table/research55_164?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4183 - "GET /web-api/table/research55_165?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4184 - "GET /web-api/table/research55_166?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4185 - "GET /web-api/table/research55_167?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4186 - "GET /web-api/table/research55_168?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4187 - "GET /web-api/table/research55_169?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4188 - "GET /web-api/table/research55_170?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4189 - "GET /web-api/table/research55_171?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4190 - "GET /web-api/table/research55_172?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4191 - "GET /web-api/table/research55_173?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4192 - "GET /web-api/table/research55_174?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4193 - "GET /web-api/document/research55_175 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4194 - "GET /web-api/document/research55_176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4195 - "GET /web-api/table/research55_177?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4196 - "GET /web-api/table/research55_178?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4197 - "GET /web-api/table/research55_179?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4198 - "GET /web-api/table/research55_180?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4199 - "GET /web-api/table/research55_181?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4200 - "GET /web-api/table/research55_182?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4201 - "GET /web-api/table/research55_183?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4202 - "GET /web-api/table/research55_184?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4203 - "GET /web-api/table/research55_185?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4204 - "GET /web-api/table/research55_186?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4205 - "GET /web-api/table/research55_187?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4206 - "GET /web-api/table/research55_188?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4207 - "GET /web-api/table/research55_189?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4208 - "GET /web-api/table/research55_190?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4209 - "GET /web-api/table/research55_191?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4210 - "GET /web-api/table/research55_192?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4211 - "GET /web-api/table/research55_193?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4212 - "GET /web-api/table/research55_194?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4213 - "GET /web-api/table/research55_195?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4214 - "GET /web-api/table/research55_196?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4215 - "GET /web-api/table/research55_197?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4216 - "GET /web-api/table/research55_198?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4217 - "GET /web-api/table/research55_199?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4218 - "GET /web-api/document/research55_200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4219 - "GET /web-api/document/research55_201 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4220 - "GET /web-api/table/research55_202?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4221 - "GET /web-api/table/research55_203?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4222 - "GET /web-api/table/research55_204?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4223 - "GET /web-api/table/research55_205?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4224 - "GET /web-api/document/research55_206 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4225 - "GET /web-api/document/research55_245 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4228 - "GET /web-api/document/research55_246 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4229 - "GET /web-api/document/research55_247 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4230 - "GET /web-api/document/research55_248 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4231 - "GET /web-api/table/research55_249?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4232 - "GET /web-api/document/research55_250 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4233 - "GET /web-api/graph/basic_graph_01?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4234 - "GET /web-api/graph/basic_graph_02?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4235 - "GET /web-api/graph/basic_graph_03?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4236 - "GET /web-api/graph/basic_graph_04?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4237 - "GET /web-api/graph/basic_graph_05?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4238 - "GET /web-api/graph/basic_graph_06?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4239 - "GET /web-api/graph/basic_graph_07?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4240 - "GET /web-api/graph/basic_graph_08?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4241 - "GET /web-api/graph/basic_graph_09?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4242 - "GET /web-api/graph/basic_graph_10?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4243 - "GET /web-api/graph/basic_graph_11?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4244 - "GET /web-api/graph/basic_graph_12?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4245 - "GET /web-api/graph/basic_graph_13?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4246 - "GET /web-api/graph/basic_graph_14?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4247 - "GET /web-api/graph/basic_graph_15?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4248 - "GET /web-api/graph/basic_graph_16?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4249 - "GET /web-api/graph/basic_graph_17?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4252 - "GET /web-api/graph/basic_graph_18?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4253 - "GET /web-api/graph/basic_graph_19?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4254 - "GET /web-api/graph/basic_graph_20?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4255 - "GET /web-api/graph/basic_graph_21?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4256 - "GET /web-api/graph/basic_graph_22?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4257 - "GET /web-api/graph/basic_graph_23?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4258 - "GET /web-api/graph/basic_graph_24?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4259 - "GET /web-api/graph/basic_graph_25?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4260 - "GET /web-api/graph/basic_graph_26?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4261 - "GET /web-api/graph/basic_graph_27?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4262 - "GET /web-api/graph/research55_005?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4263 - "GET /web-api/graph/research55_006?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4264 - "GET /web-api/graph/research55_007?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4265 - "GET /web-api/graph/research55_059?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4266 - "GET /web-api/graph/research55_060?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4267 - "GET /web-api/graph/research55_061?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4268 - "GET /web-api/graph/research55_062?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4269 - "GET /web-api/graph/research55_048?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4270 - "GET /web-api/graph/research55_049?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4271 - "GET /web-api/graph/research55_050?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4272 - "GET /web-api/graph/research55_051?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4273 - "GET /web-api/graph/research55_052?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4274 - "GET /web-api/graph/research55_122?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4275 - "GET /web-api/graph/research55_125?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4278 - "GET /web-api/graph/basic_graph_28?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4279 - "GET /web-api/graph/research55_008?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4280 - "GET /web-api/graph/research55_009?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4281 - "GET /web-api/graph/research55_010?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4282 - "GET /web-api/graph/research55_026?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4283 - "GET /web-api/graph/research55_027?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4284 - "GET /web-api/graph/research55_028?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4285 - "GET /web-api/graph/research55_029?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4286 - "GET /web-api/graph/research55_030?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4287 - "GET /web-api/graph/research55_031?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4288 - "GET /web-api/graph/research55_032?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4289 - "GET /web-api/graph/research55_033?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4290 - "GET /web-api/graph/research55_034?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4291 - "GET /web-api/graph/research55_035?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4292 - "GET /web-api/graph/research55_036?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4293 - "GET /web-api/graph/research55_037?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4294 - "GET /web-api/graph/research55_038?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4295 - "GET /web-api/graph/research55_039?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4296 - "GET /web-api/graph/research55_090?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4297 - "GET /web-api/graph/research55_091?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4298 - "GET /web-api/graph/research55_092?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4299 - "GET /web-api/graph/research55_093?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4300 - "GET /web-api/graph/research55_094?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4301 - "GET /web-api/graph/research55_095?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4302 - "GET /web-api/graph/research55_096?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4303 - "GET /web-api/graph/research55_251?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4304 - "GET /web-api/graph/business_forecast_png?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4305 - "GET /web-api/graph/research55_079?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4306 - "GET /web-api/graph/research55_080?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4307 - "GET /web-api/graph/research55_081?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4308 - "GET /web-api/graph/research55_082?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4309 - "GET /web-api/graph/research55_083?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4310 - "GET /web-api/graph/research55_084?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4311 - "GET /web-api/graph/research55_207?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4312 - "GET /web-api/graph/research55_208?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4313 - "GET /web-api/graph/research55_209?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4314 - "GET /web-api/graph/research55_210?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4315 - "GET /web-api/graph/research55_211?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4316 - "GET /web-api/graph/research55_212?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4317 - "GET /web-api/graph/research55_213?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4318 - "GET /web-api/graph/research55_214?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4319 - "GET /web-api/graph/research55_215?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4320 - "GET /web-api/graph/research55_216?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4321 - "GET /web-api/graph/research55_217?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4322 - "GET /web-api/graph/research55_218?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4323 - "GET /web-api/graph/research55_219?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4324 - "GET /web-api/graph/research55_220?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4325 - "GET /web-api/graph/research55_252?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4326 - "GET /web-api/graph/research55_253?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4327 - "GET /web-api/graph/research55_254?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4328 - "GET /web-api/graph/research55_255?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4329 - "GET /web-api/graph/research55_256?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4330 - "GET /web-api/graph/research55_257?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4331 - "GET /web-api/graph/research55_258?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4332 - "GET /web-api/graph/research55_259?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4333 - "GET /web-api/graph/research55_260?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4334 - "GET /web-api/graph/research55_261?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4335 - "GET /web-api/graph/research55_262?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4336 - "GET /web-api/graph/research55_263?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4337 - "GET /web-api/graph/research55_221?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4338 - "GET /web-api/graph/research55_222?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4339 - "GET /web-api/graph/research55_223?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4340 - "GET /web-api/graph/research55_224?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4341 - "GET /web-api/graph/research55_225?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4342 - "GET /web-api/graph/research55_226?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4343 - "GET /web-api/graph/research55_227?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4344 - "GET /web-api/graph/research55_228?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4345 - "GET /web-api/graph/research55_229?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4346 - "GET /web-api/graph/research55_230?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4347 - "GET /web-api/graph/research55_231?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4348 - "GET /web-api/graph/research55_232?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4349 - "GET /web-api/graph/research55_233?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4350 - "GET /web-api/graph/research55_234?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4351 - "GET /web-api/graph/research55_235?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4352 - "GET /web-api/graph/research55_236?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4353 - "GET /web-api/graph/research55_237?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4354 - "GET /web-api/graph/research55_238?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4355 - "GET /web-api/graph/research55_239?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4356 - "GET /web-api/graph/research55_240?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4357 - "GET /web-api/graph/research55_241?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4358 - "GET /web-api/graph/research55_242?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4359 - "GET /web-api/graph/research55_243?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4360 - "GET /web-api/graph/research55_244?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4361 - "GET /web-api/graph/inventory54_05?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4362 - "GET /web-api/graph/inventory54_06?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4363 - "GET /web-api/graph/inventory54_10?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4364 - "GET /web-api/graph/inventory54_11?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4365 - "GET /web-api/graph/inventory54_12?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4366 - "GET /web-api/graph/inventory54_13?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4367 - "GET /web-api/graph/inventory54_17?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4368 - "GET /web-api/graph/inventory54_07?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4369 - "GET /web-api/graph/inventory54_29?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4370 - "GET /web-api/graph/inventory54_23?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4371 - "GET /web-api/graph/inventory54_27?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4372 - "GET /web-api/graph/inventory54_24?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4373 - "GET /web-api/graph/research55_069?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4374 - "GET /web-api/graph/research55_103?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4375 - "GET /web-api/graph/research55_104?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4376 - "GET /web-api/graph/research55_105?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4377 - "GET /web-api/graph/research55_106?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4378 - "GET /web-api/graph/research55_107?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4379 - "GET /web-api/graph/research55_108?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4380 - "GET /web-api/graph/research55_109?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4381 - "GET /web-api/graph/research55_110?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4382 - "GET /web-api/graph/research55_111?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4383 - "GET /web-api/graph/research55_112?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4384 - "GET /web-api/graph/research55_113?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4385 - "GET /web-api/graph/research55_114?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4386 - "GET /web-api/graph/research55_063?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4387 - "GET /web-api/graph/research55_073?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4388 - "GET /web-api/graph/research55_115?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4389 - "GET /web-api/graph/research55_116?download=true HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:4390 - "GET /web-api/gallery HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4391 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4392 - "GET /web-api/table/research55_025 HTTP/1.1" 413 Request Entity Too Large
+INFO:     127.0.0.1:4393 - "GET /web-api/table/research55_025?model=TWO_STAGE_RF_HARD&origin_date=2025-11-20&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4394 - "GET /web-api/research/plot/research55_025?model=TWO_STAGE_RF_HARD&origin_date=2025-11-20&product_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6735 - "GET /web-api/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6736 - "GET /web-api/history/detail/60c127b2e514426785523ad78e8cfa80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6737 - "GET /web-api/history/detail/737573912aff4d9ab804d31b959db9cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6738 - "GET /web-api/history/plot/737573912aff4d9ab804d31b959db9cd?table_id=job_737573912aff4d9ab804d31b959db9cd_inventory_daily HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9777 - "GET /web-api/history/compare?left=737573912aff4d9ab804d31b959db9cd&right=737573912aff4d9ab804d31b959db9cd&left_table=job_737573912aff4d9ab804d31b959db9cd_inventory_daily&right_table=job_737573912aff4d9ab804d31b959db9cd_inventory_daily HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9778 - "GET /web-api/history/compare?left=archive_1&right=archive_2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9779 - "POST /web-api/execution/runs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:9780 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9781 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9782 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9783 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9784 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9785 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9787 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9788 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+web job failed 34862469df764aee9342d76f03d9e2bb
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 95, in _run
+    with self.resources.lock:result,evidence=compute(self,info)
+                                             ^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_research_evaluation.py", line 9, in compute
+    if spec['model_sources'].get(model)!=identifier:raise WebDataError('선택 모델과 등록 예측 자료가 다릅니다.',400)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+feedforecast.web_result_store.WebDataError: 선택 모델과 등록 예측 자료가 다릅니다.
+INFO:     127.0.0.1:7685 - "GET /web-api/execution/runs/34862469df764aee9342d76f03d9e2bb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7687 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7688 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7689 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7690 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7691 - "GET /web-api/inventory/view HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13576 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11038 - "GET /static/js/app.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13576 - "GET /static/css/app.css?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:11038 - "GET /static/js/research.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:13576 - "GET /static/js/history.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3355 - "GET /static/js/basic.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:8019 - "GET /static/js/inventory.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:8928 - "GET /static/js/components/common.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:12383 - "GET /static/js/execution.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:11038 - "GET /static/js/components/graph.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:3355 - "GET /static/js/components/table.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:8019 - "GET /static/js/components/glossary.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:8019 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/inventory/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/history/detail/archive_1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8019 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5896 - "GET /web-api/history/detail/archive_1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1655 - "GET /web-api/history/detail/archive_2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14664 - "GET /web-api/history/compare?left=archive_1&right=archive_2&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6969 - "GET /web-api/history/detail/737573912aff4d9ab804d31b959db9cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7539 - "GET /web-api/history/detail/737573912aff4d9ab804d31b959db9cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6531 - "GET /web-api/history/compare?left=737573912aff4d9ab804d31b959db9cd&right=737573912aff4d9ab804d31b959db9cd&page=1&page_size=20&left_table=job_737573912aff4d9ab804d31b959db9cd_inventory_daily&right_table=job_737573912aff4d9ab804d31b959db9cd_inventory_daily HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7396 - "GET /web-api/gallery?page=1&page_size=12&q= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9067 - "GET /web-api/gallery?page=1&page_size=12&q=&menu_id=M08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9067 - "GET /web-api/graph/research55_048 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9580 - "GET /web-api/graph/research55_050 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1546 - "GET /web-api/graph/research55_051 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10658 - "GET /web-api/graph/research55_026 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4482 - "GET /web-api/graph/research55_049 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3216 - "GET /web-api/graph/research55_052 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9067 - "GET /web-api/graph/research55_027 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9580 - "GET /web-api/graph/research55_028 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10658 - "GET /web-api/graph/research55_029 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13897 - "GET /web-api/graph/research55_030 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10499 - "GET /web-api/graph/research55_031 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9147 - "GET /web-api/graph/research55_032 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3211 - "GET /web-api/graph/research55_048?download=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3211 - "GET /web-api/research/page/M08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3211 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3211 - "GET /web-api/table/research55_022?scope=product_macro_mean&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3211 - "GET /web-api/research/plot/research55_022?scope=product_macro_mean&metric=MAE HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8195 - "GET /web-api/research/page/M09 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8195 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8195 - "GET /web-api/table/research55_053?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8195 - "GET /web-api/research/plot/research55_053?metric=MAE HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:1134 - "GET /web-api/research/page/M11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1134 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1134 - "GET /web-api/table/research55_070?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1134 - "GET /web-api/research/plot/research55_070?metric=MAE HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:5997 - "GET /web-api/research/page/M12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5997 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5997 - "GET /web-api/table/research55_076?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5997 - "GET /web-api/research/plot/research55_076?metric=MAE HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:4532 - "GET /web-api/research/page/M13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4532 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4532 - "GET /web-api/table/research55_097?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4532 - "GET /web-api/research/plot/research55_097?metric=MAE HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:9889 - "GET /web-api/research/page/M14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9889 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9889 - "GET /web-api/table/research55_118?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9889 - "GET /web-api/research/plot/research55_118?metric=MAE HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:2612 - "GET /web-api/research/page/M21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2612 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7386 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7386 - "GET /static/css/app.css?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:14996 - "GET /static/js/app.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:14996 - "GET /static/js/research.js?v=55 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7386 - "GET /static/js/history.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:7624 - "GET /static/js/inventory.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:10264 - "GET /static/js/execution.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:4078 - "GET /static/js/basic.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:7624 - "GET /static/js/components/glossary.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:7386 - "GET /static/js/components/table.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:14996 - "GET /static/js/components/graph.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:2261 - "GET /static/js/components/common.js?v=55 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:2261 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2261 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2261 - "GET /web-api/inventory/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2261 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2261 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2261 - "GET /web-api/research/page/M21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2261 - "GET /web-api/research/evaluation/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7299 - "GET /health HTTP/1.1" 200 OK

@@ -1,0 +1,12 @@
+{
+  "http_protocol": "uvicorn.protocols.http.httptools_impl",
+  "websocket_protocol": "uvicorn.protocols.websockets.websockets_sansio_impl",
+  "loaded_optional_modules": [
+    "httptools",
+    "websockets"
+  ],
+  "loaded_optional_versions": {
+    "httptools": "0.9.0",
+    "websockets": "17.4"
+  }
+}

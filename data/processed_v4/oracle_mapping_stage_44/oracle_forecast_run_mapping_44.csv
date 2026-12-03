@@ -1,0 +1,17 @@
+﻿oracle_column,oracle_type,nullable_by_HWP,source,existing_API_field,notes
+run_id,NUMBER(19),False,Oracle 생성 PK,string UUID와 다름,DB실제적재 미검증
+config_id,NUMBER(19),False,상품별 RF config 조회,config_id,DB실제적재 미검증
+forecast_base_date,DATE,False,운영 메타데이터/예측 헤더,forecast_base_date,DB실제적재 미검증
+applied_model_version,VARCHAR2(100 CHAR),False,model_name@version(100CHAR 이내),applied_model_version,DB실제적재 미검증
+applied_horizon_days,NUMBER(10),False,운영 메타데이터/예측 헤더,applied_horizon_days,DB실제적재 미검증
+training_from,DATE,False,운영 메타데이터/예측 헤더,"없음: Python result header에 training_from 미포함, trusted model metadata 필요",DB실제적재 미검증
+training_to,DATE,False,운영 메타데이터/예측 헤더,training_to,DB실제적재 미검증
+evaluation_from,DATE,True,실제 실행 평가 미실시→NULL,evaluation_from,DB실제적재 미검증
+evaluation_to,DATE,True,실제 실행 평가 미실시→NULL,evaluation_to,DB실제적재 미검증
+training_data_source,VARCHAR2(20 CHAR),False,운영 메타데이터/예측 헤더,training_data_source,DB실제적재 미검증
+run_status,VARCHAR2(20 CHAR),False,성공 수요 단계→SUCCEEDED(통합 PARTIAL과 별개),run_status,DB실제적재 미검증
+evaluation_mae_kg,"NUMBER(12,4)",True,실제 실행 평가 미실시→NULL,evaluation_mae_kg,DB실제적재 미검증
+evaluation_rmse_kg,"NUMBER(12,4)",True,실제 실행 평가 미실시→NULL,evaluation_rmse_kg,DB실제적재 미검증
+started_at,TIMESTAMP(6),False,실행 경계에서 기록. 이번예시는검증 clock,started_at,DB실제적재 미검증
+completed_at,TIMESTAMP(6),True,실행 경계에서 기록. 이번예시는검증 clock,completed_at,DB실제적재 미검증
+error_message,VARCHAR2(1000 CHAR),True,성공은NULL(추출스키마NN불일치),error_message,DB실제적재 미검증

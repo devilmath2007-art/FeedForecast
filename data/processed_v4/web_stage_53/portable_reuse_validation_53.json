@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "format_version": 2,
+  "farm_rows": 1890,
+  "product_rows": 189,
+  "weekly_rows": 27,
+  "source": "portable_v2",
+  "prediction_executed": false,
+  "model_training_executed": false
+}

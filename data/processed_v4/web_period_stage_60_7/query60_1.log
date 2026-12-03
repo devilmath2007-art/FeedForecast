@@ -1,0 +1,14 @@
+PASS U01 table sort/search/page/export keep applied scope and source
+PASS U02 invalidation removes old results/export and prevents implicit draft reload
+PASS U01/U02 obsolete table failure cannot clear a newer successful result
+PASS query generations ignore obsolete completion/failure and label uncommitted inputs
+PASS U12 empty is distinct from error in task state; error metadata is preserved
+PASS U07 late comparison cannot overwrite changed selection or re-enable CSV
+PASS U07 refresh clears previous comparison even when option replacement emits no change
+PASS U07 export validates the current conditions even without a change event
+PASS U02 late history graph cannot be attached to a different run
+PASS U02 obsolete history detail failure is ignored after selection changes
+PASS U01 sorting and paging do not commit draft table search text
+{"passed":11,"tests":["U01 table sort/search/page/export keep applied scope and source","U02 invalidation removes old results/export and prevents implicit draft reload","U01/U02 obsolete table failure cannot clear a newer successful result","query generations ignore obsolete completion/failure and label uncommitted inputs","U12 empty is distinct from error in task state; error metadata is preserved","U07 late comparison cannot overwrite changed selection or re-enable CSV","U07 refresh clears previous comparison even when option replacement emits no change","U07 export validates the current conditions even without a change event","U02 late history graph cannot be attached to a different run","U02 obsolete history detail failure is ignored after selection changes","U01 sorting and paging do not commit draft table search text"]}
+(node:38712) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

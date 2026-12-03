@@ -1,0 +1,97 @@
+[
+  {
+    "name": "OpenAPI original 10-route contract unchanged",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /health",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /api/v1/data/status",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /api/v1/models/current",
+    "status": "PASS"
+  },
+  {
+    "name": "public GET /api/v1/status",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/forecast/demand",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/inventory/projection",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/inventory/risk",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/purchase/recommendation",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST input guard /api/v1/analysis/run",
+    "status": "PASS"
+  },
+  {
+    "name": "public POST evaluation input guard",
+    "status": "PASS"
+  },
+  {
+    "name": "documentation /docs",
+    "status": "PASS"
+  },
+  {
+    "name": "documentation /redoc",
+    "status": "PASS"
+  },
+  {
+    "name": "period table CSV rows same",
+    "status": "PASS"
+  },
+  {
+    "name": "partial month observed days and kg",
+    "status": "PASS"
+  },
+  {
+    "name": "saved forecast inventory risk purchase base M15",
+    "status": "PASS"
+  },
+  {
+    "name": "saved forecast inventory risk purchase base M16",
+    "status": "PASS"
+  },
+  {
+    "name": "saved forecast inventory risk purchase base M17",
+    "status": "PASS"
+  },
+  {
+    "name": "prior approved real forecast input identity exact",
+    "status": "PASS"
+  },
+  {
+    "name": "data version dates remain separate",
+    "status": "PASS"
+  },
+  {
+    "name": "new demand completion DOES NOT extend inventory closure",
+    "status": "PASS",
+    "error": {
+      "code": "FORECAST_BASE_MISMATCH",
+      "message": "39-1 최신 예측과 재고 공통 완료 기준일/모델이 일치해야 합니다.",
+      "details": {}
+    },
+    "forecast_base": "2026-11-23",
+    "inventory_complete_through": "2026-11-21"
+  },
+  {
+    "name": "read checks created no analysis runs",
+    "status": "PASS"
+  }
+]

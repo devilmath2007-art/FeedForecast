@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "version": "tsrfh_20261121_20261127T140107_d8c80dd7",
+  "model_count": 54,
+  "training_from": "2021-11-22",
+  "training_to": "2026-11-21",
+  "training_origins": 1790,
+  "elapsed_seconds": 240.625,
+  "model_directory": "C:\\PythonStudy\\FeedForecast\\data\\operational_models_v4\\tsrfh_20261121_20261127T140107_d8c80dd7"
+}

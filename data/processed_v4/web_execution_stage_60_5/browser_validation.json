@@ -1,0 +1,37 @@
+{
+  "server": "http://127.0.0.1:8165",
+  "mode": "guarded read-only real browser",
+  "M07": {
+    "applied": {
+      "business_id": "1",
+      "product_id": "1",
+      "farm_id": "4"
+    },
+    "unapplied_farm_draft": "1",
+    "imported_farm": "4",
+    "base": "2026-11-21",
+    "state": "아직 실행하지 않았습니다.",
+    "automatic_execution": false
+  },
+  "inventory": {
+    "business_id": "1",
+    "product_id": "1",
+    "scenarios": [
+      "NO_FUTURE_RECEIPTS"
+    ],
+    "forecast_source": "legacy",
+    "farm": "",
+    "farm_disabled": true,
+    "automatic_execution": false
+  },
+  "M10": {
+    "model": "TWO_STAGE_RF_HARD",
+    "origin": "2025-11-20",
+    "missing_source_origin_explicitly_not_inherited": true,
+    "automatic_execution": false
+  },
+  "console_errors_warns": 0,
+  "server_stopped": true,
+  "status_fault_browser_test": false,
+  "status_fault_validation": "isolated RunMonitor virtual clock tests plus real FastAPI TestClient 500→200 and synthetic backend job regressions"
+}

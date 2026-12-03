@@ -1,0 +1,256 @@
+[
+  {
+    "check": "known_FK_cross_business_rejected",
+    "status": "PASS",
+    "details": "ValueError: 주문 사업자 불일치"
+  },
+  {
+    "check": "Oracle_empty_string_required_is_NULL",
+    "status": "PASS",
+    "details": "ValueError: 필수 NULL products.product_name"
+  },
+  {
+    "check": "CSV_default_blank_not_valid_Oracle_SELECT_NN",
+    "status": "PASS",
+    "details": "ValueError: 필수 NULL businesses.created_at"
+  },
+  {
+    "check": "current_validator_reproduces_error_message_NN_gap",
+    "status": "PASS",
+    "details": {
+      "code": "REQUIRED_VALUE_MISSING",
+      "message": "forecast_runs.error_message",
+      "details": {}
+    }
+  },
+  {
+    "check": "output_missing_day",
+    "status": "PASS",
+    "details": "ValueError: 상품7일 날짜 누락/중복"
+  },
+  {
+    "check": "output_duplicate_day",
+    "status": "PASS",
+    "details": "ValueError: 상품7일 날짜 누락/중복"
+  },
+  {
+    "check": "output_negative_quantity",
+    "status": "PASS",
+    "details": "ValueError: 음수 예측량"
+  },
+  {
+    "check": "output_training_to_equals_base",
+    "status": "PASS",
+    "details": "ValueError: strict 학습 날짜 위반"
+  },
+  {
+    "check": "output_missing_RF_config",
+    "status": "PASS",
+    "details": "ValueError: 상품별 RF config가 정확히 하나여야 함"
+  },
+  {
+    "check": "API_UUID_is_not_Oracle_numeric_PK",
+    "status": "PASS",
+    "details": "ValueError: 수치 형식 오류"
+  },
+  {
+    "check": "current_ID_safe_integer_businesses.business_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_products.product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_products.business_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_farms.farm_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_farms.business_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_farm_daily_consumptions.consumption_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_farm_daily_consumptions.farm_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_farm_daily_consumptions.product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_suppliers.supplier_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_suppliers.business_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_supplier_products.supplier_product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_supplier_products.supplier_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_supplier_products.product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_purchase_orders.purchase_order_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_purchase_order_items.purchase_order_item_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_purchase_order_items.purchase_order_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_purchase_order_items.supplier_product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_receipts.receipt_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_receipt_items.receipt_item_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_receipt_items.receipt_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_receipt_items.purchase_order_item_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_receipt_items.lot_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_receipt_items.movement_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_lots.lot_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_lots.product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_stock_movements.movement_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_stock_movements.lot_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_orders.order_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_orders.farm_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_order_items.order_item_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_order_items.order_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_order_items.product_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_shipments.shipment_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_shipment_items.shipment_item_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_shipment_items.shipment_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_shipment_items.order_item_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_shipment_items.lot_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_shipment_items.movement_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_forecast_configs.config_id",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "check": "current_ID_safe_integer_forecast_configs.product_id",
+    "status": "PASS",
+    "details": ""
+  }
+]

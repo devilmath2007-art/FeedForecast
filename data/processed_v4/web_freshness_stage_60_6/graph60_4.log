@@ -1,0 +1,9 @@
+PASS legend toggles one series, preserves values and common axes
+PASS all short range dates and Korean weekday labels appear
+PASS one-day forecast remains visible and 7-day helper shares plotting contract
+PASS business filters retain supplied global kg axis and white background
+PASS long date ranges use distinct sparse ticks; negative values and null gaps retained
+PASS corrected image and download URLs use the same explicit revision
+PASSED 6
+(node:40916) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

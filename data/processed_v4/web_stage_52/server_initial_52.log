@@ -1,0 +1,74 @@
+INFO:     Started server process [36892]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:10056 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14181 - "GET /static/js/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10056 - "GET /static/css/app.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10056 - "GET /static/js/components/common.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:14181 - "GET /static/js/basic.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5163 - "GET /static/js/components/glossary.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:1840 - "GET /static/js/components/table.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /static/js/components/graph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /web-api/basic/screen/M03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /web-api/table/basic_daily?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /web-api/basic/plot/timeline?dataset_id=basic_daily HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1670 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5868 - "GET /web-api/table/basic_monthly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5868 - "GET /web-api/basic/plot/timeline?dataset_id=basic_monthly HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5868 - "GET /web-api/basic/screen/M04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5868 - "GET /web-api/table/basic_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/basic/screen/M05 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/table/basic_moving_average?business_id=1&product_id=1&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/basic/plot/moving?business_id=1&product_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/table/basic_product_correlation?business_id=1&product_id=1&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/basic/plot/correlation?business_id=1&product_id=1&other_product_id=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/basic/screen/M06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/table/basic_farm_statistics?business_id=1&product_id=1&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10755 - "GET /web-api/basic/plot/farm-cycle?business_id=1&product_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7383 - "GET /web-api/table/basic_farm_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7383 - "GET /web-api/basic/plot/farm-cycle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5253 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5253 - "GET /static/css/app.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:12351 - "GET /static/js/app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:12351 - "GET /static/js/basic.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5253 - "GET /static/js/components/common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7994 - "GET /static/js/components/graph.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:12591 - "GET /static/js/components/table.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10322 - "GET /static/js/components/glossary.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:12591 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/basic/screen/M06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/table/basic_farm_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/basic/plot/farm-cycle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/table/basic_herd_monthly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/basic/plot/herd-time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/table/basic_regression_saved?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12591 - "GET /web-api/graph/basic_graph_10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4666 - "GET /web-api/basic/screen/M02 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4666 - "GET /web-api/table/basic_table_summary?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4666 - "GET /web-api/table/basic_v3_summary?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4666 - "GET /web-api/document/basic_doc_01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4666 - "GET /web-api/basic/screen/M04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4666 - "GET /web-api/table/basic_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5651 - "GET /web-api/dashboard?business_id=1&product_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5651 - "GET /web-api/table/forecast_weekly?business_id=1&product_id=1&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5651 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5651 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/basic/screen/M03 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/table/basic_daily?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8780 - "GET /web-api/table/basic_yearly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/basic/plot/timeline?dataset_id=basic_yearly HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/basic/plot/timeline?dataset_id=basic_yearly HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/download/basic_yearly?q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/basic/screen/M06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/table/basic_farm_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/basic/plot/farm-cycle?business_id=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/table/basic_farm_statistics?business_id=2&product_id=10&farm_id=11&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4574 - "GET /web-api/basic/plot/farm-cycle?business_id=2&product_id=10&farm_id=11 HTTP/1.1" 200 OK

@@ -1,0 +1,14 @@
+{
+  "baseline_files": 2613,
+  "authorized_modified_files": [
+    "api\\main.py"
+  ],
+  "unexpected_changes": [],
+  "missing": [],
+  "unchanged_stat_files": 2612,
+  "focused_sha256_files": 27,
+  "focused_sha256_changes": [
+    "api\\main.py"
+  ],
+  "full_large_data_hash_recomputed": false
+}

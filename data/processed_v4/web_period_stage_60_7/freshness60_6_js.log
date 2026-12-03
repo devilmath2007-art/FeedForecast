@@ -1,0 +1,8 @@
+PASS selected ID and view scope are requested; full/partial freshness is explicit
+PASS late response from old selected result is ignored
+PASS clear removes old freshness and invalidates pending request
+PASS transport error is unknown rather than changed and manual check can recover
+PASS late execution result metadata cannot select old freshness after a newer run
+{"passed":5,"tests":["selected ID and view scope are requested; full/partial freshness is explicit","late response from old selected result is ignored","clear removes old freshness and invalidates pending request","transport error is unknown rather than changed and manual check can recover","late execution result metadata cannot select old freshness after a newer run"]}
+(node:42448) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

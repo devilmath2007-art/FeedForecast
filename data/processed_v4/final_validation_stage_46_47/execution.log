@@ -1,0 +1,16 @@
+stage41 PASS 74
+stage42 PASS 35
+stage46_47 PASS 14
+health 200 0.079
+cold_full_HTTP 200 25.665
+warm_full_HTTP 200 12.816
+/api/v1/status 200 1.892
+/api/v1/data/status 200 1.973
+/api/v1/models/current 200 0.201
+/openapi.json 200 0.027
+demand_HTTP 200 5.667
+inventory/projection_reuse_HTTP 200 12.089
+inventory/risk_reuse_HTTP 200 11.189
+purchase/recommendation_reuse_HTTP 200 13.355
+evaluation_HTTP 200 0.042
+FINAL 649 checks; 15 tables PASS

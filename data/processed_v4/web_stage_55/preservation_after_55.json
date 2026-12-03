@@ -1,0 +1,42 @@
+{
+  "baseline_files": 2828,
+  "baseline_code_hashes": 167,
+  "missing": [],
+  "changed_existing": [
+    "api/web_execution_routes.py",
+    "api/web_routes.py",
+    "feedforecast/web_jobs.py",
+    "feedforecast/web_result_store.py",
+    "web/catalog/datasets.json",
+    "web/catalog/menus.json",
+    "web/glossary/terms_ko.json",
+    "web/templates/layout.html",
+    "web/static/css/app.css",
+    "web/static/js/app.js",
+    "web/static/js/basic.js",
+    "web/static/js/execution.js",
+    "web/static/js/inventory.js",
+    "web/static/js/components/common.js",
+    "web/static/js/components/glossary.js",
+    "web/static/js/components/graph.js",
+    "web/static/js/components/table.js"
+  ],
+  "unauthorized_changes": [],
+  "hash_changes": [
+    "api/web_execution_routes.py",
+    "api/web_routes.py",
+    "feedforecast/web_jobs.py",
+    "feedforecast/web_result_store.py",
+    "web/templates/layout.html",
+    "web/static/css/app.css",
+    "web/static/js/app.js",
+    "web/static/js/basic.js",
+    "web/static/js/execution.js",
+    "web/static/js/inventory.js",
+    "web/static/js/components/glossary.js",
+    "web/static/js/components/graph.js",
+    "web/static/js/components/table.js"
+  ],
+  "data_models_old_reports_zip_stat_unchanged": true,
+  "method": "기존 전체 파일 size·mtime_ns 비교, 기존 코드·AGENTS SHA256 비교. 대용량 기존 데이터의 전체 SHA 재계산은 하지 않음."
+}

@@ -1,0 +1,29 @@
+stage41 PASS 74
+stage42 PASS 35
+stage46_47 PASS 14
+health 200 0.104
+cold_full_HTTP 200 25.588
+warm_full_HTTP 200 13.199
+/api/v1/status 200 1.896
+/api/v1/data/status 200 1.899
+/api/v1/models/current 200 0.209
+/openapi.json 200 0.045
+demand_HTTP 200 6.09
+inventory/projection_reuse_HTTP 200 13.726
+inventory/risk_reuse_HTTP 200 12.828
+purchase/recommendation_reuse_HTTP 200 13.918
+evaluation_HTTP 200 0.053
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\tests\stage46_47\run_validation.py", line 103, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage46_47\run_validation.py", line 97, in main
+    save('portable_probe.log',result.stdout+result.stderr);check('portable_probe_exit',result.returncode==0)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage46_47\run_validation.py", line 11, in check
+    def check(name,value):http.check(name,value)
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage42\validate_http.py", line 17, in check
+    if not condition:raise AssertionError(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: portable_probe_exit

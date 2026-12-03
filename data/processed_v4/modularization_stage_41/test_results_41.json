@@ -1,0 +1,312 @@
+{
+  "tests_run": 74,
+  "passed": 74,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "preservation": {
+    "status": "PASS",
+    "baseline_files": 2397,
+    "checked": 2397,
+    "changed": [],
+    "missing": []
+  },
+  "tests": [
+    {
+      "test": "test_package.ContractTests.test_01_normal_dataframe",
+      "seconds": 1.7339999999967404
+    },
+    {
+      "test": "test_package.ContractTests.test_02_missing_column",
+      "seconds": 0.125
+    },
+    {
+      "test": "test_package.ContractTests.test_03_bad_date",
+      "seconds": 0.10899999999674037
+    },
+    {
+      "test": "test_package.ContractTests.test_04_duplicate",
+      "seconds": 0.125
+    },
+    {
+      "test": "test_package.ContractTests.test_05_unknown_completion",
+      "seconds": 0.11000000004423782
+    },
+    {
+      "test": "test_package.ContractTests.test_06_incomplete_day",
+      "seconds": 0.10899999999674037
+    },
+    {
+      "test": "test_package.ContractTests.test_07_missing_consumption_not_zero",
+      "seconds": 0.14100000000325963
+    },
+    {
+      "test": "test_package.ContractTests.test_08_short_history",
+      "seconds": 0.10899999999674037
+    },
+    {
+      "test": "test_package.ContractTests.test_09_records",
+      "seconds": 0.17199999996228144
+    },
+    {
+      "test": "test_package.ContractTests.test_10_source_not_mutated",
+      "seconds": 0.375
+    },
+    {
+      "test": "test_package.ContractTests.test_11_cross_tenant",
+      "seconds": 0.0940000000409782
+    },
+    {
+      "test": "test_package.ContractTests.test_12_required_confirmed_timestamp",
+      "seconds": 0.09399999998277053
+    },
+    {
+      "test": "test_package.ContractTests.test_13_integer_id",
+      "seconds": 0.125
+    },
+    {
+      "test": "test_package.ContractTests.test_14_latest_not_system_day",
+      "seconds": 0.10899999999674037
+    },
+    {
+      "test": "test_package.ContractTests.test_15_model_date_equal_rejected",
+      "seconds": 0.061999999976251274
+    },
+    {
+      "test": "test_package.ContractTests.test_16_training_window_strict",
+      "seconds": 0.11000000004423782
+    },
+    {
+      "test": "test_package.ContractTests.test_17_future_movement_excluded",
+      "seconds": 0.3899999999557622
+    },
+    {
+      "test": "test_package.ContractTests.test_18_month_year_leap",
+      "seconds": 0.06300000002374873
+    },
+    {
+      "test": "test_package.ContractTests.test_19_reuse_forecast_without_predict",
+      "seconds": 0.5779999999795109
+    },
+    {
+      "test": "test_package.ContractTests.test_20_independent_stages",
+      "seconds": 0.5630000000237487
+    },
+    {
+      "test": "test_package.ContractTests.test_21_data_version_mismatch",
+      "seconds": 0.125
+    },
+    {
+      "test": "test_package.ContractTests.test_22_requests_not_mixed",
+      "seconds": 0.6560000000172295
+    },
+    {
+      "test": "test_package.ContractTests.test_23_concurrent_request_isolation",
+      "seconds": 0.6089999999967404
+    },
+    {
+      "test": "test_package.ContractTests.test_24_structured_json",
+      "seconds": 0.34399999998277053
+    },
+    {
+      "test": "test_package.ContractTests.test_25_opt_in_export",
+      "seconds": 0.09399999998277053
+    },
+    {
+      "test": "test_package.ContractTests.test_26_training_connection_only",
+      "seconds": 0.09299999999348074
+    },
+    {
+      "test": "test_package.ContractTests.test_27_training_cannot_target_operating",
+      "seconds": 0.125
+    },
+    {
+      "test": "test_package.ContractTests.test_28_no_silent_failure",
+      "seconds": 0.07900000002700835
+    },
+    {
+      "test": "test_package.ContractTests.test_29_missing_file",
+      "seconds": 0.0779999999795109
+    },
+    {
+      "test": "test_package.ContractTests.test_30_missing_model",
+      "seconds": 0.07800000003771856
+    },
+    {
+      "test": "test_package.ContractTests.test_31_unsupported_product",
+      "seconds": 0.10899999999674037
+    },
+    {
+      "test": "test_package.ContractTests.test_32_research_model_never_selected",
+      "seconds": 0.09399999998277053
+    },
+    {
+      "test": "test_package.ContractTests.test_33_version_metadata_mismatch",
+      "seconds": 0.09399999998277053
+    },
+    {
+      "test": "test_package.ContractTests.test_34_feature_contract_mismatch",
+      "seconds": 0.10899999999674037
+    },
+    {
+      "test": "test_package.ContractTests.test_69_base_day_observation_is_feature",
+      "seconds": 0.07800000003771856
+    },
+    {
+      "test": "test_package.ContractTests.test_70_future_observations_cannot_change_features",
+      "seconds": 0.09399999998277053
+    },
+    {
+      "test": "test_package.EvaluationTests.test_35_mae",
+      "seconds": 0.0470000000204891
+    },
+    {
+      "test": "test_package.EvaluationTests.test_36_rmse",
+      "seconds": 0.030999999959021807
+    },
+    {
+      "test": "test_package.EvaluationTests.test_37_bias",
+      "seconds": 0.031000000017229468
+    },
+    {
+      "test": "test_package.EvaluationTests.test_38_wape",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.EvaluationTests.test_39_week",
+      "seconds": 0.031000000017229468
+    },
+    {
+      "test": "test_package.EvaluationTests.test_40_wape_zero",
+      "seconds": 0.030999999959021807
+    },
+    {
+      "test": "test_package.EvaluationTests.test_41_actual_unknown",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.EvaluationTests.test_42_actual_missing",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.EvaluationTests.test_43_key_mismatch",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.EvaluationTests.test_44_future_actual",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.EvaluationTests.test_45_multiple_models",
+      "seconds": 0.0470000000204891
+    },
+    {
+      "test": "test_package.EvaluationTests.test_46_duplicate_key",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.EvaluationTests.test_47_partial_week_not_week_metric",
+      "seconds": 0.015000000013969839
+    },
+    {
+      "test": "test_package.EvaluationTests.test_48_business_sum_first",
+      "seconds": 0.030999999959021807
+    },
+    {
+      "test": "test_package.EvaluationTests.test_74_classification_metrics",
+      "seconds": 0.06300000002374873
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_50_farm",
+      "seconds": 0.030999999959021807
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_51_product",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_52_week",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_53_lots",
+      "seconds": 0.031000000017229468
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_54_available",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_55_receipts",
+      "seconds": 0.015000000013969839
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_56_pending_shipments",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_57_projection",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_58_product_risk",
+      "seconds": 0.014999999955762178
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_59_scenarios",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_60_recommendations",
+      "seconds": 0.03200000000651926
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_61_suppliers",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_62_effect",
+      "seconds": 0.015000000013969839
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_63_same_input_same_results",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_64_model_loads_only_once",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_65_input_not_changed",
+      "seconds": 0.18800000002374873
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_66_structured_full_result",
+      "seconds": 0.875
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_67_partial_not_final_orders",
+      "seconds": 0.0
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_68_saved_forecast_adapter",
+      "seconds": 2.1719999999622814
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_71_saved_forecast_rejects_other_data",
+      "seconds": 0.5780000000377186
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_72_business_risk",
+      "seconds": 0.014999999955762178
+    },
+    {
+      "test": "test_package.RealRegressionTests.test_73_purchase_before_after",
+      "seconds": 0.01600000000325963
+    },
+    {
+      "test": "test_package.StructureTests.test_49_import_no_effects",
+      "seconds": 0.2190000000409782
+    }
+  ]
+}

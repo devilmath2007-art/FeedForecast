@@ -1,0 +1,267 @@
+{
+  "status": "PASS_WITH_ORACLE_MAPPING_BLOCK",
+  "checks": 49,
+  "failed": 0,
+  "model_version": "tsrfh_20261121_20261127T140107_d8c80dd7",
+  "model_count": 54,
+  "forecast_base_date": "2026-11-21",
+  "forecast_from": "2026-11-22",
+  "forecast_to": "2026-11-28",
+  "total_predicted_kg": 282674.0718345081,
+  "farm_rows": 1890,
+  "product_rows": 189,
+  "trained_during_prediction": false,
+  "independent_future_accuracy": null,
+  "Oracle_mapping_status": "BLOCKED_TRAINING_TO_EQUALS_FORECAST_BASE_DATE",
+  "validated_archive": "C:\\PythonStudy\\FeedForecast\\data\\processed_v4\\future_demand_runs_v4\\tsrfh_20261121_20261127T140107_d8c80dd7\\2026-11-21\\forecast_20261127T141216_f78d56de",
+  "protected_files": 565,
+  "fixture_policy": "메모리 전용 테스트. 운영 학습/원본 CSV/실제 거래에 저장하지 않음",
+  "elapsed_seconds": 120.437,
+  "tests": [
+    {
+      "check": "동적 완료일/월말/연말/윤년 2026-11-21",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2026-11-21",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2026-11-27",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2026-11-27",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2026-12-01",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2026-12-01",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2027-01-15",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2027-01-15",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2026-04-30",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2026-04-30",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2026-12-31",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2026-12-31",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2028-02-28",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2028-02-28",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "동적 완료일/월말/연말/윤년 2028-02-29",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "마지막 주문 사건과 수집 완료일 구분 2028-02-29",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "주문 완료일이 짧으면 공통 종료일 조정",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "소비 완료일이 짧으면 공통 종료일 조정",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "미완료 날짜 제외",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "소비 마지막 날 누락은 관측0이 아님",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "내부 결측 뒤 자료를 조용히 접합하지 않음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "완료 근거 없으면 확정 거부",
+      "status": "PASS",
+      "detail": "{'status': 'COMPLETENESS_UNKNOWN', 'message': 'orders 수집 완료 범위 없음', 'details': {}}"
+    },
+    {
+      "check": "소비 중복 거부",
+      "status": "PASS",
+      "detail": "{'status': 'DUPLICATE_CONSUMPTION', 'message': '소비 날짜/농가/상품 중복', 'details': {}}"
+    },
+    {
+      "check": "주문 PK 중복 거부",
+      "status": "PASS",
+      "detail": "{'status': 'DUPLICATE_OR_NULL_ID', 'message': 'orders ID 중복/NULL', 'details': {}}"
+    },
+    {
+      "check": "동일 날짜 복수 주문은 한 사건으로 합산",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "최소 이력 미확보 거부",
+      "status": "PASS",
+      "detail": "{'status': 'INSUFFICIENT_HISTORY', 'message': '최소 30일의 연속 확인 자료가 필요합니다.', 'details': {}}"
+    },
+    {
+      "check": "미완료 미래 as-of 거부",
+      "status": "PASS",
+      "detail": "{'status': 'REQUESTED_DATE_NOT_COMPLETE', 'message': '요청 기준일은 공통 완료 구간에 있어야 합니다.', 'details': {'start': '2026-11-17', 'latest_complete': '2027-01-15', 'requested': '2027-01-16'}}"
+    },
+    {
+      "check": "사업자별 완료일 최소 공통 적용",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "농가/상품별 완료일 최소 공통 적용",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "현재 인증 V4 최신 완료일",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "운영용/평가용 모델 경로 분리",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "실제 전체 자료 학습 종료",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "54 고정 아닌 실제 범위 모델 수",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "모든 저장/재로딩 프로브",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "재학습 없는 반복 저장 모델 예측",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "학습일보다 과거 기준일 모델 거부",
+      "status": "PASS",
+      "detail": "{'status': 'MODEL_TRAINED_AFTER_BASE', 'message': '모델 학습 종료일 이후가 아닌 요청 기준일에는 이 모델을 사용할 수 없습니다.', 'details': {'training_to': '2026-11-21', 'forecast_base_date': '2026-11-20'}}"
+    },
+    {
+      "check": "신규 상품은 다른 모델 대용 안 함",
+      "status": "PASS",
+      "detail": "{'status': 'MODEL_RETRAIN_REQUIRED', 'message': '신규 사업자/상품 모델이 없습니다. 다른 상품 모델을 대용하지 않습니다.', 'details': {'missing_pairs': [(1, 1026)]}}"
+    },
+    {
+      "check": "미래 주문/소비 변조와 삭제 전후 예측 불변",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "새 완료일에도 코드/재학습 없이 기준일 변경",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "일반 예측 모델 파일/포인터 불변",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "설명변수 순서/계약 불일치 거부",
+      "status": "PASS",
+      "detail": "{'status': 'FEATURE_CONTRACT_MISMATCH', 'message': '운영 모델 특징/자료형/기준값 불일치', 'details': {}}"
+    },
+    {
+      "check": "Hard 0.5 수식",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "예측 NaN/음수/범위/행 수",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "농가→사업자상품 합계 독립 대조",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "일별→주간 합계 독립 대조",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "실제 없는 미래 정확도 미계산",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Oracle 날짜 충돌 정직하게 차단",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "재실행 버전/기준일별 이전 결과 보존",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "모든 기존 입력/평가 모델/OracleCSV/ZIP 보존",
+      "status": "PASS",
+      "detail": "565개 파일"
+    }
+  ]
+}

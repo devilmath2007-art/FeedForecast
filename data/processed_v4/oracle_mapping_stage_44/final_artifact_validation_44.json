@@ -1,0 +1,12 @@
+{
+  "old_files": 2518,
+  "changed": [],
+  "missing": [],
+  "encoding_issues": [],
+  "columns": 160,
+  "views": 6,
+  "API_endpoints": 10,
+  "checks": 1051,
+  "passed": 1051,
+  "no_Oracle_connection": true
+}

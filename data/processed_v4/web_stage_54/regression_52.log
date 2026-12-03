@@ -1,0 +1,31 @@
+test_herd_ids_dates_and_stage_sum (test_basic_web.SourceTests.test_herd_ids_dates_and_stage_sum) ... ok
+test_independent_variance_std (test_basic_web.SourceTests.test_independent_variance_std) ... ok
+test_ma14_and_initial_nulls (test_basic_web.SourceTests.test_ma14_and_initial_nulls) ... ok
+test_month_year_conservation (test_basic_web.SourceTests.test_month_year_conservation) ... ok
+test_no_fit_code_and_no_old_entrypoint (test_basic_web.SourceTests.test_no_fit_code_and_no_old_entrypoint) ... ok
+test_original_05_log_all_products (test_basic_web.SourceTests.test_original_05_log_all_products) ... ok
+test_original_10_log_farm_results (test_basic_web.SourceTests.test_original_10_log_farm_results) ... ok
+test_read_only_lineage_and_complete_coverage (test_basic_web.SourceTests.test_read_only_lineage_and_complete_coverage) ... ok
+test_saved_regression_exact_four_places (test_basic_web.SourceTests.test_saved_regression_exact_four_places) ... ok
+test_all_five_screens_cover_ten_items (test_basic_web.WebTests.test_all_five_screens_cover_ten_items) ... ok
+test_all_plot_modes (test_basic_web.WebTests.test_all_plot_modes) ... ok
+test_all_registered52_sources (test_basic_web.WebTests.test_all_registered52_sources) ... ok
+test_constant_or_short_pair_undefined (test_basic_web.WebTests.test_constant_or_short_pair_undefined) ... ok
+test_correlation_matches_saved_matrix (test_basic_web.WebTests.test_correlation_matches_saved_matrix) ... ok
+test_farm_filters_download (test_basic_web.WebTests.test_farm_filters_download) ... ok
+test_glossary_and_column_terms_complete (test_basic_web.WebTests.test_glossary_and_column_terms_complete) ... ok
+test_moving_period_preserves_prior_window (test_basic_web.WebTests.test_moving_period_preserves_prior_window) ... ok
+test_no_analysis_or_model_loading (test_basic_web.WebTests.test_no_analysis_or_model_loading) ... ok
+test_no_cross_business_correlation (test_basic_web.WebTests.test_no_cross_business_correlation) ... ok
+test_openapi_still_same (test_basic_web.WebTests.test_openapi_still_same) ... ok
+test_scope_2740_is_one_product (test_basic_web.WebTests.test_scope_2740_is_one_product) ... ok
+test_sort_and_search_saved_r2 (test_basic_web.WebTests.test_sort_and_search_saved_r2) ... ok
+test_static_summary_date_not_silent (test_basic_web.WebTests.test_static_summary_date_not_silent) ... ok
+test_unregistered_documents (test_basic_web.WebTests.test_unregistered_documents) ... ok
+test_updated_web_assets_revalidate (test_basic_web.WebTests.test_updated_web_assets_revalidate) ... ok
+test_version_separation (test_basic_web.WebTests.test_version_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.952s
+
+OK

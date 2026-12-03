@@ -1,0 +1,916 @@
+--- before/tests/stage55/test_research_web.py
++++ after/tests/stage55/test_research_web.py
+@@ -1,112 +1,112 @@
+-import csv,json,math,tempfile,time,unittest
+-from pathlib import Path
+-from collections import defaultdict
+-from unittest.mock import patch
+-from fastapi.testclient import TestClient
+-from api.main import create_app
+-from api.dependencies import Resources
+-from api.web_execution_routes import RunRequest
+-from feedforecast.web_result_store import WebResultStore,WebDataError
+-from feedforecast.web_jobs import WebJobs
+-from feedforecast.web_history import runs
+-R=Path(__file__).resolve().parents[2]
+-def read(path):
+-    with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+-
+-class ResearchTests(unittest.TestCase):
+-    def setUp(self):self.store=WebResultStore(R)
+-    def source(self,file):return next(d for d in self.store.registry() if d['path']=='data/processed_v4/'+file)
+-    def test_all_sixteen_metrics_equal_original(self):
+-        item=self.source('model_comparison_summary_v4.csv');actual=self.store.table(item['id'],scope='product_macro_mean',all_rows=True)
+-        original=[r for r in read(R/item['path']) if r['scope']=='product_macro_mean'];self.assertEqual(len(actual['rows']),16)
+-        self.assertEqual({r['model'] for r in actual['rows']},set(self.store.json('web/catalog/research_evaluation.json')['model_sources']))
+-        for row,old in zip(sorted(actual['rows'],key=lambda x:x['model']),sorted(original,key=lambda x:x['model'])):
+-            for col in ['MAE','RMSE','MAE_7days','Bias','WAPE']:self.assertEqual(row[col],old[col])
+-    def test_small_tables_and_large_guard(self):
+-        item=self.source('extended_rf_forecast_results_v4.csv');path=(R/item['path']).resolve();original_open=Path.open
+-        def guard(p,*args,**kw):
+-            if p.resolve()==path:raise AssertionError('큰 파일의 무조건 초기 읽기 금지')
+-            return original_open(p,*args,**kw)
+-        with patch.object(Path,'open',guard):
+-            with self.assertRaises(WebDataError) as e:self.store.table(item['id'])
+-            self.assertEqual(e.exception.status,413)
+-    def test_selected_raw_details_and_actuals(self):
+-        source=self.source('extended_rf_forecast_results_v4.csv');d=self.store.table(source['id'],model='RF-A',origin_date='2025-11-20',business_id='1',product_id='1',all_rows=True)
+-        self.assertEqual(len(d['rows']),7);self.assertEqual({r['horizon_day'] for r in d['rows']},{str(i) for i in range(1,8)})
+-        truth={(r['date'],r['product_id']):float(r['demand_kg']) for r in read(R/'data/processed_v4/test_demand_v4.csv')}
+-        for r in d['rows']:self.assertAlmostEqual(float(r['actual_kg']),truth[(r['forecast_date'],r['product_id'])],places=8)
+-    def test_png_catalog_all_and_same_path(self):
+-        gallery=self.store.json('web/catalog/graph_gallery.json');assets=read(R/'data/processed_v4/web_design_stage_50/source_asset_inventory_50.csv');paths={r['relative_path'].replace('\\','/') for r in assets if r['suffix']=='.png'}
+-        self.assertEqual(len(gallery),153);self.assertEqual({g['path'] for g in gallery},paths)
+-        for g in gallery:self.assertEqual(self.store.resolve(self.store.registered(g['id'],'png')),R/g['path'])
+-    def test_glossary_complete(self):
+-        terms={t['term_id']:t for t in self.store.json('web/glossary/terms_ko.json')};self.assertGreaterEqual(len(terms),165)
+-        for spec in self.store.json('web/catalog/research_pages.json'):
+-            for id in spec['term_ids']:
+-                self.assertIn(id,terms)
+-                for key in ['english','word_meanings','definition','formula','example','project_usage','interpretation','limitations']:self.assertTrue(terms[id][key],(id,key))
+-        self.assertIn('origin−k+1',terms['lag']['formula'])
+-    def test_get_does_not_predict_or_train(self):
+-        with patch('feedforecast.AnalysisService.forecast_demand',side_effect=AssertionError('GET predict')),patch('feedforecast.AnalysisService.train_candidate',side_effect=AssertionError('GET train')),TestClient(create_app()) as c:
+-            for menu in ['M07','M08','M09','M10','M11','M12','M13','M14','M19','M21']:self.assertEqual(c.get('/web-api/research/page/'+menu).status_code,200)
+-            for p in ['/web-api/gallery','/web-api/history','/web-api/history/detail/archive_1']:self.assertEqual(c.get(p).status_code,200)
+-    def test_gallery_pagination_filters_and_download(self):
+-        with TestClient(create_app()) as c:
+-            a=c.get('/web-api/gallery?page_size=12').json();b=c.get('/web-api/gallery?page=2&page_size=12').json();self.assertEqual(a['total'],153);self.assertEqual(len(a['rows']),12);self.assertFalse({r['id'] for r in a['rows']}&{r['id'] for r in b['rows']})
+-            archive=c.get('/web-api/gallery?kind=archived_run').json();self.assertGreater(archive['total'],0);self.assertTrue(all(r['kind']=='archived_run' for r in archive['rows']))
+-            d=c.get('/web-api/graph/'+a['rows'][0]['id']+'?download=true',headers={'Range':'bytes=0-7'});self.assertEqual(d.status_code,206);self.assertEqual(d.content,b'\x89PNG\r\n\x1a\n');self.assertIn('attachment',d.headers['content-disposition'])
+-    def test_paths_and_cross_history_tables_rejected(self):
+-        with TestClient(create_app()) as c:
+-            self.assertEqual(c.get('/web-api/research/page/../x').status_code,404)
+-            self.assertEqual(c.get('/web-api/history/detail/not-a-run').status_code,404)
+-            self.assertEqual(c.get('/web-api/history/compare?left=archive_1&right=archive_2&left_table=available&right_table=available').status_code,400)
+-    def test_old_conditions_not_falsely_equal(self):
+-        with TestClient(create_app()) as c:
+-            d=c.get('/web-api/history/compare?left=archive_1&right=archive_2').json();self.assertFalse(d['same_conditions']);self.assertTrue(any(r['equal'] is None for r in d['conditions']));self.assertNotEqual(d['conditions'][1]['left'],d['conditions'][1]['right'])
+-    def test_identical_result_deltas_and_null(self):
+-        id='737573912aff4d9ab804d31b959db9cd'
+-        with TestClient(create_app()) as c:
+-            d=c.get('/web-api/history/detail/'+id).json();table=next(t['id'] for t in d['tables'] if t['id'].endswith('_purchase_recommendations'))
+-            x=c.get('/web-api/history/compare',params=dict(left=id,right=id,left_table=table,right_table=table)).json();self.assertTrue(x['same_conditions']);self.assertEqual(x['total'],189)
+-            for row in x['rows']:
+-                for key,value in row.items():
+-                    if key.endswith('_right_minus_left'):self.assertTrue(value is None or float(value)==0)
+-    def test_interrupted_separate_without_mutation(self):
+-        record=dict(run_id='a'*32,state='FAILED',error='서버 중단으로 완료되지 않은 실행입니다.',scope={},tables=[])
+-        class Jobs:
+-            def history(self):return [record]
+-        d=runs(self.store,Jobs())[-1];self.assertEqual(d['state'],'INTERRUPTED');self.assertEqual(d['raw_state'],'FAILED');self.assertEqual(record['state'],'FAILED')
+-    def test_actual_prediction_plot_from_stored(self):
+-        item=self.source('ma_forecast_results_v4.csv')
+-        with TestClient(create_app()) as c:
+-            d=c.get('/web-api/research/plot/'+item['id'],params=dict(model='MA7',origin_date='2025-11-20',product_id='1')).json();self.assertEqual(len(d['points']),7);self.assertEqual({s['key'] for s in d['series']},{'actual_kg','predicted_kg'})
+-    def test_openapi_preserved(self):
+-        with TestClient(create_app()) as c:self.assertEqual(c.get('/openapi.json').json(),json.loads((R/'data/processed_v4/api_documentation_stage_45/openapi_45.json').read_text(encoding='utf-8')))
+-    def test_safe_evaluation_schema(self):
+-        for q in [dict(operations=['research_evaluation']),dict(operations=['research_evaluation','forecast'],research_dataset_id='research55_001',research_model='MA7',research_origin_date='2025-11-20'),dict(operations=['research_evaluation'],research_dataset_id='research55_001',research_model='MA7',research_origin_date='2025-11-20',farm_id='1')]:
+-            with self.assertRaises(ValueError):RunRequest(**q)
+-    def test_bootstrap_and_adverse_research_not_hidden(self):
+-        item=self.source('model_comparison_bootstrap_v4.csv');d=self.store.table(item['id'],all_rows=True)['rows'];row=next(r for r in d if r['new_model']=='TWO_STAGE_RF_HARD' and r['reference_model']=='RF-B' and r['metric']=='MAE');self.assertEqual(row['includes_zero'],'True')
+-        ablation=self.store.table(self.source('extended_forecast_ablation_v4.csv')['id'],all_rows=True)['rows'];self.assertTrue(any(float(r['MAE_difference'])>0 for r in ablation))
+-
+-class EvaluationTests(unittest.TestCase):
+-    def test_evaluation_only_saved_tables_independent_metrics(self):
+-        resources=Resources();store=WebResultStore(R);spec=store.json('web/catalog/research_evaluation.json')
+-        with tempfile.TemporaryDirectory(dir=R/'data/processed_v4/web_stage_55') as tmp:
+-            jobs=WebJobs(resources,store,Path(tmp));store.job_lookup=jobs.registered
+-            try:
+-                request=dict(operations=['research_evaluation'],research_dataset_id=spec['model_sources']['MA7'],research_model='MA7',research_origin_date='2025-11-20',business_id='1',product_id='1')
+-                with patch.object(resources.service,'forecast_demand',side_effect=AssertionError('predict forbidden')),patch.object(resources.service,'train_candidate',side_effect=AssertionError('train forbidden')):
+-                    result=jobs.submit(request);deadline=time.monotonic()+30
+-                    while time.monotonic()<deadline:
+-                        result=jobs.info(result['run_id'])
+-                        if result['state'] not in ['QUEUED','RUNNING']:break
+-                        time.sleep(.05)
+-                    self.assertEqual(result['state'],'COMPLETED',result);self.assertIsNone(result['model_version']);self.assertTrue(result['scope']['is_partial'])
+-                    table=next(t for t in result['tables'] if t['id'].endswith('_evaluation_overall'));actual=store.table(table['id'])['rows'][0]
+-                    rows=store.table(spec['model_sources']['MA7'],model='MA7',origin_date='2025-11-20',product_id='1',all_rows=True)['rows'];errors=[float(r['predicted_kg'])-float(r['actual_kg']) for r in rows];volume=sum(float(r['actual_kg']) for r in rows)
+-                    expected=dict(MAE=sum(map(abs,errors))/7,RMSE=math.sqrt(sum(e*e for e in errors)/7),Bias=sum(errors)/7,MAE_7days=abs(sum(errors)),WAPE=sum(map(abs,errors))/volume*100)
+-                    for k,v in expected.items():self.assertAlmostEqual(float(actual[k]),v,places=7)
+-            finally:jobs.close();resources.close()
+-
+-if __name__=='__main__':unittest.main()
++import csv,json,math,tempfile,time,unittest
++from pathlib import Path
++from collections import defaultdict
++from unittest.mock import patch
++from fastapi.testclient import TestClient
++from api.main import create_app
++from api.dependencies import Resources
++from api.web_execution_routes import RunRequest
++from feedforecast.web_result_store import WebResultStore,WebDataError
++from feedforecast.web_jobs import WebJobs
++from feedforecast.web_history import runs
++R=Path(__file__).resolve().parents[2]
++def read(path):
++    with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
++
++class ResearchTests(unittest.TestCase):
++    def setUp(self):self.store=WebResultStore(R)
++    def source(self,file):return next(d for d in self.store.registry() if d['path']=='data/processed_v4/'+file)
++    def test_all_sixteen_metrics_equal_original(self):
++        item=self.source('model_comparison_summary_v4.csv');actual=self.store.table(item['id'],scope='product_macro_mean',all_rows=True)
++        original=[r for r in read(R/item['path']) if r['scope']=='product_macro_mean'];self.assertEqual(len(actual['rows']),16)
++        self.assertEqual({r['model'] for r in actual['rows']},set(self.store.json('web/catalog/research_evaluation.json')['model_sources']))
++        for row,old in zip(sorted(actual['rows'],key=lambda x:x['model']),sorted(original,key=lambda x:x['model'])):
++            for col in ['MAE','RMSE','MAE_7days','Bias','WAPE']:self.assertEqual(row[col],old[col])
++    def test_small_tables_and_large_guard(self):
++        item=self.source('extended_rf_forecast_results_v4.csv');path=(R/item['path']).resolve();original_open=Path.open
++        def guard(p,*args,**kw):
++            if p.resolve()==path:raise AssertionError('큰 파일의 무조건 초기 읽기 금지')
++            return original_open(p,*args,**kw)
++        with patch.object(Path,'open',guard):
++            with self.assertRaises(WebDataError) as e:self.store.table(item['id'])
++            self.assertEqual(e.exception.status,413)
++    def test_selected_raw_details_and_actuals(self):
++        source=self.source('extended_rf_forecast_results_v4.csv');d=self.store.table(source['id'],model='RF-A',origin_date='2025-11-20',business_id='1',product_id='1',all_rows=True)
++        self.assertEqual(len(d['rows']),7);self.assertEqual({r['horizon_day'] for r in d['rows']},{str(i) for i in range(1,8)})
++        truth={(r['date'],r['product_id']):float(r['demand_kg']) for r in read(R/'data/processed_v4/test_demand_v4.csv')}
++        for r in d['rows']:self.assertAlmostEqual(float(r['actual_kg']),truth[(r['forecast_date'],r['product_id'])],places=8)
++    def test_png_catalog_all_and_same_path(self):
++        gallery=self.store.json('web/catalog/graph_gallery.json');assets=read(R/'data/processed_v4/web_design_stage_50/source_asset_inventory_50.csv');paths={r['relative_path'].replace('\\','/') for r in assets if r['suffix']=='.png'}
++        self.assertEqual(len(gallery),153);self.assertEqual({g.get('original_path',g['path']) for g in gallery},paths)
++        for g in gallery:self.assertEqual(self.store.resolve(self.store.registered(g['id'],'png')),R/g['path'])
++    def test_glossary_complete(self):
++        terms={t['term_id']:t for t in self.store.json('web/glossary/terms_ko.json')};self.assertGreaterEqual(len(terms),165)
++        for spec in self.store.json('web/catalog/research_pages.json'):
++            for id in spec['term_ids']:
++                self.assertIn(id,terms)
++                for key in ['english','word_meanings','definition','formula','example','project_usage','interpretation','limitations']:self.assertTrue(terms[id][key],(id,key))
++        self.assertIn('origin−k+1',terms['lag']['formula'])
++    def test_get_does_not_predict_or_train(self):
++        with patch('feedforecast.AnalysisService.forecast_demand',side_effect=AssertionError('GET predict')),patch('feedforecast.AnalysisService.train_candidate',side_effect=AssertionError('GET train')),TestClient(create_app()) as c:
++            for menu in ['M07','M08','M09','M10','M11','M12','M13','M14','M19','M21']:self.assertEqual(c.get('/web-api/research/page/'+menu).status_code,200)
++            for p in ['/web-api/gallery','/web-api/history','/web-api/history/detail/archive_1']:self.assertEqual(c.get(p).status_code,200)
++    def test_gallery_pagination_filters_and_download(self):
++        with TestClient(create_app()) as c:
++            a=c.get('/web-api/gallery?page_size=12').json();b=c.get('/web-api/gallery?page=2&page_size=12').json();self.assertEqual(a['total'],153);self.assertEqual(len(a['rows']),12);self.assertFalse({r['id'] for r in a['rows']}&{r['id'] for r in b['rows']})
++            archive=c.get('/web-api/gallery?kind=archived_run').json();self.assertGreater(archive['total'],0);self.assertTrue(all(r['kind']=='archived_run' for r in archive['rows']))
++            d=c.get('/web-api/graph/'+a['rows'][0]['id']+'?download=true',headers={'Range':'bytes=0-7'});self.assertEqual(d.status_code,206);self.assertEqual(d.content,b'\x89PNG\r\n\x1a\n');self.assertIn('attachment',d.headers['content-disposition'])
++    def test_paths_and_cross_history_tables_rejected(self):
++        with TestClient(create_app()) as c:
++            self.assertEqual(c.get('/web-api/research/page/../x').status_code,404)
++            self.assertEqual(c.get('/web-api/history/detail/not-a-run').status_code,404)
++            self.assertEqual(c.get('/web-api/history/compare?left=archive_1&right=archive_2&left_table=available&right_table=available').status_code,400)
++    def test_old_conditions_not_falsely_equal(self):
++        with TestClient(create_app()) as c:
++            d=c.get('/web-api/history/compare?left=archive_1&right=archive_2').json();self.assertFalse(d['same_conditions']);self.assertTrue(any(r['equal'] is None for r in d['conditions']));self.assertNotEqual(d['conditions'][1]['left'],d['conditions'][1]['right'])
++    def test_identical_result_deltas_and_null(self):
++        id='737573912aff4d9ab804d31b959db9cd'
++        with TestClient(create_app()) as c:
++            d=c.get('/web-api/history/detail/'+id).json();table=next(t['id'] for t in d['tables'] if t['id'].endswith('_purchase_recommendations'))
++            x=c.get('/web-api/history/compare',params=dict(left=id,right=id,left_table=table,right_table=table)).json();self.assertTrue(x['same_conditions']);self.assertEqual(x['total'],189)
++            for row in x['rows']:
++                for key,value in row.items():
++                    if key.endswith('_right_minus_left'):self.assertTrue(value is None or float(value)==0)
++    def test_interrupted_separate_without_mutation(self):
++        record=dict(run_id='a'*32,state='FAILED',error='서버 중단으로 완료되지 않은 실행입니다.',scope={},tables=[])
++        class Jobs:
++            def history(self):return [record]
++        d=runs(self.store,Jobs())[-1];self.assertEqual(d['state'],'INTERRUPTED');self.assertEqual(d['raw_state'],'FAILED');self.assertEqual(record['state'],'FAILED')
++    def test_actual_prediction_plot_from_stored(self):
++        item=self.source('ma_forecast_results_v4.csv')
++        with TestClient(create_app()) as c:
++            d=c.get('/web-api/research/plot/'+item['id'],params=dict(model='MA7',origin_date='2025-11-20',product_id='1')).json();self.assertEqual(len(d['points']),7);self.assertEqual({s['key'] for s in d['series']},{'actual_kg','predicted_kg'})
++    def test_openapi_preserved(self):
++        with TestClient(create_app()) as c:self.assertEqual(c.get('/openapi.json').json(),json.loads((R/'data/processed_v4/api_documentation_stage_45/openapi_45.json').read_text(encoding='utf-8')))
++    def test_safe_evaluation_schema(self):
++        for q in [dict(operations=['research_evaluation']),dict(operations=['research_evaluation','forecast'],research_dataset_id='research55_001',research_model='MA7',research_origin_date='2025-11-20'),dict(operations=['research_evaluation'],research_dataset_id='research55_001',research_model='MA7',research_origin_date='2025-11-20',farm_id='1')]:
++            with self.assertRaises(ValueError):RunRequest(**q)
++    def test_bootstrap_and_adverse_research_not_hidden(self):
++        item=self.source('model_comparison_bootstrap_v4.csv');d=self.store.table(item['id'],all_rows=True)['rows'];row=next(r for r in d if r['new_model']=='TWO_STAGE_RF_HARD' and r['reference_model']=='RF-B' and r['metric']=='MAE');self.assertEqual(row['includes_zero'],'True')
++        ablation=self.store.table(self.source('extended_forecast_ablation_v4.csv')['id'],all_rows=True)['rows'];self.assertTrue(any(float(r['MAE_difference'])>0 for r in ablation))
++
++class EvaluationTests(unittest.TestCase):
++    def test_evaluation_only_saved_tables_independent_metrics(self):
++        resources=Resources();store=WebResultStore(R);spec=store.json('web/catalog/research_evaluation.json')
++        with tempfile.TemporaryDirectory(dir=R/'data/processed_v4/web_stage_55') as tmp:
++            jobs=WebJobs(resources,store,Path(tmp));store.job_lookup=jobs.registered
++            try:
++                request=dict(operations=['research_evaluation'],research_dataset_id=spec['model_sources']['MA7'],research_model='MA7',research_origin_date='2025-11-20',business_id='1',product_id='1')
++                with patch.object(resources.service,'forecast_demand',side_effect=AssertionError('predict forbidden')),patch.object(resources.service,'train_candidate',side_effect=AssertionError('train forbidden')):
++                    result=jobs.submit(request);deadline=time.monotonic()+30
++                    while time.monotonic()<deadline:
++                        result=jobs.info(result['run_id'])
++                        if result['state'] not in ['QUEUED','RUNNING']:break
++                        time.sleep(.05)
++                    self.assertEqual(result['state'],'COMPLETED',result);self.assertIsNone(result['model_version']);self.assertTrue(result['scope']['is_partial'])
++                    table=next(t for t in result['tables'] if t['id'].endswith('_evaluation_overall'));actual=store.table(table['id'])['rows'][0]
++                    rows=store.table(spec['model_sources']['MA7'],model='MA7',origin_date='2025-11-20',product_id='1',all_rows=True)['rows'];errors=[float(r['predicted_kg'])-float(r['actual_kg']) for r in rows];volume=sum(float(r['actual_kg']) for r in rows)
++                    expected=dict(MAE=sum(map(abs,errors))/7,RMSE=math.sqrt(sum(e*e for e in errors)/7),Bias=sum(errors)/7,MAE_7days=abs(sum(errors)),WAPE=sum(map(abs,errors))/volume*100)
++                    for k,v in expected.items():self.assertAlmostEqual(float(actual[k]),v,places=7)
++            finally:jobs.close();resources.close()
++
++if __name__=='__main__':unittest.main()
+--- before/tests/stage60_4/correct_figures.py
++++ after/tests/stage60_4/correct_figures.py
+@@ -0,0 +1,44 @@
++"""Regenerate only the five audited monthly charts from saved metrics; no research imports."""
++from pathlib import Path
++import csv,json,hashlib
++import matplotlib
++matplotlib.use('Agg')
++import matplotlib.pyplot as plt
++from matplotlib.patches import Patch
++ROOT=Path(__file__).resolve().parents[2]
++OUT=ROOT/'data/processed_v4/web_visual_stage_60_4'
++
++def generate():
++    source=ROOT/'data/processed_v4/model_stability_40_4/model_stability_monthly_metrics_40_4.csv'
++    with source.open(encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))
++    folder=OUT/'figures';folder.mkdir(exist_ok=True)
++    plt.rcParams.update({'font.family':'Malgun Gothic','axes.unicode_minus':False,'figure.facecolor':'white','axes.facecolor':'white','text.color':'#213a56','axes.labelcolor':'#213a56','xtick.color':'#213a56','ytick.color':'#213a56'})
++    records=[]
++    for index,metric in enumerate(['MAE','RMSE','MAE_7days','Bias','WAPE'],2):
++        scope='all_product_cases_micro' if metric=='WAPE' else 'product_macro_mean'
++        selected=[r for r in rows if r['scope']==scope];months=sorted({r['validation_month'] for r in selected});values={arm:[next(r[metric] for r in selected if r['arm']==arm and r['validation_month']==month) for month in months] for arm in ['A','B']}
++        fig,ax=plt.subplots(figsize=(11,6));x=list(range(len(months)))
++        for arm,offset,color,label in [('A',-.18,'#1f77b4','A 고정'),('B',.18,'#ff7f0e','B 월별 재학습')]:
++            ax.bar([v+offset for v in x],[float(v) for v in values[arm]],width=.36,color=color,label=label)
++        ax.axhline(0,color='gray',lw=.5,label='_nolegend_')
++        ax.set(xticks=x,xticklabels=months,xlabel='평가월',ylabel='%' if metric=='WAPE' else 'kg',title='월별 '+metric+(' (전체 물량 비율)' if metric=='WAPE' else ' (상품 지표 평균)'))
++        # Explicit bar handles prevent the zero reference line from being mistaken for A.
++        ax.legend(handles=[Patch(facecolor='#1f77b4',label='A 고정'),Patch(facecolor='#ff7f0e',label='B 월별 재학습')])
++        fig.suptitle('2026년8~10월 | A: 2025-11-20 고정 | B: 월초 재학습 | 저장 지표의 범례 정정본',fontsize=10)
++        fig.tight_layout();name=f'40_4_{index:02d}_{metric}.png';target=folder/name;fig.savefig(target,dpi=140,bbox_inches='tight',facecolor='white');plt.close(fig)
++        original=ROOT/'data/processed_v4/model_stability_40_4/figures'/name
++        records.append(dict(metric=metric,scope=scope,months=months,values=values,legend={'A':'#1f77b4','B':'#ff7f0e','zero_line':'excluded'},original=original.relative_to(ROOT).as_posix(),original_sha256=hashlib.sha256(original.read_bytes()).hexdigest(),corrected=target.relative_to(ROOT).as_posix(),corrected_sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
++    (OUT/'correction_manifest.json').write_text(json.dumps({'source':source.relative_to(ROOT).as_posix(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'figures':records},ensure_ascii=False,indent=2),encoding='utf-8')
++    return records
++if __name__=='__main__':
++    records=generate()
++    for file in ['web/catalog/datasets.json','web/catalog/graph_gallery.json']:
++        path=ROOT/file;data=json.loads(path.read_text(encoding='utf-8'))
++        for item in data:
++            record=next((r for r in records if item.get('path')==r['original']),None)
++            if record:
++                item['original_path']=item['path'];item['path']=record['corrected'];item['correction']='60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존.'
++                if file.endswith('datasets.json'):
++                    item['legend']='A 고정=파랑 막대 · B 월별 재학습=주황 막대 · 회색=0 기준선';item['note']+=' 범례 정정본(60-4), 저장 지표·원본 보존.'
++        path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
++    print('Generated exactly five corrected figures and updated existing registered IDs.')
+--- before/tests/stage60_4/test_graph.mjs
++++ after/tests/stage60_4/test_graph.mjs
+@@ -0,0 +1,26 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import vm from 'node:vm';
++class N{
++ constructor(tag){this.tagName=tag;this.children=[];this.attrs={};this.dataset={};this.style={display:''};}
++ setAttribute(k,v){this.attrs[k]=String(v);if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=String(v);}
++ getAttribute(k){return this.attrs[k]??null;}
++ append(...ns){for(const n of ns){n.parent=this;this.children.push(n);}}
++ matches(selector){return selector==='svg'?this.tagName==='svg':selector.startsWith('[data-')?Object.hasOwn(this.attrs,selector.slice(1,-1)):false;}
++ querySelectorAll(selector){return this.children.flatMap(n=>[...(n.matches(selector)?[n]:[]),...n.querySelectorAll(selector)]);}
++ contains(n){return n===this||this.children.some(c=>c.contains(n));}
++ closest(selector){return this.matches(selector)?this:this.parent?.closest(selector);}
++}
++const context=vm.createContext({document:{createElementNS:(_,tag)=>new N(tag)},Number,Math,Set,Object,Array,String,console});
++const graph=new vm.SourceTextModule(fs.readFileSync('web/static/js/components/graph.js','utf8'),{context});
++await graph.link(()=>new vm.SourceTextModule('export function element(){};export const number=(v,n)=>Number(v).toFixed(n);',{context}));await graph.evaluate();
++const {plotGraph,businessGraph,forecastGraph,graphImageUrl,bindLegend}=graph.namespace;let count=0;
++const test=(name,f)=>{f();count++;console.log('PASS',name);};
++const data={type:'line',title:'test',x_label:'날짜',y_label:'kg',series:[{key:'a',label:'A'},{key:'b',label:'B'}],points:[{x:'2026-11-22',values:{a:2,b:8}},{x:'2026-11-23',values:{a:null,b:9}},{x:'2026-11-24',values:{a:4,b:5}}]};
++test('legend toggles one series, preserves values and common axes',()=>{const before=JSON.stringify(data),s=plotGraph(data),axis=[s.dataset.yMin,s.dataset.yMax],b=s.querySelectorAll('[data-legend-key]')[0],groups=s.querySelectorAll('[data-series-key]');s.onclick({target:b,type:'click',preventDefault(){}});assert.equal(groups[0].style.display,'none');assert.equal(groups[1].style.display,'');assert.equal(b.getAttribute('aria-pressed'),'false');assert.deepEqual([s.dataset.yMin,s.dataset.yMax],axis);assert.equal(JSON.stringify(data),before);bindLegend(s);s.onkeydown({target:b,type:'keydown',key:' ',preventDefault(){}});assert.equal(groups[0].style.display,'');});
++test('all short range dates and Korean weekday labels appear',()=>{assert.equal(plotGraph(data).querySelectorAll('[data-axis-label]').length,3);const weekday={...data,x_label:'요일(0=월~6=일)',points:Array.from({length:7},(_,i)=>({x:String(i),values:{a:1,b:2}}))};assert.deepEqual(Array.from(plotGraph(weekday).querySelectorAll('[data-axis-label]'),n=>n.textContent),['월요일','화요일','수요일','목요일','금요일','토요일','일요일']);});
++test('one-day forecast remains visible and 7-day helper shares plotting contract',()=>{const one=forecastGraph({daily:[{date:'2026-11-22',predicted_kg:'19.75'}]});assert.equal(one.querySelectorAll('[data-series-key]')[0].children.filter(n=>n.tagName==='circle').length,1);assert.equal(one.querySelectorAll('[data-axis-label]').length,1);});
++test('business filters retain supplied global kg axis and white background',()=>{const s=businessGraph([{business_id:'1',predicted_kg:'20'}],[],100);assert.equal(s.dataset.axisMax,'100');assert.ok(s.children.some(n=>n.tagName==='rect'&&n.getAttribute('fill')==='#ffffff'));});
++test('long date ranges use distinct sparse ticks; negative values and null gaps retained',()=>{const s=plotGraph({...data,points:Array.from({length:30},(_,i)=>({x:String(i),values:{a:i===2?null:-i,b:i}}))});assert.equal(s.querySelectorAll('[data-axis-label]').length,5);assert.equal(s.dataset.yMin,'-29');});
++test('corrected image and download URLs use the same explicit revision',()=>{assert.equal(graphImageUrl('research55_103'),'/web-api/graph/research55_103?revision=60-4');assert.equal(graphImageUrl('research55_103',true),'/web-api/graph/research55_103?revision=60-4&download=true');});
++console.log('PASSED',count);
+--- before/tests/stage60_4/test_visual.py
++++ after/tests/stage60_4/test_visual.py
+@@ -0,0 +1,44 @@
++"""Saved graph, glossary, forecast source contracts; no model/research execution."""
++import csv,json,hashlib,unittest
++from decimal import Decimal
++from pathlib import Path
++from unittest.mock import patch
++from fastapi.testclient import TestClient
++from api.main import create_app
++from feedforecast import AnalysisService
++ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'data/processed_v4/web_visual_stage_60_4'
++class VisualContracts(unittest.TestCase):
++    def test_five_corrected_files_source_and_registry(self):
++        manifest=json.loads((OUT/'correction_manifest.json').read_text(encoding='utf-8'))
++        with (ROOT/manifest['source']).open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
++        self.assertEqual(len(manifest['figures']),5)
++        for r in manifest['figures']:
++            self.assertEqual(hashlib.sha256((ROOT/r['original']).read_bytes()).hexdigest(),r['original_sha256'])
++            self.assertEqual(hashlib.sha256((ROOT/r['corrected']).read_bytes()).hexdigest(),r['corrected_sha256'])
++            for arm in ['A','B']:
++                self.assertEqual(r['values'][arm],[next(x[r['metric']] for x in rows if x['scope']==r['scope'] and x['arm']==arm and x['validation_month']==m) for m in r['months']])
++            self.assertEqual(r['legend'],{'A':'#1f77b4','B':'#ff7f0e','zero_line':'excluded'})
++        for file in ['web/catalog/datasets.json','web/catalog/graph_gallery.json']:
++            original=json.loads((OUT/'backup'/file).read_text(encoding='utf-8'));current=json.loads((ROOT/file).read_text(encoding='utf-8'))
++            self.assertEqual(len(original),len(current));changed=[(a,b) for a,b in zip(original,current) if a!=b];self.assertEqual(len(changed),5)
++            for a,b in changed:self.assertEqual(a['path'],b['original_path']);self.assertTrue(b['path'].startswith('data/processed_v4/web_visual_stage_60_4/figures/'))
++
++    def test_corrected_http_png_and_downloads(self):
++        with TestClient(create_app()) as client:
++            registry=json.loads((ROOT/'web/catalog/datasets.json').read_text(encoding='utf-8'))
++            for item in [r for r in registry if r.get('original_path')]:
++                for suffix in ['?revision=60-4','?revision=60-4&download=true']:
++                    response=client.get('/web-api/graph/'+item['id']+suffix);self.assertEqual(response.status_code,200);self.assertEqual(response.content,(ROOT/item['path']).read_bytes())
++
++    def test_glossary_only_four_contextual_definitions_changed(self):
++        old=json.loads((OUT/'backup/web/glossary/terms_ko.json').read_text(encoding='utf-8'));new=json.loads((ROOT/'web/glossary/terms_ko.json').read_text(encoding='utf-8'));changed=[b for a,b in zip(old,new) if a!=b]
++        self.assertEqual({r['term_id'] for r in changed},{'safety-stock','shortage','unmet-demand','partial'})
++        for r in changed:self.assertIn('현재 선택한 사업자·상품·시나리오',r['formula']);self.assertNotIn('BASE',r['formula'])
++
++    def test_dashboard_m07_saved_scope_date_and_quantities_match(self):
++        with patch.object(AnalysisService,'forecast_demand',side_effect=AssertionError('no inference')),patch.object(AnalysisService,'train_candidate',side_effect=AssertionError('no training')),TestClient(create_app()) as client:
++            for params in [{},{'business_id':'1'},{'business_id':'2','product_id':'10'}]:
++                dash=client.get('/web-api/dashboard',params=params).json();forecast=client.get('/web-api/forecast/view',params={**params,'run_id':'legacy','horizon':'7'}).json()
++                self.assertEqual(dash['forecast_base_date'],forecast['metadata']['forecast_base_date']);self.assertEqual(dash['forecast_run_id'],forecast['metadata']['run_id']);self.assertEqual(dash['model_version'],forecast['metadata']['model_version'])
++                self.assertLess(abs(Decimal(dash['metrics']['predicted_7d_kg'])-Decimal(forecast['total_kg'])),Decimal('0.000000001'));self.assertEqual(len(forecast['daily']),7)
++if __name__=='__main__':unittest.main()
+--- before/web/catalog/datasets.json
++++ after/web/catalog/datasets.json
+@@ -7320,7 +7320,7 @@
+   {
+     "id": "research55_103",
+     "title": "40_4_02_MAE",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_02_MAE.png",
+     "kind": "png",
+     "research55": true,
+     "menu_id": "M13",
+@@ -7328,13 +7328,15 @@
+     "term_ids": [],
+     "unit": "원문 단위",
+     "axis": "축·단위는 원본 연구 그림에 표기되어 있습니다.",
+-    "legend": "원본 범례와 해당 연구 원문을 확인하세요.",
+-    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다."
++    "legend": "A 고정=파랑 막대 · B 월별 재학습=주황 막대 · 회색=0 기준선",
++    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다. 범례 정정본(60-4), 저장 지표·원본 보존.",
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_104",
+     "title": "40_4_03_RMSE",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_03_RMSE.png",
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_03_RMSE.png",
+     "kind": "png",
+     "research55": true,
+     "menu_id": "M13",
+@@ -7342,13 +7344,15 @@
+     "term_ids": [],
+     "unit": "원문 단위",
+     "axis": "축·단위는 원본 연구 그림에 표기되어 있습니다.",
+-    "legend": "원본 범례와 해당 연구 원문을 확인하세요.",
+-    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다."
++    "legend": "A 고정=파랑 막대 · B 월별 재학습=주황 막대 · 회색=0 기준선",
++    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다. 범례 정정본(60-4), 저장 지표·원본 보존.",
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_03_RMSE.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_105",
+     "title": "40_4_04_MAE_7days",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_04_MAE_7days.png",
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_04_MAE_7days.png",
+     "kind": "png",
+     "research55": true,
+     "menu_id": "M13",
+@@ -7356,13 +7360,15 @@
+     "term_ids": [],
+     "unit": "원문 단위",
+     "axis": "축·단위는 원본 연구 그림에 표기되어 있습니다.",
+-    "legend": "원본 범례와 해당 연구 원문을 확인하세요.",
+-    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다."
++    "legend": "A 고정=파랑 막대 · B 월별 재학습=주황 막대 · 회색=0 기준선",
++    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다. 범례 정정본(60-4), 저장 지표·원본 보존.",
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_04_MAE_7days.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_106",
+     "title": "40_4_05_Bias",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_05_Bias.png",
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_05_Bias.png",
+     "kind": "png",
+     "research55": true,
+     "menu_id": "M13",
+@@ -7370,13 +7376,15 @@
+     "term_ids": [],
+     "unit": "원문 단위",
+     "axis": "축·단위는 원본 연구 그림에 표기되어 있습니다.",
+-    "legend": "원본 범례와 해당 연구 원문을 확인하세요.",
+-    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다."
++    "legend": "A 고정=파랑 막대 · B 월별 재학습=주황 막대 · 회색=0 기준선",
++    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다. 범례 정정본(60-4), 저장 지표·원본 보존.",
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_05_Bias.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_107",
+     "title": "40_4_06_WAPE",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_06_WAPE.png",
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_06_WAPE.png",
+     "kind": "png",
+     "research55": true,
+     "menu_id": "M13",
+@@ -7384,8 +7392,10 @@
+     "term_ids": [],
+     "unit": "원문 단위",
+     "axis": "축·단위는 원본 연구 그림에 표기되어 있습니다.",
+-    "legend": "원본 범례와 해당 연구 원문을 확인하세요.",
+-    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다."
++    "legend": "A 고정=파랑 막대 · B 월별 재학습=주황 막대 · 회색=0 기준선",
++    "note": "과거 연구/실행 당시 조건이며 현재 필터와 신규 운영 결과를 반영하지 않습니다. 범례 정정본(60-4), 저장 지표·원본 보존.",
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_06_WAPE.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_108",
+@@ -13475,4 +13485,4 @@
+     ],
+     "research55": true
+   }
+-]+]
+--- before/web/catalog/graph_gallery.json
++++ after/web/catalog/graph_gallery.json
+@@ -1238,8 +1238,10 @@
+     "menu_id": "M13",
+     "kind": "research",
+     "group": "data/processed_v4/model_stability_40_4",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
+-    "source_run_id": null
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_02_MAE.png",
++    "source_run_id": null,
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_104",
+@@ -1247,8 +1249,10 @@
+     "menu_id": "M13",
+     "kind": "research",
+     "group": "data/processed_v4/model_stability_40_4",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_03_RMSE.png",
+-    "source_run_id": null
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_03_RMSE.png",
++    "source_run_id": null,
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_03_RMSE.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_105",
+@@ -1256,8 +1260,10 @@
+     "menu_id": "M13",
+     "kind": "research",
+     "group": "data/processed_v4/model_stability_40_4",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_04_MAE_7days.png",
+-    "source_run_id": null
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_04_MAE_7days.png",
++    "source_run_id": null,
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_04_MAE_7days.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_106",
+@@ -1265,8 +1271,10 @@
+     "menu_id": "M13",
+     "kind": "research",
+     "group": "data/processed_v4/model_stability_40_4",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_05_Bias.png",
+-    "source_run_id": null
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_05_Bias.png",
++    "source_run_id": null,
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_05_Bias.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_107",
+@@ -1274,8 +1282,10 @@
+     "menu_id": "M13",
+     "kind": "research",
+     "group": "data/processed_v4/model_stability_40_4",
+-    "path": "data/processed_v4/model_stability_40_4/figures/40_4_06_WAPE.png",
+-    "source_run_id": null
++    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_06_WAPE.png",
++    "source_run_id": null,
++    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_06_WAPE.png",
++    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+   },
+   {
+     "id": "research55_108",
+@@ -1376,4 +1386,4 @@
+     "path": "data/processed_v4/model_stability_40_4/figures/40_4_17_execution.png",
+     "source_run_id": null
+   }
+-]+]
+--- before/web/glossary/terms_ko.json
++++ after/web/glossary/terms_ko.json
+@@ -81,7 +81,7 @@
+     "word_meanings": "Safety=안전, Stock=재고",
+     "korean": "안전재고",
+     "definition": "수요나 공급 변동에 대비한 상품별 기준 재고입니다.",
+-    "formula": "화면 개수 = BASE에서 first_safety_breach가 있는 상품 수",
++    "formula": "화면 개수 = 현재 선택한 사업자·상품·시나리오에서 first_safety_breach가 있는 상품 수",
+     "example": "기존 위험표의 최초 미달일이 있는 상품을 셉니다.",
+     "project_usage": "7일 예상 재고와 상품별 기준 비교",
+     "interpretation": "안전재고 미달과 실제 수요 미충족은 서로 다릅니다.",
+@@ -100,9 +100,9 @@
+     "word_meanings": "Demand=수요, Shortage=부족",
+     "korean": "수요 미충족",
+     "definition": "예정 수요를 해당 시점의 가용 물량으로 충족하지 못하는 상태입니다.",
+-    "formula": "상품 수 = BASE에서 inventory_risk가 부족인 상품 수",
++    "formula": "상품 수 = 현재 선택한 사업자·상품·시나리오에서 inventory_risk가 부족인 상품 수",
+     "example": "최초 예상 부족일은 해당 상품들의 first_shortage_date 중 가장 이른 날짜입니다.",
+-    "project_usage": "저장된 BASE 위험 결과",
++    "project_usage": "현재 선택 범위의 저장 위험 결과. 대시보드는 BASE 시나리오를 사용합니다.",
+     "interpretation": "안전재고 경고보다 실제 수요 미충족 여부를 구분해 봅니다.",
+     "limitations": "미래 입고·출고·LOT 가용성 가정이 달라지면 결과가 달라집니다.",
+     "source": "data/processed_v4/inventory_stage_40/inventory_stage_40_report_v4.md: 설계 원문과 계산 정책",
+@@ -119,7 +119,7 @@
+     "word_meanings": "Unmet=충족되지 않은, Demand=수요, Due Date=기한",
+     "korean": "예상 미충족 수요량",
+     "definition": "수요가 필요한 시점에 충족되지 않은 수량의 합입니다.",
+-    "formula": "화면 합계 = BASE 상품별 unmet_at_due_kg 합",
++    "formula": "화면 합계 = 현재 선택한 사업자·상품·시나리오의 상품별 unmet_at_due_kg 합",
+     "example": "원문 수량은 상세 위험표와 CSV에서 확인합니다.",
+     "project_usage": "미충족 수요 위험 요약",
+     "interpretation": "기말 이월 부족량과 구분합니다.",
+@@ -138,7 +138,7 @@
+     "word_meanings": "Partial=부분, Purchase=구매·발주, Review=검토",
+     "korean": "부분 발주 검토량",
+     "definition": "현재 7일 범위에서 산정 가능한 발주 검토용 수량입니다.",
+-    "formula": "화면 합계 = BASE의 recommended_7d_kg 합",
++    "formula": "화면 합계 = 현재 선택한 사업자·상품·시나리오의 recommended_7d_kg 합",
+     "example": "최종 final_recommended_qty_kg는 미확정 NULL로 유지합니다.",
+     "project_usage": "40-3 부분 발주 검토",
+     "interpretation": "최종 발주 승인·실제 발주 생성과 구분합니다.",
+--- before/web/static/css/app.css
++++ after/web/static/css/app.css
+@@ -5,3 +5,12 @@
+ .scope-panel{border-left:4px solid #246bbb}.scope-panel p{overflow-wrap:anywhere;font-size:.76rem}.scope-panel #scope-pending{color:#976215}.basic-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.basic-gallery button{text-align:left;overflow-wrap:anywhere}.basic-plot-host{min-height:120px;overflow:auto}.basic-plot-host svg{width:100%;min-width:560px;background:#fff;color:#213a56}.source-document{white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;background:#f7f9fc;border:1px solid #e0e6ed;padding:18px;font-size:.8rem;line-height:1.8}.notice{background:#f0f5fb}.table-tools select{max-width:100%}
+ 
+ .research-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.research-preview{width:100%;height:180px;object-fit:contain;background:#fff}.research-gallery-grid a{display:inline-block;margin:8px}.research-gallery-grid h3{overflow-wrap:anywhere}
++/* Shared light graph surfaces remain explicit in either application theme. */
++:root{color-scheme:light}svg[role=img],.research-preview,.graph-viewport img{color-scheme:light;forced-color-adjust:none;background:#fff!important;color:#213a56!important;isolation:isolate}svg [data-legend-key]{cursor:pointer}svg [data-legend-key]:focus{outline:2px solid #246bbb;outline-offset:2px}
++#forecast-plot,#inventory-plot{overflow:auto}#forecast-plot svg,#inventory-plot svg{width:100%;min-width:560px}
++.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:21px}.metrics .metric{min-width:0}.metrics .metric>strong{display:block;font-size:1.4rem;color:var(--navy);margin-top:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metrics .metric>span{font-size:.82rem;color:var(--muted)}
++:root[data-theme=dark]{color-scheme:dark;background:#111b28;color:#e1eaf4;--navy:#bfdbfe;--blue:#7cb8ff;--line:#405167;--muted:#b1c3d8}html[data-theme=dark] body{background:#111b28;color:#e1eaf4}html[data-theme=dark] :is(#sidebar,header,.panel,.metric,dialog){background:#1b2a3d;color:#e1eaf4}html[data-theme=dark] :is(button,.button,input,select){background:#263b52;color:#e1eaf4;border-color:#536983}html[data-theme=dark] :is(button.primary,.mode-tabs .active){background:#285986;color:#fff}html[data-theme=dark] :is(nav a,.brand,.metric-label,.terms summary,.shortcut-grid a,td,footer,.side-foot){color:#d6e5f5}html[data-theme=dark] :is(th,.notice,.source-document){background:#23374e;color:#e1eaf4}html[data-theme=dark] :is(nav a.active,nav a:hover,tbody tr:hover,button:hover,.term-trigger:hover){background:#304a66;color:#fff}html[data-theme=dark] .error{background:#492d35;color:#ffdad5}html[data-theme=dark] .badge{background:#263e57;color:#dfedff}html[data-theme=dark] #scope-pending{color:#ffd68a}html[data-theme=dark] #progress{color:#c4d9f2}html[data-theme=dark] .brand-icon{background:#345b80;color:white}
++@media(max-width:600px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics .metric{padding:13px}.metrics .metric>strong{font-size:1.1rem}#theme-toggle{font-size:.75rem;padding:7px}}
++@media(max-width:360px){.metrics{grid-template-columns:1fr}}
++
++#theme-toggle{white-space:nowrap;flex-shrink:0}html[data-theme=dark] a{color:#b8d9ff}
+--- before/web/static/js/app.js
++++ after/web/static/js/app.js
+@@ -1,30 +1,30 @@
+-import {ResearchPages} from './research.js?v=55';
+-import {HistoryPages} from './history.js?v=55';
+-import {InventoryPages} from './inventory.js?v=55';
+-import {Execution} from './execution.js?v=55';
+-import {BasicPages} from './basic.js?v=55';
+-import {api,element,number,TaskState,QueryState} from './components/common.js?v=55';
+-import {businessGraph,GraphDialog} from './components/graph.js?v=55';
+-import {DataTable} from './components/table.js?v=55';
+-import {Glossary} from './components/glossary.js?v=55';
+-const $=id=>document.getElementById(id);let config,glossary,table,basic,execution,inventory,research,history,currentMenu='M01',chart,navigationVersion=0;const graphDialog=new GraphDialog();const task=new TaskState($('progress'),$('analysis-state'));
+-function fail(error){$('error').hidden=false;$('error').textContent=error.message||'저장 자료를 읽을 수 없습니다.';}
+-function clearError(){$('error').hidden=true;}
+-function option(value,label){const o=element('option',label);o.value=value;return o;}
+-function fillFilters(){const business=$('business').value;const product=$('product').value;const farm=$('farm').value;$('product').replaceChildren(option('','전체 상품'));for(const row of config.filters.products)if(!business||row.business_id===business)$('product').append(option(row.product_id,`${row.product_id} · ${row.product_name}`));$('product').value=[...$('product').options].some(o=>o.value===product)?product:'';$('farm').replaceChildren(option('','전체 농가'));for(const row of config.filters.farms)if(!business||row.business_id===business)$('farm').append(option(row.farm_id,`${row.farm_id} · ${row.farm_name}`));$('farm').value=[...$('farm').options].some(o=>o.value===farm)?farm:'';}
+-function tableParams(){const p=new URLSearchParams();const meta=config.datasets.find(d=>d.id===$('dataset').value);const farmSupported=$('dataset').value==='forecast_farm';for(const [id,key]of [['business','business_id'],['product','product_id']])if($(id).value)p.set(key,$(id).value);if(farmSupported&&$('farm').value)p.set('farm_id',$('farm').value);if(meta?.date_column){if($('date-from').value)p.set('date_from',$('date-from').value);if($('date-to').value)p.set('date_to',$('date-to').value);}return p;}
+-function supports(){const meta=config.datasets.find(d=>d.id===$('dataset').value);$('farm').disabled=$('dataset').value!=='forecast_farm';$('date-from').disabled=$('date-to').disabled=!meta?.date_column;}
+-const dashboardTerms=['forecast','available-stock','safety-stock','unmet-demand','shortage','partial','base-date','kg'];
+-function clearDashboard(){chart=null;$('business-chart').replaceChildren();$('metrics').replaceChildren();$('dashboard-scope').textContent='현재 적용 결과 없음';$('dashboard-run').textContent='';for(const id of ['forecast-period','calendar-note','freshness'])$(id).textContent='현재 적용 결과 없음';$('sources').replaceChildren();$('expand-chart').disabled=true;table?.invalidate();}
+-const dashboardQuery=new QueryState($('filters'),clearDashboard);
+-function renderDashboard(data){const scope=data.query_scope;const business=scope.business_id?config.filters.businesses.find(b=>b.business_id===scope.business_id)?.business_name:'전체 사업자';const product=scope.product_id?config.filters.products.find(p=>p.product_id===scope.product_id)?.product_name:'전체 상품';$('dashboard-scope').textContent=`${scope.is_filtered?'부분 결과':'전체 결과'} · ${business} · ${product} · 사업자 ${scope.business_count}개 / 상품 ${scope.product_count}개`;$('dashboard-run').textContent=`기준일 ${data.forecast_base_date} · 예측 실행 ID ${data.forecast_run_id} · 재고 실행 ID ${data.inventory_run_id}`;$('scope-pending').hidden=true;$('data-version').textContent=`자료 ${data.data_version} · 모의`;$('saved-status').textContent=`저장 분석: 부분 산정 (${data.status})`;$('base-date').textContent=`자료 기준일 ${data.forecast_base_date}`;$('model-version').textContent=`${data.model_name} · ${data.model_version}`;$('model-version').title=$('model-version').textContent;const cards=[['predicted_7d_kg','향후 7일 예상 주문량','forecast','kg'],['available_stock_kg','현재 가용 재고','available-stock','kg'],['safety_breach_products','안전재고 미달 상품','safety-stock','개'],['shortage_products','수요 미충족 상품','shortage','개'],['unmet_demand_kg','예상 미충족 수요량','unmet-demand','kg'],['first_shortage_date','최초 예상 부족일','shortage',''],['partial_purchase_kg','부분 발주 검토량','partial','kg']];$('metrics').replaceChildren();for(const [key,label,term,unit]of cards){const box=element('article',undefined,'metric');const heading=element('span',label,'metric-label');heading.dataset.term=term;const raw=data.metrics[key];const text=key==='first_shortage_date'?(raw||'해당 없음'):number(raw,unit==='개'?0:2);const value=element('strong',text,'metric-value');value.dataset.metric=key;value.dataset.raw=raw===null?'':String(raw);value.title=raw===null?'없음':`저장 원정밀도: ${raw}`;value.append(element('span',unit,'metric-unit'));box.append(heading,value,element('small',key==='partial_purchase_kg'?'최종 발주량 미확정 · PARTIAL':'BASE · 저장 자료 기준'));$('metrics').append(box);}chart=businessGraph(data.business_forecast,config.filters.businesses);$('business-chart').replaceChildren(chart);$('forecast-period').textContent=`저장 예측 기간 ${data.forecast_from} ~ ${data.forecast_to} · 학습 종료 ${data.training_to}`;$('calendar-note').textContent=`자료 기준일 다음 날: ${data.forecast_from} / 달력상의 내일(KST): ${data.calendar_tomorrow}. 서로 다른 날짜입니다.`;$('freshness').textContent=`${data.freshness.input} · ${data.freshness.model}`;$('sources').replaceChildren(...data.sources.map(s=>element('li',s)));glossary.bind();}
+-async function refresh(){
+- clearError();const params=new URLSearchParams();if($('business').value)params.set('business_id',$('business').value);if($('product').value)params.set('product_id',$('product').value);
+- const tableScope=tableParams(),id=$('dataset').value,token=dashboardQuery.begin();table.apply(tableScope,id);
+- try{return await task.run('저장 결과',async()=>{const data=await api(`/web-api/dashboard?${params}`);if(!dashboardQuery.current(token))return;renderDashboard(data);$('expand-chart').disabled=false;const loaded=await table.load();if(!dashboardQuery.current(token)||!loaded)return;dashboardQuery.finish(token);return {state:'READY'};});}
+- catch(e){if(dashboardQuery.fail(token))fail(e);}
+-}
+-function mode(run){$('view-mode').classList.toggle('active',!run);$('run-mode').classList.toggle('active',run);$('view-mode').setAttribute('aria-pressed',String(!run));$('run-mode').setAttribute('aria-pressed',String(run));$('run-panel').hidden=!run;$('dashboard').hidden=run||currentMenu!=='M01';$('placeholder').hidden=run||['M01','M02','M03','M04','M05','M06','M07','M08','M09','M10','M11','M12','M13','M14','M19','M21','M15','M16','M17','M18','M20'].includes(currentMenu);$('basic-screen').hidden=run||!['M02','M03','M04','M05','M06'].includes(currentMenu);$('research-screen').hidden=run||!['M07','M08','M09','M10','M11','M12','M13','M14','M21'].includes(currentMenu);$('history-screen').hidden=run||currentMenu!=='M19';$('inventory-screen').hidden=run||!['M15','M16','M17','M18'].includes(currentMenu);$('forecast-screen').hidden=run||currentMenu!=='M07';$('dictionary').hidden=run||currentMenu!=='M20';}
+-function navigate(){const nav=++navigationVersion;const navigationError=e=>{if(nav===navigationVersion)fail(e);};task.cancel();dashboardQuery.cancel();basic?.cancel();inventory?.cancel();research?.cancel();history?.cancel();execution?.cancelView();const id=location.hash.slice(1)||'M01';const menu=config.menus.find(m=>m.id===id)||config.menus[0];currentMenu=menu.id;execution?.menu(currentMenu);$('page-title').textContent=menu.title;$('page-description').textContent=menu.ready?'기존 저장 자료를 사용합니다. 신규 분석·학습을 실행하지 않습니다.':'분석 화면 연결 준비 중 · 현재 단계에서는 실행하지 않습니다.';$('planned-items').replaceChildren(...menu.items.map(t=>element('li',t)));for(const link of $('nav').querySelectorAll('a')){const active=link.hash===`#${currentMenu}`;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}glossary.screen(currentMenu==='M01'?dashboardTerms:currentMenu==='M20'?config.glossary.map(t=>t.term_id):[]);mode(false);$('sidebar').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');if(currentMenu==='M01')return refresh();if(['M15','M16','M17','M18'].includes(currentMenu))return inventory.open(currentMenu).catch(navigationError);if(currentMenu==='M19')return history.open().catch(navigationError);if(['M08','M09','M10','M11','M12','M13','M14','M21'].includes(currentMenu))return research.open(currentMenu).catch(navigationError);if(currentMenu==='M07')return execution.openForecast().then(()=>nav===navigationVersion?research.open('M07'):undefined).catch(navigationError);if(['M02','M03','M04','M05','M06'].includes(currentMenu))return basic.open(currentMenu).catch(navigationError);}
+-async function start(){try{await task.run('화면 자료',async()=>{config=await api('/web-api/config');const summary=config.system_summary;$('data-version').textContent='자료 '+summary.data_version+' · 모의';$('base-date').textContent='기본 저장 기준일 '+summary.forecast_base_date;$('model-version').textContent='기본 저장 모델 '+summary.model_version;$('saved-status').textContent=summary.status;glossary=new Glossary(config.glossary);graphDialog.glossary=glossary;basic=new BasicPages(config,glossary,graphDialog,task,fail);execution=new Execution(config,glossary,graphDialog,fail);inventory=new InventoryPages(config,glossary,graphDialog,task,fail);research=new ResearchPages(config,glossary,graphDialog,task,fail);history=new HistoryPages(config,glossary,graphDialog,fail);await execution.init();const groups=new Map();for(const menu of config.menus){if(!groups.has(menu.group)){const details=element('details');details.open=true;details.append(element('summary',menu.group));groups.set(menu.group,details);$('nav').append(details);}const link=element('a');link.href=`#${menu.id}`;link.append(element('span',menu.id.slice(1),'menu-no'),element('span',menu.title));if(!menu.ready){link.title='분석 화면 준비 중';link.append(element('small','준비','tag'));}groups.get(menu.group).append(link);}for(const row of config.filters.businesses)$('business').append(option(row.business_id,`${row.business_id} · ${row.business_name}`));fillFilters();for(const item of config.datasets)if(item.kind==='csv'&&!item.basic&&!item.inventory54&&!item.research55&&!['businesses','products','farms'].includes(item.id))$('dataset').append(option(item.id,item.title));table=new DataTable(tableParams,fail,data=>{supports();glossary.bind();});supports();$('business').onchange=()=>{fillFilters();$('scope-pending').hidden=false;};$('product').onchange=()=>{$('scope-pending').hidden=false;};$('dataset').onchange=()=>{supports();refresh();};$('filters').onsubmit=e=>{e.preventDefault();table.reset();refresh();};$('reset-filters').onclick=()=>{$('filters').reset();fillFilters();supports();table.reset();refresh();};$('view-mode').onclick=()=>mode(false);$('run-mode').onclick=()=>{mode(true);execution.menu(currentMenu);glossary.screen(['run-id','data-fingerprint','partial-scope','automatic-training','forecast-horizon','base-date','forecast','elapsed-time']);};$('back-dashboard').onclick=()=>{location.hash='M01';};$('menu-toggle').onclick=()=>{$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String($('sidebar').classList.contains('open')));};for(const id of ['M07','M08','M10','M15','M16','M17','M19','M20']){const menu=config.menus.find(m=>m.id===id),link=element('a',menu.title);link.href=`#${id}`;link.append(element('small',menu.ready?(id==='M20'?'용어와 정의 확인':'저장 결과 조회'):'분석 화면 준비 중'));$('shortcuts').append(link);}$('expand-chart').onclick=()=>{if(chart)graphDialog.open(chart.cloneNode(true),'사업자별 예상 주문량 · kg',`${$('dashboard-scope').textContent} · ${$('dashboard-run').textContent} · 가로축: 주문량 kg · 세로축: 사업자 · 선택 상품의 저장된 7일 예측 합계`);};$('view-original-graph').onclick=()=>graphDialog.image('business_forecast_png',config.datasets.find(d=>d.id==='business_forecast_png'));window.addEventListener('hashchange',navigate);await navigate();});}catch(error){fail(error);}}
+-start();
++import {ResearchPages} from './research.js?v=55';
++import {HistoryPages} from './history.js?v=55';
++import {InventoryPages} from './inventory.js?v=55';
++import {Execution} from './execution.js?v=55';
++import {BasicPages} from './basic.js?v=55';
++import {api,element,number,TaskState,QueryState} from './components/common.js?v=55';
++import {businessGraph,forecastGraph,GraphDialog} from './components/graph.js?v=55';
++import {DataTable} from './components/table.js?v=55';
++import {Glossary} from './components/glossary.js?v=55';
++const $=id=>document.getElementById(id);let config,glossary,table,basic,execution,inventory,research,history,currentMenu='M01',chart,navigationVersion=0;const graphDialog=new GraphDialog();const task=new TaskState($('progress'),$('analysis-state'));
++function fail(error){$('error').hidden=false;$('error').textContent=error.message||'저장 자료를 읽을 수 없습니다.';}
++function clearError(){$('error').hidden=true;}
++function option(value,label){const o=element('option',label);o.value=value;return o;}
++function fillFilters(){const business=$('business').value;const product=$('product').value;const farm=$('farm').value;$('product').replaceChildren(option('','전체 상품'));for(const row of config.filters.products)if(!business||row.business_id===business)$('product').append(option(row.product_id,`${row.product_id} · ${row.product_name}`));$('product').value=[...$('product').options].some(o=>o.value===product)?product:'';$('farm').replaceChildren(option('','전체 농가'));for(const row of config.filters.farms)if(!business||row.business_id===business)$('farm').append(option(row.farm_id,`${row.farm_id} · ${row.farm_name}`));$('farm').value=[...$('farm').options].some(o=>o.value===farm)?farm:'';}
++function tableParams(){const p=new URLSearchParams();const meta=config.datasets.find(d=>d.id===$('dataset').value);const farmSupported=$('dataset').value==='forecast_farm';for(const [id,key]of [['business','business_id'],['product','product_id']])if($(id).value)p.set(key,$(id).value);if(farmSupported&&$('farm').value)p.set('farm_id',$('farm').value);if(meta?.date_column){if($('date-from').value)p.set('date_from',$('date-from').value);if($('date-to').value)p.set('date_to',$('date-to').value);}return p;}
++function supports(){const meta=config.datasets.find(d=>d.id===$('dataset').value);$('farm').disabled=$('dataset').value!=='forecast_farm';$('date-from').disabled=$('date-to').disabled=!meta?.date_column;}
++const dashboardTerms=['forecast','available-stock','safety-stock','unmet-demand','shortage','partial','base-date','kg'];
++function clearDashboard(){chart=null;$('business-chart').replaceChildren();$('dashboard-daily').replaceChildren();$('dashboard-daily-note').textContent='현재 적용 결과 없음';$('expand-daily').disabled=true;$('metrics').replaceChildren();$('dashboard-scope').textContent='현재 적용 결과 없음';$('dashboard-run').textContent='';for(const id of ['forecast-period','calendar-note','freshness'])$(id).textContent='현재 적용 결과 없음';$('sources').replaceChildren();$('expand-chart').disabled=true;table?.invalidate();}
++const dashboardQuery=new QueryState($('filters'),clearDashboard);
++function renderDashboard(data,reference,daily){const scope=data.query_scope;const business=scope.business_id?config.filters.businesses.find(b=>b.business_id===scope.business_id)?.business_name:'전체 사업자';const product=scope.product_id?config.filters.products.find(p=>p.product_id===scope.product_id)?.product_name:'전체 상품';$('dashboard-scope').textContent=`${scope.is_filtered?'부분 결과':'전체 결과'} · ${business} · ${product} · 사업자 ${scope.business_count}개 / 상품 ${scope.product_count}개`;$('dashboard-run').textContent=`기준일 ${data.forecast_base_date} · 예측 실행 ID ${data.forecast_run_id} · 재고 실행 ID ${data.inventory_run_id}`;$('scope-pending').hidden=true;$('data-version').textContent=`자료 ${data.data_version} · 모의`;$('saved-status').textContent=`저장 분석: 부분 산정 (${data.status})`;$('base-date').textContent=`자료 기준일 ${data.forecast_base_date}`;$('model-version').textContent=`${data.model_name} · ${data.model_version}`;$('model-version').title=$('model-version').textContent;const cards=[['predicted_7d_kg','향후 7일 예상 주문량','forecast','kg'],['available_stock_kg','현재 가용 재고','available-stock','kg'],['safety_breach_products','안전재고 미달 상품','safety-stock','개'],['shortage_products','수요 미충족 상품','shortage','개'],['unmet_demand_kg','예상 미충족 수요량','unmet-demand','kg'],['first_shortage_date','최초 예상 부족일','shortage',''],['partial_purchase_kg','부분 발주 검토량','partial','kg']];$('metrics').replaceChildren();for(const [key,label,term,unit]of cards){const box=element('article',undefined,'metric');const heading=element('span',label,'metric-label');heading.dataset.term=term;const raw=data.metrics[key];const text=key==='first_shortage_date'?(raw||'해당 없음'):number(raw,unit==='개'?0:2);const value=element('strong',text,'metric-value');value.dataset.metric=key;value.dataset.raw=raw===null?'':String(raw);value.title=raw===null?'없음':`저장 원정밀도: ${raw}`;value.append(element('span',unit,'metric-unit'));box.append(heading,value,element('small',key==='partial_purchase_kg'?'최종 발주량 미확정 · PARTIAL':'BASE · 저장 자료 기준'));$('metrics').append(box);}chart=businessGraph(data.business_forecast,config.filters.businesses,Math.max(...reference.business_forecast.map(r=>Number(r.predicted_kg)),0));$('business-chart').replaceChildren(chart);$('business-axis-note').textContent='공통 가로축: 동일 기준일 전체 사업자·전체 상품 최대값 기준 · 현재 선택 상품의 7일 합계(kg)';const dailyChart=forecastGraph(daily);$('dashboard-daily').replaceChildren(dailyChart);$('dashboard-daily-note').textContent=`M07과 같은 저장 예측 · 기준일 ${daily.metadata.forecast_base_date} · 실행 ID ${daily.metadata.run_id} · 사업자=${scope.business_id||'전체'} / 상품=${scope.product_id||'전체'} · 상세 표의 농가/기간 필터는 이 그래프에 적용하지 않음`; $('expand-daily').disabled=false;$('forecast-period').textContent=`저장 예측 기간 ${data.forecast_from} ~ ${data.forecast_to} · 학습 종료 ${data.training_to}`;$('calendar-note').textContent=`자료 기준일 다음 날: ${data.forecast_from} / 달력상의 내일(KST): ${data.calendar_tomorrow}. 서로 다른 날짜입니다.`;$('freshness').textContent=`${data.freshness.input} · ${data.freshness.model}`;$('sources').replaceChildren(...data.sources.map(s=>element('li',s)));glossary.bind();}
++async function refresh(){
++ clearError();const params=new URLSearchParams();if($('business').value)params.set('business_id',$('business').value);if($('product').value)params.set('product_id',$('product').value);
++ const tableScope=tableParams(),id=$('dataset').value,token=dashboardQuery.begin();table.apply(tableScope,id);
++ try{return await task.run('저장 결과',async()=>{const [data,reference,daily]=await Promise.all([api(`/web-api/dashboard?${params}`),params.size?api('/web-api/dashboard'):Promise.resolve(null),api(`/web-api/forecast/view?run_id=legacy&horizon=7&${params}`)]);if(!dashboardQuery.current(token))return;if(daily.metadata.forecast_base_date!==data.forecast_base_date||daily.metadata.model_version!==data.model_version||daily.metadata.run_id!==data.forecast_run_id)throw new Error('대시보드와 일별 예측의 기준일·모델·실행 ID가 일치하지 않습니다.');renderDashboard(data,reference||data,daily);$('expand-chart').disabled=false;const loaded=await table.load();if(!dashboardQuery.current(token)||!loaded)return;dashboardQuery.finish(token);return {state:'READY'};});}
++ catch(e){if(dashboardQuery.fail(token))fail(e);}
++}
++function mode(run){$('view-mode').classList.toggle('active',!run);$('run-mode').classList.toggle('active',run);$('view-mode').setAttribute('aria-pressed',String(!run));$('run-mode').setAttribute('aria-pressed',String(run));$('run-panel').hidden=!run;$('dashboard').hidden=run||currentMenu!=='M01';$('placeholder').hidden=run||['M01','M02','M03','M04','M05','M06','M07','M08','M09','M10','M11','M12','M13','M14','M19','M21','M15','M16','M17','M18','M20'].includes(currentMenu);$('basic-screen').hidden=run||!['M02','M03','M04','M05','M06'].includes(currentMenu);$('research-screen').hidden=run||!['M07','M08','M09','M10','M11','M12','M13','M14','M21'].includes(currentMenu);$('history-screen').hidden=run||currentMenu!=='M19';$('inventory-screen').hidden=run||!['M15','M16','M17','M18'].includes(currentMenu);$('forecast-screen').hidden=run||currentMenu!=='M07';$('dictionary').hidden=run||currentMenu!=='M20';}
++function navigate(){const nav=++navigationVersion;const navigationError=e=>{if(nav===navigationVersion)fail(e);};task.cancel();dashboardQuery.cancel();basic?.cancel();inventory?.cancel();research?.cancel();history?.cancel();execution?.cancelView();const id=location.hash.slice(1)||'M01';const menu=config.menus.find(m=>m.id===id)||config.menus[0];currentMenu=menu.id;execution?.menu(currentMenu);$('page-title').textContent=menu.title;$('page-description').textContent=menu.ready?'기존 저장 자료를 사용합니다. 신규 분석·학습을 실행하지 않습니다.':'분석 화면 연결 준비 중 · 현재 단계에서는 실행하지 않습니다.';$('planned-items').replaceChildren(...menu.items.map(t=>element('li',t)));for(const link of $('nav').querySelectorAll('a')){const active=link.hash===`#${currentMenu}`;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}glossary.screen(currentMenu==='M01'?dashboardTerms:currentMenu==='M20'?config.glossary.map(t=>t.term_id):[]);mode(false);$('sidebar').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');if(currentMenu==='M01')return refresh();if(['M15','M16','M17','M18'].includes(currentMenu))return inventory.open(currentMenu).catch(navigationError);if(currentMenu==='M19')return history.open().catch(navigationError);if(['M08','M09','M10','M11','M12','M13','M14','M21'].includes(currentMenu))return research.open(currentMenu).catch(navigationError);if(currentMenu==='M07')return execution.openForecast().then(()=>nav===navigationVersion?research.open('M07'):undefined).catch(navigationError);if(['M02','M03','M04','M05','M06'].includes(currentMenu))return basic.open(currentMenu).catch(navigationError);}
++async function start(){try{let theme='light';try{theme=localStorage.getItem('feedforecast-theme')==='dark'?'dark':'light';}catch{}const applyTheme=()=>{document.documentElement.dataset.theme=theme;$('theme-toggle').textContent=theme==='dark'?'라이트 모드':'다크 모드';$('theme-toggle').setAttribute('aria-pressed',String(theme==='dark'));};applyTheme();$('theme-toggle').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();try{localStorage.setItem('feedforecast-theme',theme);}catch{}};await task.run('화면 자료',async()=>{config=await api('/web-api/config');const summary=config.system_summary;$('data-version').textContent='자료 '+summary.data_version+' · 모의';$('base-date').textContent='기본 저장 기준일 '+summary.forecast_base_date;$('model-version').textContent='기본 저장 모델 '+summary.model_version;$('saved-status').textContent=summary.status;glossary=new Glossary(config.glossary);graphDialog.glossary=glossary;basic=new BasicPages(config,glossary,graphDialog,task,fail);execution=new Execution(config,glossary,graphDialog,fail);inventory=new InventoryPages(config,glossary,graphDialog,task,fail);research=new ResearchPages(config,glossary,graphDialog,task,fail);history=new HistoryPages(config,glossary,graphDialog,fail);await execution.init();const groups=new Map();for(const menu of config.menus){if(!groups.has(menu.group)){const details=element('details');details.open=true;details.append(element('summary',menu.group));groups.set(menu.group,details);$('nav').append(details);}const link=element('a');link.href=`#${menu.id}`;link.append(element('span',menu.id.slice(1),'menu-no'),element('span',menu.title));if(!menu.ready){link.title='분석 화면 준비 중';link.append(element('small','준비','tag'));}groups.get(menu.group).append(link);}for(const row of config.filters.businesses)$('business').append(option(row.business_id,`${row.business_id} · ${row.business_name}`));fillFilters();for(const item of config.datasets)if(item.kind==='csv'&&!item.basic&&!item.inventory54&&!item.research55&&!['businesses','products','farms'].includes(item.id))$('dataset').append(option(item.id,item.title));table=new DataTable(tableParams,fail,data=>{supports();glossary.bind();});supports();$('business').onchange=()=>{fillFilters();$('scope-pending').hidden=false;};$('product').onchange=()=>{$('scope-pending').hidden=false;};$('dataset').onchange=()=>{supports();refresh();};$('filters').onsubmit=e=>{e.preventDefault();table.reset();refresh();};$('reset-filters').onclick=()=>{$('filters').reset();fillFilters();supports();table.reset();refresh();};$('view-mode').onclick=()=>mode(false);$('run-mode').onclick=()=>{mode(true);execution.menu(currentMenu);glossary.screen(['run-id','data-fingerprint','partial-scope','automatic-training','forecast-horizon','base-date','forecast','elapsed-time']);};$('back-dashboard').onclick=()=>{location.hash='M01';};$('menu-toggle').onclick=()=>{$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String($('sidebar').classList.contains('open')));};for(const id of ['M07','M08','M10','M15','M16','M17','M19','M20']){const menu=config.menus.find(m=>m.id===id),link=element('a',menu.title);link.href=`#${id}`;link.append(element('small',menu.ready?(id==='M20'?'용어와 정의 확인':'저장 결과 조회'):'분석 화면 준비 중'));$('shortcuts').append(link);}$('expand-chart').onclick=()=>{if(chart)graphDialog.open(chart.cloneNode(true),'사업자별 예상 주문량 · kg',`${$('dashboard-scope').textContent} · ${$('dashboard-run').textContent} · 가로축: 주문량 kg · 세로축: 사업자 · 선택 상품의 저장된 7일 예측 합계`);};$('expand-daily').onclick=()=>{const svg=$('dashboard-daily').querySelector('svg');if(svg)graphDialog.open(svg.cloneNode(true),'날짜별 예상 주문량', $('dashboard-daily-note').textContent);};$('view-original-graph').onclick=()=>graphDialog.image('business_forecast_png',config.datasets.find(d=>d.id==='business_forecast_png'));window.addEventListener('hashchange',navigate);await navigate();});}catch(error){fail(error);}}
++start();
+--- before/web/static/js/components/graph.js
++++ after/web/static/js/components/graph.js
+@@ -1,22 +1,48 @@
+ import {element,number} from './common.js?v=55';
+ const NS='http://www.w3.org/2000/svg';
+ function svgNode(tag,attributes={},text){const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attributes))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;}
++// Delegation is rebound in expanded clones; series state and fixed axes are preserved.
++export function graphImageUrl(id,download=false){return `/web-api/graph/${encodeURIComponent(id)}?revision=60-4${download?'&download=true':''}`;}
++export function bindLegend(svg){
++ const toggle=event=>{const button=event.target.closest('[data-legend-key]');if(!button||!svg.contains(button))return;
++  if(event.type==='keydown'&&!['Enter',' '].includes(event.key))return;
++  event.preventDefault();const key=button.dataset.legendKey,visible=button.getAttribute('aria-pressed')!=='true';
++  button.setAttribute('aria-pressed',String(visible));button.setAttribute('opacity',visible?'1':'.45');
++  for(const group of svg.querySelectorAll('[data-series-key]'))if(group.dataset.seriesKey===key)group.style.display=visible?'':'none';
++ };
++ svg.onclick=toggle;svg.onkeydown=toggle;
++}
++function pointLabel(data,value){if(data.x_label?.startsWith('요일'))return ['월요일','화요일','수요일','목요일','금요일','토요일','일요일'][Number(value)]??String(value);return String(value);}
++export function forecastGraph(data){return plotGraph({type:'line',title:'날짜별 예상 주문량',x_label:'예측 대상일',y_label:'kg',series:[{key:'predicted_kg',label:'예상 주문량'}],points:data.daily.map(r=>({x:r.date,values:{predicted_kg:Number(r.predicted_kg)}}))});}
+ export function plotGraph(data){
+- const svg=svgNode('svg',{viewBox:'0 0 850 400',role:'img','aria-label':data.title});svg.append(svgNode('title',{},data.title),svgNode('rect',{x:0,y:0,width:850,height:400,fill:'#ffffff'}));const left=88,top=28,width=680,height=280;
+- const scatter=data.type==='scatter',points=data.points;const keys=scatter?['y']:data.series.map(s=>s.key);const xs=scatter?points.map(p=>p.x):points.map((_,i)=>i);const ys=scatter?points.map(p=>p.y):points.flatMap(p=>keys.map(k=>p.values[k]).filter(v=>v!==null));
++ const scatter=data.type==='scatter',points=data.points,series=scatter?[]:data.series;
++ const legendRows=Math.ceil(series.length/4),height=365+Math.max(1,legendRows)*25;
++ const svg=svgNode('svg',{viewBox:`0 0 850 ${height}`,role:'img','aria-label':data.title,'data-chart':'plot'});
++ svg.append(svgNode('title',{},data.title),svgNode('rect',{x:0,y:0,width:850,height,fill:'#ffffff'}));
++ const left=88,top=28,width=680,plotHeight=280;
++ const keys=scatter?['y']:series.map(s=>s.key),xs=scatter?points.map(p=>p.x):points.map((_,i)=>i),ys=scatter?points.map(p=>p.y):points.flatMap(p=>keys.map(k=>p.values[k]).filter(v=>v!==null));
+  if(!points.length||!ys.length){svg.append(svgNode('text',{x:50,y:80,fill:'#213a56'},'선택 범위에 표시할 실제 자료가 없습니다.'));return svg;}
+- let xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,...ys),ymax=Math.max(...ys);if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;const px=x=>left+(x-xmin)/(xmax-xmin)*width,py=y=>top+height-(y-ymin)/(ymax-ymin)*height;
+- for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4;svg.append(svgNode('line',{x1:left,y1:py(y),x2:left+width,y2:py(y),stroke:'#e2e8ef'}),svgNode('text',{x:left-12,y:py(y)+5,'text-anchor':'end','font-size':12,fill:'#213a56'},number(y,2)));const x=xmin+(xmax-xmin)*i/4;const label=scatter?number(x,2):points[Math.min(points.length-1,Math.round(x))].x;svg.append(svgNode('text',{x:px(x),y:top+height+25,'text-anchor':'middle','font-size':11,fill:'#213a56'},label));}
++ let xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,...ys),ymax=Math.max(...ys);if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
++ const px=x=>left+(x-xmin)/(xmax-xmin)*width,py=y=>top+plotHeight-(y-ymin)/(ymax-ymin)*plotHeight;
++ svg.dataset.yMin=String(ymin);svg.dataset.yMax=String(ymax);
++ for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4;svg.append(svgNode('line',{x1:left,y1:py(y),x2:left+width,y2:py(y),stroke:'#e2e8ef'}),svgNode('text',{x:left-12,y:py(y)+5,'text-anchor':'end','font-size':12,fill:'#213a56'},number(y,2)));}
++ const ticks=scatter?Array.from({length:5},(_,i)=>xmin+(xmax-xmin)*i/4):points.length<=14?points.map((_,i)=>i):[...new Set(Array.from({length:5},(_,i)=>Math.round((points.length-1)*i/4)))];
++ for(const x of ticks){const label=scatter?number(x,2):pointLabel(data,points[x].x);svg.append(svgNode('text',{x:px(x),y:top+plotHeight+25,'text-anchor':'middle','font-size':points.length>10?9:11,fill:'#213a56','data-axis-label':'x'},label));}
+  const colors=['#246bbb','#dd7d23','#22856a','#8855a5'];
+- if(!scatter&&points.length===1){for(const [i,key]of keys.entries()){const value=points[0].values[key];if(value!==null){const dot=svgNode('circle',{cx:px(0),cy:py(value),r:4,fill:colors[i%colors.length]});dot.append(svgNode('title',{},`${points[0].x}: ${number(value,4)}`));svg.append(dot);}}}
+  if(scatter){for(const p of points){const dot=svgNode('circle',{cx:px(p.x),cy:py(p.y),r:3.5,fill:colors[0],opacity:.65});dot.append(svgNode('title',{},`${p.label}: ${number(p.x,4)} / ${number(p.y,4)}`));svg.append(dot);}}
+- else{data.series.forEach((series,index)=>{let segment=[];const draw=()=>{if(segment.length)svg.append(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:colors[index%colors.length],'stroke-width':1.8}));segment=[];};points.forEach((p,i)=>{if(p.values[series.key]===null)draw();else segment.push(`${px(i)},${py(p.values[series.key])}`);});draw();svg.append(svgNode('rect',{x:left+index*170,y:365,width:12,height:12,fill:colors[index%colors.length]}),svgNode('text',{x:left+18+index*170,y:376,'font-size':12,fill:'#213a56'},series.label));});}
+- svg.append(svgNode('text',{x:left+width/2,y:350,'text-anchor':'middle','font-size':12,fill:'#213a56'},data.x_label),svgNode('text',{x:15,y:18,'font-size':12,fill:'#213a56'},data.y_label));return svg;
++ else series.forEach((item,index)=>{const color=colors[index%colors.length],group=svgNode('g',{'data-series-key':item.key});let segment=[];
++  const draw=()=>{if(segment.length)group.append(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:color,'stroke-width':1.8}));segment=[];};
++  points.forEach((p,i)=>{const value=p.values[item.key];if(value===null){draw();return;}segment.push(`${px(i)},${py(value)}`);if(points.length<=14){const dot=svgNode('circle',{cx:px(i),cy:py(value),r:3,fill:color});dot.append(svgNode('title',{},`${pointLabel(data,p.x)} · ${item.label}: ${number(value,4)}`));group.append(dot);}});draw();svg.append(group);
++  const x=left+(index%4)*170,y=360+Math.floor(index/4)*25,button=svgNode('g',{'data-legend-key':item.key,role:'button',tabindex:0,'aria-pressed':'true','aria-label':item.label+' 표시·숨기기'});
++  button.append(svgNode('rect',{x,y,width:160,height:23,fill:'#ffffff'}),svgNode('rect',{x,y:y+4,width:12,height:12,fill:color}),svgNode('text',{x:x+18,y:y+15,'font-size':12,fill:'#213a56'},item.label));svg.append(button);
++ });
++ svg.append(svgNode('text',{x:left+width/2,y:350,'text-anchor':'middle','font-size':12,fill:'#213a56'},data.x_label),svgNode('text',{x:15,y:18,'font-size':12,fill:'#213a56'},data.y_label));bindLegend(svg);return svg;
+ }
+-export function businessGraph(rows,businesses){const svg=svgNode('svg',{viewBox:'0 0 720 270',role:'img','aria-label':'사업자별 7일 예상 주문량. 상세 수치는 아래 표에서 확인할 수 있습니다.'});svg.append(svgNode('title',{},'사업자별 예상 주문량 · kg'));const max=Math.max(...rows.map(r=>Number(r.predicted_kg)),0);const width=425,left=140;svg.append(svgNode('line',{x1:left,y1:218,x2:left+width,y2:218,stroke:'#bccbdb'}));for(let i=0;i<=4;i++){const x=left+width*i/4;svg.append(svgNode('line',{x1:x,y1:18,x2:x,y2:218,stroke:'#edf1f6'}));svg.append(svgNode('text',{x,y:240,'text-anchor':'middle','font-size':12,fill:'#60758b'},number(max*i/4,0)));}rows.forEach((r,index)=>{const y=35+index*(170/Math.max(rows.length,1));const label=businesses.find(b=>b.business_id===r.business_id)?.business_name||`사업자 ${r.business_id}`;svg.append(svgNode('text',{x:left-14,y:y+23,'text-anchor':'end','font-size':13,fill:'#35506b'},label));svg.append(svgNode('rect',{x:left,y,width:max?Math.max(0,Number(r.predicted_kg)/max)*width:0,height:35,rx:4,fill:'#2b72bb'}));svg.append(svgNode('text',{x:left+(max?Number(r.predicted_kg)/max*width:0)+8,y:y+23,'font-size':12,fill:'#234968'},number(r.predicted_kg,2)));});svg.append(svgNode('text',{x:700,y:264,'text-anchor':'end','font-size':12,fill:'#60758b'},'kg'));return svg;}
++export function businessGraph(rows,businesses,axisMax=null){const svg=svgNode('svg',{viewBox:'0 0 720 270',role:'img','aria-label':'사업자별 7일 예상 주문량. 상세 수치는 아래 표에서 확인할 수 있습니다.'});svg.append(svgNode('title',{},'사업자별 예상 주문량 · kg'),svgNode('rect',{x:0,y:0,width:720,height:270,fill:'#ffffff'}));const max=Math.max(axisMax??0,...rows.map(r=>Number(r.predicted_kg)),0);svg.dataset.axisMax=String(max);const width=425,left=140;svg.append(svgNode('line',{x1:left,y1:218,x2:left+width,y2:218,stroke:'#bccbdb'}));for(let i=0;i<=4;i++){const x=left+width*i/4;svg.append(svgNode('line',{x1:x,y1:18,x2:x,y2:218,stroke:'#edf1f6'}));svg.append(svgNode('text',{x,y:240,'text-anchor':'middle','font-size':12,fill:'#60758b'},number(max*i/4,0)));}rows.forEach((r,index)=>{const y=35+index*(170/Math.max(rows.length,1));const label=businesses.find(b=>b.business_id===r.business_id)?.business_name||`사업자 ${r.business_id}`;svg.append(svgNode('text',{x:left-14,y:y+23,'text-anchor':'end','font-size':13,fill:'#35506b'},label));svg.append(svgNode('rect',{x:left,y,width:max?Math.max(0,Number(r.predicted_kg)/max)*width:0,height:35,rx:4,fill:'#2b72bb'}));svg.append(svgNode('text',{x:left+(max?Number(r.predicted_kg)/max*width:0)+8,y:y+23,'font-size':12,fill:'#234968'},number(r.predicted_kg,2)));});svg.append(svgNode('text',{x:700,y:264,'text-anchor':'end','font-size':12,fill:'#60758b'},'kg'));return svg;}
+ export class GraphDialog{
++ url(id,download=false){return graphImageUrl(id,download);}
+  constructor(){this.dialog=document.getElementById('graph-dialog');this.content=document.getElementById('graph-dialog-content');this.scale=1;document.getElementById('close-graph').onclick=()=>this.dialog.close();document.getElementById('zoom-in').onclick=()=>this.zoom(.25);document.getElementById('zoom-out').onclick=()=>this.zoom(-.25);}
+  zoom(delta){this.scale=Math.max(.5,Math.min(3,this.scale+delta));this.content.style.width=`${this.scale*100}%`;document.getElementById('zoom-label').textContent=`${Math.round(this.scale*100)}%`;}
+- open(node,title,caption){this.content.replaceChildren(node);document.getElementById('graph-dialog-title').textContent=title;document.getElementById('graph-dialog-caption').textContent=caption;if(this.glossary){this.glossary.annotate(document.getElementById('graph-dialog-title'),title);this.glossary.annotate(document.getElementById('graph-dialog-caption'),caption);}this.scale=1;this.zoom(0);this.dialog.showModal();}
+- image(id,metadata){const img=element('img');img.src=`/web-api/graph/${encodeURIComponent(id)}`;img.alt=metadata.title;img.onerror=()=>{this.content.replaceChildren(element('p','그림을 읽지 못했습니다. 등록 자료를 확인하세요.','notice error'));};this.open(img,metadata.title,`${metadata.axis} · ${metadata.legend} · ${metadata.note}`);}
++ open(node,title,caption){if(node.matches?.('svg'))bindLegend(node);this.content.replaceChildren(node);document.getElementById('graph-dialog-title').textContent=title;document.getElementById('graph-dialog-caption').textContent=caption;if(this.glossary){this.glossary.annotate(document.getElementById('graph-dialog-title'),title);this.glossary.annotate(document.getElementById('graph-dialog-caption'),caption);}this.scale=1;this.zoom(0);this.dialog.showModal();}
++ image(id,metadata){const img=element('img');img.src=graphImageUrl(id);img.alt=metadata.title;img.onerror=()=>{this.content.replaceChildren(element('p','그림을 읽지 못했습니다. 등록 자료를 확인하세요.','notice error'));};this.open(img,metadata.title,`${metadata.axis} · ${metadata.legend} · ${metadata.note} · 정적 PNG는 계열 표시·숨기기를 지원하지 않습니다. 조회형 그래프에서 범례를 조작하세요.`);}
+ }
+--- before/web/static/js/execution.js
++++ after/web/static/js/execution.js
+@@ -1,42 +1,42 @@
+-import {api,element,number,QueryState} from './components/common.js?v=55';
+-import {DataTable} from './components/table.js?v=55';
+-import {plotGraph} from './components/graph.js?v=55';
+-const $=id=>document.getElementById(id);
+-const byMenu={M02:'data_check',M03:'daily_statistics',M04:'statistics',M05:'correlation_moving',M06:'farm_summary',M07:'forecast',M10:'research_evaluation',M15:'inventory',M16:'inventory_risk',M17:'purchase',M18:'inventory_scenarios'};
+-export class Execution{
+- constructor(config,glossary,graphs,fail){this.config=config;this.glossary=glossary;this.graphs=graphs;this.fail=fail;this.current='M01';this.timer=null;this.busy=false;this.plot=null;
+-  this.forecastTable=new DataTable(()=>this.forecastParams(),fail,()=>glossary.bind(),{prefix:'forecast-'});this.forecastQuery=new QueryState($('forecast-filters'),()=>this.clearForecast());
+-  this.resultTable=new DataTable(()=>new URLSearchParams(),fail,()=>glossary.bind(),{prefix:'execution-'});
+-  for(const prefix of ['forecast-','execution-']){const b=$(prefix+'business');b.append(element('option','전체 사업자'));b.firstChild.value='';for(const row of config.filters.businesses){const o=element('option',row.business_id+' · '+row.business_name);o.value=row.business_id;b.append(o);}b.onchange=()=>this.filters(prefix);this.filters(prefix);}
+-  $('forecast-filters').onsubmit=e=>{e.preventDefault();this.forecastTable.reset();this.view().catch(fail);};$('forecast-source').onchange=()=>this.view().catch(fail);
+-  $('forecast-expand').onclick=()=>{if(this.plot)graphs.open(this.plot.cloneNode(true),'날짜별 예상 주문량', $('forecast-scope').textContent+' · '+$('forecast-meta').textContent);};
+-  $('forecast-original').onclick=()=>graphs.image('business_forecast_png',config.datasets.find(d=>d.id==='business_forecast_png'));
+-  $('execution-check').onclick=()=>this.check().catch(fail);$('execution-single').onclick=()=>this.submit(true).catch(fail);$('execution-selected').onclick=()=>this.submit(false).catch(fail);
+-  $('execution-history-refresh').onclick=()=>this.history().catch(fail);$('execution-history').onchange=()=>this.showRun($('execution-history').value).catch(fail);
+-  $('execution-dataset').onchange=()=>{this.resultTable.reset();this.resultTable.load().catch(fail);};
+- }
+- filters(prefix){const b=$(prefix+'business').value;for(const [name,rows,key,label]of [['product',this.config.filters.products,'product_id','product_name'],['farm',this.config.filters.farms,'farm_id','farm_name']]){const host=$(prefix+name),old=host.value;host.replaceChildren();const all=element('option','전체 '+(name==='farm'?'농가':'상품'));all.value='';host.append(all);for(const r of rows.filter(r=>!b||r.business_id===b)){const o=element('option',r[key]+' · '+r[label]);o.value=r[key];host.append(o);}if([...host.options].some(o=>o.value===old))host.value=old;}}
+- async init(){const data=await api('/web-api/execution/options');for(const [key,label]of Object.entries(data.operations)){const l=element('label'),i=element('input');i.type='checkbox';i.value=key;i.name='execution-operation';l.append(i,document.createTextNode(' '+label));i.onchange=()=>this.inventorySupport();$('execution-operations').append(l);}for(const host of document.querySelectorAll('#run-panel p:not([id]),#forecast-screen p:not([id])'))this.glossary.annotate(host,host.textContent);for(const [code,label]of Object.entries(await this.scenarioOptions())){const l=element('label'),i=element('input');i.type='checkbox';i.value=code;i.name='execution-scenario';i.checked=true;l.append(i,document.createTextNode(' '+code+' · '+label));$('execution-scenarios').append(l);}this.researchOptions=await api('/web-api/research/evaluation/options');for(const model of Object.keys(this.researchOptions.model_sources)){const o=element('option',model);o.value=model;$('execution-research-model').append(o);}const first=new Date(this.researchOptions.actual_from+'T00:00:00Z');first.setUTCDate(first.getUTCDate()-1);$('execution-research-origin').value=first.toISOString().slice(0,10);await this.history();const id=localStorage.getItem('feedforecast-active-run');if(id)this.poll(id);}
+- menu(id){this.current=id;for(const i of document.querySelectorAll('[name=execution-operation]'))i.checked=i.value===byMenu[id];$('execution-single').disabled=this.busy||!byMenu[id];$('execution-current').textContent=byMenu[id]?'현재 화면 분석: '+byMenu[id]:'현재 메뉴의 실행 연결 없음. 아래 허용 항목을 선택하세요.';this.inventorySupport();}
+- async scenarioOptions(){const d=await api('/web-api/inventory/scenarios');return d.scenarios;}
+- inventorySupport(){const evaluation=[...document.querySelectorAll('[name=execution-operation]:checked')].some(i=>i.value==='research_evaluation');$('execution-research-options').hidden=!evaluation;$('execution-base').disabled=evaluation;if(evaluation)$('execution-base').value='';const needed=[...document.querySelectorAll('[name=execution-operation]:checked')].some(i=>['inventory','inventory_risk','purchase','inventory_scenarios'].includes(i.value));$('execution-inventory-options').hidden=!needed;for(const id of ['execution-farm','execution-from','execution-to']){$(id).disabled=needed||evaluation;if(needed||evaluation)$(id).value='';}}
+- async openForecast(){$('error').hidden=true;const generation=this.forecastQuery.sequence;await this.history();if(generation!==this.forecastQuery.sequence)return;await this.view();}
+- forecastParams(){const p=new URLSearchParams();for(const k of ['business','product','farm'])if($('forecast-'+k).value)p.set(k+'_id',$('forecast-'+k).value);if(this.forecastData){p.set('date_from',this.forecastData.forecast_from);p.set('date_to',this.forecastData.forecast_to);}return p;}
+- clearForecast(){this.plot=null;this.forecastData=null;$('forecast-base-select').value='';$('forecast-plot').replaceChildren();$('forecast-expand').disabled=true;for(const id of ['forecast-scope','forecast-meta','forecast-date-note'])$(id).textContent='현재 적용 결과 없음';for(const id of ['forecast-total','forecast-next'])$(id).textContent='—';this.forecastTable.invalidate();}
+- cancelView(){this.forecastQuery.cancel();}
+- async view(){$('error').hidden=true;const p=this.forecastParams();p.delete('date_from');p.delete('date_to');p.set('run_id',$('forecast-source').value||'legacy');p.set('horizon',$('forecast-horizon').value);const token=this.forecastQuery.begin();try{const d=await api('/web-api/forecast/view?'+p);if(!this.forecastQuery.current(token))return;this.forecastData=d;const m=d.metadata,s=d.query_scope;$('forecast-base-select').value=m.forecast_base_date;$('execution-base').value=m.forecast_base_date;
+-  $('forecast-scope').textContent=`${s.is_partial?'부분 결과':'전체 결과'} · 사업자 ${s.businesses} / 상품 ${s.products} / 농가 ${s.farms} · 저장 분석 범위 ${JSON.stringify(m.scope)} · 현재 조회 필터 ${JSON.stringify({business_id:s.business_id,product_id:s.product_id,farm_id:s.farm_id})}`;
+-  $('forecast-meta').textContent=`V4 · 기준일 ${m.forecast_base_date} · 실행 ID ${m.run_id} · 모델 ${m.model_version} · ${d.forecast_from}~${d.forecast_to} · 소요 ${m.elapsed_seconds===null?'과거 기록 없음':number(m.elapsed_seconds,3)+'초'} · ${d.source}`;
+-  $('forecast-date-note').textContent=`데이터 기준일의 다음 날 ${d.forecast_from} / 실제 달력상의 내일(KST) ${d.calendar_tomorrow}. 지원 날짜는 데이터·모델 확인 후 결정합니다. 다른 기준일은 신규 실행에서 선택하며 저장 자료의 날짜를 바꾸지 않습니다.`;
+-  $('forecast-total').textContent=number(d.total_kg)+' kg';$('forecast-next').textContent=number(d.next_day_kg)+' kg';this.plot=plotGraph({type:'line',title:'날짜별 예상 주문량',x_label:'예측 대상일',y_label:'kg',series:[{key:'predicted_kg',label:'예상 주문량'}],points:d.daily.map(r=>({x:r.date,values:{predicted_kg:Number(r.predicted_kg)}}))});$('forecast-plot').replaceChildren(this.plot);
+-  const option=element('option','농가별 날짜별 예측 상세');option.value=d.table_id;$('forecast-dataset').replaceChildren(option);const applied=new URLSearchParams(p);applied.delete('run_id');applied.delete('horizon');applied.set('date_from',d.forecast_from);applied.set('date_to',d.forecast_to);this.forecastTable.apply(applied,d.table_id);const table=await this.forecastTable.load();if(!this.forecastQuery.current(token)||!table)return;this.forecastQuery.finish(token,table.total===0);$('forecast-expand').disabled=false;this.glossary.screen(['forecast','base-date','forecast-horizon','run-id','data-fingerprint','partial-scope','automatic-training','order-probability','conditional-quantity','elapsed-time','TWO_STAGE_RF_HARD','kg']);this.glossary.bind();
+- }catch(e){if(this.forecastQuery.fail(token))throw e;}
+- }
+- scope(){const d={};for(const k of ['business','product','farm'])d[k+'_id']=$('execution-'+k).value||null;d.forecast_base_date=$('execution-base').value||null;d.date_from=$('execution-from').value||null;d.date_to=$('execution-to').value||null;return d;}
+- async check(){const p=new URLSearchParams();if($('execution-base').value)p.set('forecast_base_date',$('execution-base').value);$('execution-check-result').textContent='데이터 해시·마감·모델 확인 중…';try{const d=await api('/web-api/execution/check?'+p);$('execution-base').min=d.supported_base_from;$('execution-base').max=d.supported_base_to;$('forecast-base-select').min=d.supported_base_from;$('forecast-base-select').max=d.supported_base_to;$('execution-base').value=d.forecast_base_date;$('execution-check-result').textContent=`${d.message} 기준일 지원 ${d.supported_base_from}~${d.supported_base_to} · 모델 ${d.model_version} · 데이터ID ${d.data_id} · 이전 전체 실행 대비 ${d.changed_since_last_full===null?'비교 실행 없음':d.changed_since_last_full?'변경 있음':'동일'} · ${d.checked_at}`;}catch(e){$('execution-check-result').textContent='확인 실패: '+e.message;throw e;}}
+- async submit(single){if(this.busy)return;const ops=single?[byMenu[this.current]]:[...document.querySelectorAll('[name=execution-operation]:checked')].map(i=>i.value);if(!ops.length||ops.includes(undefined))throw new Error('실행할 분석 항목을 선택하세요.');const scope=this.scope();if(ops.includes('research_evaluation')){if(ops.length!==1)throw new Error('연구 평가 재집계는 별도 실행하세요.');scope.research_model=$('execution-research-model').value;scope.research_dataset_id=this.researchOptions.model_sources[scope.research_model];scope.research_origin_date=$('execution-research-origin').value;scope.forecast_base_date=null;scope.date_from=null;scope.date_to=null;scope.farm_id=null;}if(ops.some(o=>['inventory','inventory_risk','purchase','inventory_scenarios'].includes(o))){scope.forecast_source=$('execution-forecast-input').value;scope.scenarios=[...document.querySelectorAll('[name=execution-scenario]:checked')].map(i=>i.value);if(!scope.scenarios.length)throw new Error('시나리오를 한 개 이상 선택하세요.');} $('execution-state').textContent='실행 요청 중…';this.busy=true;this.buttons();try{const response=await fetch('/web-api/execution/runs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...scope,operations:ops})});const d=await response.json();if(!response.ok)throw new Error(d.error||'요청 필드·기준일·조회기간을 확인하세요.');localStorage.setItem('feedforecast-active-run',d.run_id);this.poll(d.run_id);}catch(e){this.busy=false;this.buttons();$('execution-state').textContent='요청 실패: '+e.message;throw e;}}
+- buttons(){for(const id of ['execution-single','execution-selected'])$(id).disabled=this.busy||(id==='execution-single'&&!byMenu[this.current]);}
+- poll(id){clearTimeout(this.timer);this.busy=true;this.buttons();const tick=async()=>{try{const d=await api('/web-api/execution/runs/'+id);$('analysis-state').textContent='신규 분석 '+({QUEUED:'대기',RUNNING:'실행 중',COMPLETED:'완료',FAILED:'실패'}[d.state]||d.state);$('execution-state').textContent=`${d.state} · 실행 ID ${id} · 실제 경과 ${number(d.elapsed_seconds,2)}초 · ${d.scope.is_partial?'부분':'전체'} · ${d.error||''}`;if(['QUEUED','RUNNING'].includes(d.state)){this.timer=setTimeout(tick,500);return;}this.busy=false;this.buttons();localStorage.removeItem('feedforecast-active-run');await this.history();$('execution-history').value=id;await this.showRun(id);if(d.state==='FAILED')this.fail(new Error('실행 실패. 이전 정상 결과는 보존됩니다. '+d.error));}catch(e){this.busy=false;this.buttons();$('execution-state').textContent='상태 조회 실패. 실행이 취소된 것은 아닙니다. 이력을 새로 조회하세요.';this.fail(e);}};tick();}
+- async history(){const d=await api('/web-api/execution/runs');const old=$('execution-history').value;$('execution-history').replaceChildren();const empty=element('option','실행 선택');empty.value='';$('execution-history').append(empty);const inputOld=$('execution-forecast-input').value;$('execution-forecast-input').replaceChildren();for(const [id,label]of [['legacy','검증된 기존39-1 전체 저장 예측 재사용'],['compute','현재 모델로 새 예측1회 계산']]){const o=element('option',label);o.value=id;$('execution-forecast-input').append(o);}const before=$('forecast-source').value;$('forecast-source').replaceChildren();const legacy=element('option','기존39-1 저장 예측 · 전체');legacy.value='legacy';$('forecast-source').append(legacy);for(const r of d.runs){if(r.state==='COMPLETED'&&r.operations.includes('forecast')&&!r.scope.is_partial){const input=element('option','전체 저장 예측 · '+r.run_id);input.value=r.run_id;$('execution-forecast-input').append(input);}const label=`${r.created_at} · ${r.state} · ${r.scope.is_partial?'부분':'전체'} · ${r.operations.join(', ')} · ${r.run_id}`;const o=element('option',label);o.value=r.run_id;$('execution-history').append(o);if(r.state==='COMPLETED'&&r.operations.includes('forecast')){const f=element('option',label);f.value=r.run_id;$('forecast-source').append(f);}}if([...$('execution-forecast-input').options].some(o=>o.value===inputOld))$('execution-forecast-input').value=inputOld;if([...$('execution-history').options].some(o=>o.value===old))$('execution-history').value=old;if([...$('forecast-source').options].some(o=>o.value===before))$('forecast-source').value=before;}
+- async showRun(id){if(!id)return;const r=await api('/web-api/execution/runs/'+id);$('execution-result-meta').textContent=`${r.state} · ${r.run_id} · ${r.data_version} · ${JSON.stringify(r.scope)} · 모델 ${r.model_version||'기록 없음'} · 실제 소요 ${number(r.elapsed_seconds,3)}초 · ${r.error||''} · 예측 출처 ${JSON.stringify(r.forecast_dependency||{})} · 분석 상태 ${r.analysis_status||r.state}`;$('execution-dataset').replaceChildren(...r.tables.map(t=>{const o=element('option',t.title);o.value=t.id;return o;}));$('execution-result').hidden=r.state!=='COMPLETED'||!r.tables.length;if(!$('execution-result').hidden){this.resultTable.apply();await this.resultTable.load();}}
+-}
++import {api,element,number,QueryState} from './components/common.js?v=55';
++import {DataTable} from './components/table.js?v=55';
++import {plotGraph,forecastGraph} from './components/graph.js?v=55';
++const $=id=>document.getElementById(id);
++const byMenu={M02:'data_check',M03:'daily_statistics',M04:'statistics',M05:'correlation_moving',M06:'farm_summary',M07:'forecast',M10:'research_evaluation',M15:'inventory',M16:'inventory_risk',M17:'purchase',M18:'inventory_scenarios'};
++export class Execution{
++ constructor(config,glossary,graphs,fail){this.config=config;this.glossary=glossary;this.graphs=graphs;this.fail=fail;this.current='M01';this.timer=null;this.busy=false;this.plot=null;
++  this.forecastTable=new DataTable(()=>this.forecastParams(),fail,()=>glossary.bind(),{prefix:'forecast-'});this.forecastQuery=new QueryState($('forecast-filters'),()=>this.clearForecast());
++  this.resultTable=new DataTable(()=>new URLSearchParams(),fail,()=>glossary.bind(),{prefix:'execution-'});
++  for(const prefix of ['forecast-','execution-']){const b=$(prefix+'business');b.append(element('option','전체 사업자'));b.firstChild.value='';for(const row of config.filters.businesses){const o=element('option',row.business_id+' · '+row.business_name);o.value=row.business_id;b.append(o);}b.onchange=()=>this.filters(prefix);this.filters(prefix);}
++  $('forecast-filters').onsubmit=e=>{e.preventDefault();this.forecastTable.reset();this.view().catch(fail);};$('forecast-source').onchange=()=>this.view().catch(fail);
++  $('forecast-expand').onclick=()=>{if(this.plot)graphs.open(this.plot.cloneNode(true),'날짜별 예상 주문량', $('forecast-scope').textContent+' · '+$('forecast-meta').textContent);};
++  $('forecast-original').onclick=()=>graphs.image('business_forecast_png',config.datasets.find(d=>d.id==='business_forecast_png'));
++  $('execution-check').onclick=()=>this.check().catch(fail);$('execution-single').onclick=()=>this.submit(true).catch(fail);$('execution-selected').onclick=()=>this.submit(false).catch(fail);
++  $('execution-history-refresh').onclick=()=>this.history().catch(fail);$('execution-history').onchange=()=>this.showRun($('execution-history').value).catch(fail);
++  $('execution-dataset').onchange=()=>{this.resultTable.reset();this.resultTable.load().catch(fail);};
++ }
++ filters(prefix){const b=$(prefix+'business').value;for(const [name,rows,key,label]of [['product',this.config.filters.products,'product_id','product_name'],['farm',this.config.filters.farms,'farm_id','farm_name']]){const host=$(prefix+name),old=host.value;host.replaceChildren();const all=element('option','전체 '+(name==='farm'?'농가':'상품'));all.value='';host.append(all);for(const r of rows.filter(r=>!b||r.business_id===b)){const o=element('option',r[key]+' · '+r[label]);o.value=r[key];host.append(o);}if([...host.options].some(o=>o.value===old))host.value=old;}}
++ async init(){const data=await api('/web-api/execution/options');for(const [key,label]of Object.entries(data.operations)){const l=element('label'),i=element('input');i.type='checkbox';i.value=key;i.name='execution-operation';l.append(i,document.createTextNode(' '+label));i.onchange=()=>this.inventorySupport();$('execution-operations').append(l);}for(const host of document.querySelectorAll('#run-panel p:not([id]),#forecast-screen p:not([id])'))this.glossary.annotate(host,host.textContent);for(const [code,label]of Object.entries(await this.scenarioOptions())){const l=element('label'),i=element('input');i.type='checkbox';i.value=code;i.name='execution-scenario';i.checked=true;l.append(i,document.createTextNode(' '+code+' · '+label));$('execution-scenarios').append(l);}this.researchOptions=await api('/web-api/research/evaluation/options');for(const model of Object.keys(this.researchOptions.model_sources)){const o=element('option',model);o.value=model;$('execution-research-model').append(o);}const first=new Date(this.researchOptions.actual_from+'T00:00:00Z');first.setUTCDate(first.getUTCDate()-1);$('execution-research-origin').value=first.toISOString().slice(0,10);await this.history();const id=localStorage.getItem('feedforecast-active-run');if(id)this.poll(id);}
++ menu(id){this.current=id;for(const i of document.querySelectorAll('[name=execution-operation]'))i.checked=i.value===byMenu[id];$('execution-single').disabled=this.busy||!byMenu[id];$('execution-current').textContent=byMenu[id]?'현재 화면 분석: '+byMenu[id]:'현재 메뉴의 실행 연결 없음. 아래 허용 항목을 선택하세요.';this.inventorySupport();}
++ async scenarioOptions(){const d=await api('/web-api/inventory/scenarios');return d.scenarios;}
++ inventorySupport(){const evaluation=[...document.querySelectorAll('[name=execution-operation]:checked')].some(i=>i.value==='research_evaluation');$('execution-research-options').hidden=!evaluation;$('execution-base').disabled=evaluation;if(evaluation)$('execution-base').value='';const needed=[...document.querySelectorAll('[name=execution-operation]:checked')].some(i=>['inventory','inventory_risk','purchase','inventory_scenarios'].includes(i.value));$('execution-inventory-options').hidden=!needed;for(const id of ['execution-farm','execution-from','execution-to']){$(id).disabled=needed||evaluation;if(needed||evaluation)$(id).value='';}}
++ async openForecast(){$('error').hidden=true;const generation=this.forecastQuery.sequence;await this.history();if(generation!==this.forecastQuery.sequence)return;await this.view();}
++ forecastParams(){const p=new URLSearchParams();for(const k of ['business','product','farm'])if($('forecast-'+k).value)p.set(k+'_id',$('forecast-'+k).value);if(this.forecastData){p.set('date_from',this.forecastData.forecast_from);p.set('date_to',this.forecastData.forecast_to);}return p;}
++ clearForecast(){this.plot=null;this.forecastData=null;$('forecast-base-select').value='';$('forecast-plot').replaceChildren();$('forecast-expand').disabled=true;for(const id of ['forecast-scope','forecast-meta','forecast-date-note'])$(id).textContent='현재 적용 결과 없음';for(const id of ['forecast-total','forecast-next'])$(id).textContent='—';this.forecastTable.invalidate();}
++ cancelView(){this.forecastQuery.cancel();}
++ async view(){$('error').hidden=true;const p=this.forecastParams();p.delete('date_from');p.delete('date_to');p.set('run_id',$('forecast-source').value||'legacy');p.set('horizon',$('forecast-horizon').value);const token=this.forecastQuery.begin();try{const d=await api('/web-api/forecast/view?'+p);if(!this.forecastQuery.current(token))return;this.forecastData=d;const m=d.metadata,s=d.query_scope;$('forecast-base-select').value=m.forecast_base_date;$('execution-base').value=m.forecast_base_date;
++  $('forecast-scope').textContent=`${s.is_partial?'부분 결과':'전체 결과'} · 사업자 ${s.businesses} / 상품 ${s.products} / 농가 ${s.farms} · 저장 분석 범위 ${JSON.stringify(m.scope)} · 현재 조회 필터 ${JSON.stringify({business_id:s.business_id,product_id:s.product_id,farm_id:s.farm_id})}`;
++  $('forecast-meta').textContent=`V4 · 기준일 ${m.forecast_base_date} · 실행 ID ${m.run_id} · 모델 ${m.model_version} · ${d.forecast_from}~${d.forecast_to} · 소요 ${m.elapsed_seconds===null?'과거 기록 없음':number(m.elapsed_seconds,3)+'초'} · ${d.source}`;
++  $('forecast-date-note').textContent=`데이터 기준일의 다음 날 ${d.forecast_from} / 실제 달력상의 내일(KST) ${d.calendar_tomorrow}. 지원 날짜는 데이터·모델 확인 후 결정합니다. 다른 기준일은 신규 실행에서 선택하며 저장 자료의 날짜를 바꾸지 않습니다.`;
++  $('forecast-total').textContent=number(d.total_kg)+' kg';$('forecast-next').textContent=number(d.next_day_kg)+' kg';this.plot=forecastGraph(d);$('forecast-plot').replaceChildren(this.plot);
++  const option=element('option','농가별 날짜별 예측 상세');option.value=d.table_id;$('forecast-dataset').replaceChildren(option);const applied=new URLSearchParams(p);applied.delete('run_id');applied.delete('horizon');applied.set('date_from',d.forecast_from);applied.set('date_to',d.forecast_to);this.forecastTable.apply(applied,d.table_id);const table=await this.forecastTable.load();if(!this.forecastQuery.current(token)||!table)return;this.forecastQuery.finish(token,table.total===0);$('forecast-expand').disabled=false;this.glossary.screen(['forecast','base-date','forecast-horizon','run-id','data-fingerprint','partial-scope','automatic-training','order-probability','conditional-quantity','elapsed-time','TWO_STAGE_RF_HARD','kg']);this.glossary.bind();
++ }catch(e){if(this.forecastQuery.fail(token))throw e;}
++ }
++ scope(){const d={};for(const k of ['business','product','farm'])d[k+'_id']=$('execution-'+k).value||null;d.forecast_base_date=$('execution-base').value||null;d.date_from=$('execution-from').value||null;d.date_to=$('execution-to').value||null;return d;}
++ async check(){const p=new URLSearchParams();if($('execution-base').value)p.set('forecast_base_date',$('execution-base').value);$('execution-check-result').textContent='데이터 해시·마감·모델 확인 중…';try{const d=await api('/web-api/execution/check?'+p);$('execution-base').min=d.supported_base_from;$('execution-base').max=d.supported_base_to;$('forecast-base-select').min=d.supported_base_from;$('forecast-base-select').max=d.supported_base_to;$('execution-base').value=d.forecast_base_date;$('execution-check-result').textContent=`${d.message} 기준일 지원 ${d.supported_base_from}~${d.supported_base_to} · 모델 ${d.model_version} · 데이터ID ${d.data_id} · 이전 전체 실행 대비 ${d.changed_since_last_full===null?'비교 실행 없음':d.changed_since_last_full?'변경 있음':'동일'} · ${d.checked_at}`;}catch(e){$('execution-check-result').textContent='확인 실패: '+e.message;throw e;}}
++ async submit(single){if(this.busy)return;const ops=single?[byMenu[this.current]]:[...document.querySelectorAll('[name=execution-operation]:checked')].map(i=>i.value);if(!ops.length||ops.includes(undefined))throw new Error('실행할 분석 항목을 선택하세요.');const scope=this.scope();if(ops.includes('research_evaluation')){if(ops.length!==1)throw new Error('연구 평가 재집계는 별도 실행하세요.');scope.research_model=$('execution-research-model').value;scope.research_dataset_id=this.researchOptions.model_sources[scope.research_model];scope.research_origin_date=$('execution-research-origin').value;scope.forecast_base_date=null;scope.date_from=null;scope.date_to=null;scope.farm_id=null;}if(ops.some(o=>['inventory','inventory_risk','purchase','inventory_scenarios'].includes(o))){scope.forecast_source=$('execution-forecast-input').value;scope.scenarios=[...document.querySelectorAll('[name=execution-scenario]:checked')].map(i=>i.value);if(!scope.scenarios.length)throw new Error('시나리오를 한 개 이상 선택하세요.');} $('execution-state').textContent='실행 요청 중…';this.busy=true;this.buttons();try{const response=await fetch('/web-api/execution/runs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...scope,operations:ops})});const d=await response.json();if(!response.ok)throw new Error(d.error||'요청 필드·기준일·조회기간을 확인하세요.');localStorage.setItem('feedforecast-active-run',d.run_id);this.poll(d.run_id);}catch(e){this.busy=false;this.buttons();$('execution-state').textContent='요청 실패: '+e.message;throw e;}}
++ buttons(){for(const id of ['execution-single','execution-selected'])$(id).disabled=this.busy||(id==='execution-single'&&!byMenu[this.current]);}
++ poll(id){clearTimeout(this.timer);this.busy=true;this.buttons();const tick=async()=>{try{const d=await api('/web-api/execution/runs/'+id);$('analysis-state').textContent='신규 분석 '+({QUEUED:'대기',RUNNING:'실행 중',COMPLETED:'완료',FAILED:'실패'}[d.state]||d.state);$('execution-state').textContent=`${d.state} · 실행 ID ${id} · 실제 경과 ${number(d.elapsed_seconds,2)}초 · ${d.scope.is_partial?'부분':'전체'} · ${d.error||''}`;if(['QUEUED','RUNNING'].includes(d.state)){this.timer=setTimeout(tick,500);return;}this.busy=false;this.buttons();localStorage.removeItem('feedforecast-active-run');await this.history();$('execution-history').value=id;await this.showRun(id);if(d.state==='FAILED')this.fail(new Error('실행 실패. 이전 정상 결과는 보존됩니다. '+d.error));}catch(e){this.busy=false;this.buttons();$('execution-state').textContent='상태 조회 실패. 실행이 취소된 것은 아닙니다. 이력을 새로 조회하세요.';this.fail(e);}};tick();}
++ async history(){const d=await api('/web-api/execution/runs');const old=$('execution-history').value;$('execution-history').replaceChildren();const empty=element('option','실행 선택');empty.value='';$('execution-history').append(empty);const inputOld=$('execution-forecast-input').value;$('execution-forecast-input').replaceChildren();for(const [id,label]of [['legacy','검증된 기존39-1 전체 저장 예측 재사용'],['compute','현재 모델로 새 예측1회 계산']]){const o=element('option',label);o.value=id;$('execution-forecast-input').append(o);}const before=$('forecast-source').value;$('forecast-source').replaceChildren();const legacy=element('option','기존39-1 저장 예측 · 전체');legacy.value='legacy';$('forecast-source').append(legacy);for(const r of d.runs){if(r.state==='COMPLETED'&&r.operations.includes('forecast')&&!r.scope.is_partial){const input=element('option','전체 저장 예측 · '+r.run_id);input.value=r.run_id;$('execution-forecast-input').append(input);}const label=`${r.created_at} · ${r.state} · ${r.scope.is_partial?'부분':'전체'} · ${r.operations.join(', ')} · ${r.run_id}`;const o=element('option',label);o.value=r.run_id;$('execution-history').append(o);if(r.state==='COMPLETED'&&r.operations.includes('forecast')){const f=element('option',label);f.value=r.run_id;$('forecast-source').append(f);}}if([...$('execution-forecast-input').options].some(o=>o.value===inputOld))$('execution-forecast-input').value=inputOld;if([...$('execution-history').options].some(o=>o.value===old))$('execution-history').value=old;if([...$('forecast-source').options].some(o=>o.value===before))$('forecast-source').value=before;}
++ async showRun(id){if(!id)return;const r=await api('/web-api/execution/runs/'+id);$('execution-result-meta').textContent=`${r.state} · ${r.run_id} · ${r.data_version} · ${JSON.stringify(r.scope)} · 모델 ${r.model_version||'기록 없음'} · 실제 소요 ${number(r.elapsed_seconds,3)}초 · ${r.error||''} · 예측 출처 ${JSON.stringify(r.forecast_dependency||{})} · 분석 상태 ${r.analysis_status||r.state}`;$('execution-dataset').replaceChildren(...r.tables.map(t=>{const o=element('option',t.title);o.value=t.id;return o;}));$('execution-result').hidden=r.state!=='COMPLETED'||!r.tables.length;if(!$('execution-result').hidden){this.resultTable.apply();await this.resultTable.load();}}
++}
+--- before/web/static/js/history.js
++++ after/web/static/js/history.js
+@@ -1,42 +1,42 @@
+-import {api,element,number} from './components/common.js?v=55';
+-import {DataTable} from './components/table.js?v=55';
+-import {plotGraph} from './components/graph.js?v=55';
+-const $=id=>document.getElementById('history-'+id);
+-function option(value,label){const o=element('option',label);o.value=value;return o;}
+-export class HistoryPages{
+- constructor(config,glossary,graphs,fail){Object.assign(this,{config,glossary,graphs,fail});this.detail=null;this.page=1;this.comparePage=1;this.compared=null;this.compareSequence=0;this.plotSequence=0;this.openSequence=0;this.loadSequence=0;
+-  this.table=new DataTable(()=>new URLSearchParams(),fail,()=>glossary.bind(),{prefix:'history-'});$('plot-scenario').onchange=()=>this.clearPlot();
+-  $('source').onchange=()=>this.load().catch(fail);$('dataset').onchange=()=>{this.clearPlot();this.table.apply();this.table.load().catch(fail);};$('refresh').onclick=()=>this.open().catch(fail);$('state-filter').onchange=()=>this.filter();$('search').oninput=()=>this.filter();
+-  for(const id of ['left','right']){$(id).onchange=()=>this.compareTables(id).catch(fail);$(id+'-table').onchange=()=>this.invalidateComparison();}
+-  $('compare').onclick=()=>{this.comparePage=1;this.compare().catch(fail);};$('compare-prev').onclick=()=>{this.comparePage--;this.compare().catch(fail);};$('compare-next').onclick=()=>{this.comparePage++;this.compare().catch(fail);};
+-  $('compare-download').onclick=()=>this.downloadCompare();$('plot-button').onclick=()=>this.plot().catch(fail);$('plot-expand').onclick=()=>{if(this.graph)graphs.open(this.graph.cloneNode(true),'저장 이력 조회 그래프',$('metadata').textContent);};
+-  for(const id of ['gallery-search','gallery-kind','gallery-menu'])$(id).onchange=()=>{this.page=1;this.gallery().catch(fail);};$('gallery-prev').onclick=()=>{this.page--;this.gallery().catch(fail);};$('gallery-next').onclick=()=>{this.page++;this.gallery().catch(fail);};
+-  $('gallery-menu').append(option('','전체 분석 종류'),...config.menus.map(m=>option(m.id,m.title)));$('history-tab').onclick=()=>this.tab(false);$('gallery-tab').onclick=()=>this.tab(true);
+- }
+- tab(gallery){$('history-panel').hidden=gallery;$('gallery-panel').hidden=!gallery;if(gallery){this.glossary.screen(['research-condition','MAE','RMSE','weekly-MAE','Bias','WAPE','CI','bootstrap','importance','stability','MA7','MA14','MA30','mean','variance','std','CV','correlation','regression','herd','cycle','projection','scenario','partial','version','run-id']);this.gallery().catch(this.fail);}}
+- async open(){const token=++this.openSequence;this.invalidateComparison();this.clearPlot();this.table.invalidate();this.detail=null;$('results').hidden=true;$('metadata').textContent='이력 조회 중…';document.getElementById('error').hidden=true;let d;try{d=await api('/web-api/history');}catch(e){if(token!==this.openSequence)return;$('metadata').textContent='현재 이력 조회에 실패했습니다.';throw e;}if(token!==this.openSequence)return;this.runs=d.runs;this.list();for(const id of ['left','right'])$(id).replaceChildren(option('','실행 선택'),...this.runs.map(r=>option(r.id,`${r.state} · ${r.run_id}`)));this.glossary.screen(['run-id','version','base-date','partial-scope','provenance','data-fingerprint','elapsed-time','interrupted','research-condition']);this.tab(false);if($('source').value)await this.load();}
+- list(){const q=$('search').value.toLocaleLowerCase(),state=$('state-filter').value;this.filtered=this.runs.filter(r=>(!state||r.state===state)&&(!q||JSON.stringify(r).toLocaleLowerCase().includes(q)));const old=$('source').value;$('source').replaceChildren(...this.filtered.map(r=>option(r.id,`${r.result_label||r.source_kind} · ${r.state} · ${r.scope.is_partial?'부분':'전체'} · ${r.run_id}`)));if(this.filtered.some(r=>r.id===old))$('source').value=old;$('count').textContent=`${this.filtered.length}개 실행 · 실패/중단을 숨기지 않습니다.`;}
+- clearPlot(){this.plotSequence++;$('plot').replaceChildren();$('plot-note').textContent='';this.graph=null;$('plot-expand').disabled=true;}
+- filter(){this.list();this.load().catch(this.fail);}
+- async load(){const token=++this.loadSequence;this.table.invalidate();const selected=$('source').value;this.clearPlot();$('metadata').textContent=selected?'선택한 실행 조회 중':'선택 조건에 맞는 이력이 없습니다.';$('graphs').replaceChildren();$('results').hidden=true;this.detail=null;if(!selected)return;let d;try{d=await api('/web-api/history/detail/'+selected);}catch(e){if(token!==this.loadSequence||$('source').value!==selected)return;$('metadata').textContent='선택 이력 조회에 실패했습니다.';throw e;}if(token!==this.loadSequence||$('source').value!==selected)return;this.detail=d;const r=d.info;$('metadata').textContent=`실행 ${r.run_id} · ${r.result_label||r.source_kind} · 상태 ${r.state}(원문 ${r.raw_state}) · 자료 ${r.data_version} · 모델 ${r.model_version??'원문 버전 미기록'} · 기준일 ${r.forecast_base_date||'미기록'} · 범위 ${JSON.stringify(r.scope)} · 소요 ${r.elapsed_seconds===null||r.elapsed_seconds===undefined?'미기록':number(r.elapsed_seconds,3)+'초'} · ${r.timing_basis} · ${r.error||''}`;$('dataset').replaceChildren(...d.tables.map(t=>option(t.id,t.title)));$('results').hidden=!d.tables.length;$('plot').replaceChildren();this.graph=null;$('plot-expand').disabled=true;$('graphs').replaceChildren(...d.graphs.map(id=>{const m=this.config.datasets.find(g=>g.id===id),b=element('button',m?.title||id);b.onclick=()=>this.graphs.image(id,m);return b;}));if(!d.graphs.length)$('graphs').append(element('p','이 실행에는 별도 PNG가 없습니다. 저장된 예측/재고 표는 조회 그래프로 볼 수 있습니다. 다른 연구 그림을 이 실행의 결과로 붙이지 않습니다.'));if(d.tables.length){this.table.apply();await this.table.load();}this.glossary.bind();}
+- invalidateComparison(){this.compareSequence++;this.compared=null;this.comparedKey=null;$('compare-download').disabled=true;$('compare-note').textContent='조건이 변경되었거나 아직 비교하지 않았습니다. 비교 버튼으로 적용하세요.';for(const id of ['conditions','differences'])$(id).replaceChildren();$('compare-page').textContent='';$('compare-prev').disabled=true;$('compare-next').disabled=true;}
+- cancel(){this.openSequence++;this.loadSequence++;this.invalidateComparison();this.clearPlot();this.table.invalidate();this.detail=null;}
+- comparisonParams(){const p=new URLSearchParams({left:$('left').value,right:$('right').value,page:String(this.comparePage),page_size:'20'});for(const key of ['left','right'])if($(key+'-table').value)p.set(key+'_table',$(key+'-table').value);return p;}
+- async compareTables(side){this.invalidateComparison();const id=$(side).value;$(side+'-table').replaceChildren();if(!id)return;let d;try{d=await api('/web-api/history/detail/'+id);}catch(e){if($(side).value!==id)return;throw e;}if($(side).value!==id)return;$(side+'-table').replaceChildren(option('','조건만 비교'),...d.tables.map(t=>option(t.id,t.title)));}
+- async compare(){
+-  const p=this.comparisonParams(),key=p.toString();this.invalidateComparison();const token=this.compareSequence;
+-  if(!p.get('left')||!p.get('right'))throw new Error('비교할 실행 두 개를 선택하세요.');
+-  try{const d=await api('/web-api/history/compare?'+p);if(token!==this.compareSequence||key!==this.comparisonParams().toString())return;
+-   this.compared=d;this.comparedKey=key;$('compare-download').disabled=!d.rows.length;$('compare-note').textContent=(d.same_conditions?'기록된 조건 일치':'조건 차이 또는 확인 불가')+' · '+d.warning+' · '+(d.note||'');this.render($('conditions'),d.conditions.map(c=>({condition:c.condition,left:JSON.stringify(c.left),right:JSON.stringify(c.right),equal:c.equal===null?'확인 불가':String(c.equal)})));this.render($('differences'),d.rows);$('compare-page').textContent=`${this.comparePage}페이지 · ${d.total}행`;$('compare-prev').disabled=this.comparePage<=1;$('compare-next').disabled=this.comparePage*20>=d.total;
+-  }catch(e){if(token!==this.compareSequence)return;this.invalidateComparison();throw e;}
+- }
+- render(host,rows){host.replaceChildren();if(!rows.length){host.append(element('p','표를 선택하면 키별 수량 차이를 확인할 수 있습니다.'));return;}const t=element('table'),h=element('tr');for(const k of Object.keys(rows[0]))h.append(element('th',k));t.append(h);for(const r of rows){const tr=element('tr');for(const v of Object.values(r))tr.append(element('td',v===null?'—':String(v)));t.append(tr);}host.append(t);}
+- downloadCompare(){if(this.comparedKey!==this.comparisonParams().toString()){this.invalidateComparison();return;}if(!this.compared?.rows.length)return;const rows=this.compared.rows,columns=Object.keys(rows[0]),quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const text='\ufeff'+[columns,...rows.map(r=>columns.map(c=>r[c]))].map(r=>r.map(quote).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=element('a');a.href=url;a.download='history_comparison_current_page.csv';a.click();URL.revokeObjectURL(url);}
+- async plot(){
+-  if(!this.detail||!$('dataset').value)return;const id=this.detail.info.id,table=$('dataset').value,scenario=$('plot-scenario').value;this.clearPlot();const token=this.plotSequence;
+-  try{const d=await api('/web-api/history/plot/'+id+'?'+new URLSearchParams({table_id:table,scenario}));if(token!==this.plotSequence||id!==this.detail?.info.id||table!==$('dataset').value||scenario!==$('plot-scenario').value)return;
+-   this.graph=plotGraph(d);$('plot').replaceChildren(this.graph);$('plot-note').textContent=d.note+' · 표 검색/페이지 미반영: 선택 저장 표 전체의 날짜 합계';$('plot-expand').disabled=false;
+-  }catch(e){if(token!==this.plotSequence)return;this.clearPlot();$('plot-note').textContent=e.message;throw e;}
+- }
+- async gallery(){const p=new URLSearchParams({page:String(this.page),page_size:'12',q:$('gallery-search').value});for(const k of ['kind','menu'])if($('gallery-'+k).value)p.set(k==='menu'?'menu_id':k,$('gallery-'+k).value);const d=await api('/web-api/gallery?'+p);$('gallery-grid').replaceChildren(...d.rows.map(g=>{const card=element('article',undefined,'panel'),img=element('img');img.loading='lazy';img.src='/web-api/graph/'+g.id;img.alt=g.title;img.className='research-preview';const title=element('h3',g.title),kind=element('p',`${g.kind==='research'?'연구 그림':'보존 실행 그림'} · ${g.source_run_id||g.group}`),expand=element('button','확대'),download=element('a','원본 다운로드'),link=element('a','해당 분석 화면');expand.onclick=()=>this.graphs.image(g.id,this.config.datasets.find(d=>d.id===g.id));download.href='/web-api/graph/'+g.id+'?download=true';link.href='#'+g.menu_id;card.append(title,kind,img,expand,download,link);this.glossary.annotate(title,g.title);return card;}));$('gallery-page').textContent=`${this.page}페이지 · 전체 ${d.total}개 · 필요한12개 미리보기만 요청`;$('gallery-prev').disabled=this.page<=1;$('gallery-next').disabled=this.page*12>=d.total;}
+-}
++import {api,element,number} from './components/common.js?v=55';
++import {DataTable} from './components/table.js?v=55';
++import {plotGraph} from './components/graph.js?v=55';
++const $=id=>document.getElementById('history-'+id);
++function option(value,label){const o=element('option',label);o.value=value;return o;}
++export class HistoryPages{
++ constructor(config,glossary,graphs,fail){Object.assign(this,{config,glossary,graphs,fail});this.detail=null;this.page=1;this.comparePage=1;this.compared=null;this.compareSequence=0;this.plotSequence=0;this.openSequence=0;this.loadSequence=0;
++  this.table=new DataTable(()=>new URLSearchParams(),fail,()=>glossary.bind(),{prefix:'history-'});$('plot-scenario').onchange=()=>this.clearPlot();
++  $('source').onchange=()=>this.load().catch(fail);$('dataset').onchange=()=>{this.clearPlot();this.table.apply();this.table.load().catch(fail);};$('refresh').onclick=()=>this.open().catch(fail);$('state-filter').onchange=()=>this.filter();$('search').oninput=()=>this.filter();
++  for(const id of ['left','right']){$(id).onchange=()=>this.compareTables(id).catch(fail);$(id+'-table').onchange=()=>this.invalidateComparison();}
++  $('compare').onclick=()=>{this.comparePage=1;this.compare().catch(fail);};$('compare-prev').onclick=()=>{this.comparePage--;this.compare().catch(fail);};$('compare-next').onclick=()=>{this.comparePage++;this.compare().catch(fail);};
++  $('compare-download').onclick=()=>this.downloadCompare();$('plot-button').onclick=()=>this.plot().catch(fail);$('plot-expand').onclick=()=>{if(this.graph)graphs.open(this.graph.cloneNode(true),'저장 이력 조회 그래프',$('metadata').textContent);};
++  for(const id of ['gallery-search','gallery-kind','gallery-menu'])$(id).onchange=()=>{this.page=1;this.gallery().catch(fail);};$('gallery-prev').onclick=()=>{this.page--;this.gallery().catch(fail);};$('gallery-next').onclick=()=>{this.page++;this.gallery().catch(fail);};
++  $('gallery-menu').append(option('','전체 분석 종류'),...config.menus.map(m=>option(m.id,m.title)));$('history-tab').onclick=()=>this.tab(false);$('gallery-tab').onclick=()=>this.tab(true);
++ }
++ tab(gallery){$('history-panel').hidden=gallery;$('gallery-panel').hidden=!gallery;if(gallery){this.glossary.screen(['research-condition','MAE','RMSE','weekly-MAE','Bias','WAPE','CI','bootstrap','importance','stability','MA7','MA14','MA30','mean','variance','std','CV','correlation','regression','herd','cycle','projection','scenario','partial','version','run-id']);this.gallery().catch(this.fail);}}
++ async open(){const token=++this.openSequence;this.invalidateComparison();this.clearPlot();this.table.invalidate();this.detail=null;$('results').hidden=true;$('metadata').textContent='이력 조회 중…';document.getElementById('error').hidden=true;let d;try{d=await api('/web-api/history');}catch(e){if(token!==this.openSequence)return;$('metadata').textContent='현재 이력 조회에 실패했습니다.';throw e;}if(token!==this.openSequence)return;this.runs=d.runs;this.list();for(const id of ['left','right'])$(id).replaceChildren(option('','실행 선택'),...this.runs.map(r=>option(r.id,`${r.state} · ${r.run_id}`)));this.glossary.screen(['run-id','version','base-date','partial-scope','provenance','data-fingerprint','elapsed-time','interrupted','research-condition']);this.tab(false);if($('source').value)await this.load();}
++ list(){const q=$('search').value.toLocaleLowerCase(),state=$('state-filter').value;this.filtered=this.runs.filter(r=>(!state||r.state===state)&&(!q||JSON.stringify(r).toLocaleLowerCase().includes(q)));const old=$('source').value;$('source').replaceChildren(...this.filtered.map(r=>option(r.id,`${r.result_label||r.source_kind} · ${r.state} · ${r.scope.is_partial?'부분':'전체'} · ${r.run_id}`)));if(this.filtered.some(r=>r.id===old))$('source').value=old;$('count').textContent=`${this.filtered.length}개 실행 · 실패/중단을 숨기지 않습니다.`;}
++ clearPlot(){this.plotSequence++;$('plot').replaceChildren();$('plot-note').textContent='';this.graph=null;$('plot-expand').disabled=true;}
++ filter(){this.list();this.load().catch(this.fail);}
++ async load(){const token=++this.loadSequence;this.table.invalidate();const selected=$('source').value;this.clearPlot();$('metadata').textContent=selected?'선택한 실행 조회 중':'선택 조건에 맞는 이력이 없습니다.';$('graphs').replaceChildren();$('results').hidden=true;this.detail=null;if(!selected)return;let d;try{d=await api('/web-api/history/detail/'+selected);}catch(e){if(token!==this.loadSequence||$('source').value!==selected)return;$('metadata').textContent='선택 이력 조회에 실패했습니다.';throw e;}if(token!==this.loadSequence||$('source').value!==selected)return;this.detail=d;const r=d.info;$('metadata').textContent=`실행 ${r.run_id} · ${r.result_label||r.source_kind} · 상태 ${r.state}(원문 ${r.raw_state}) · 자료 ${r.data_version} · 모델 ${r.model_version??'원문 버전 미기록'} · 기준일 ${r.forecast_base_date||'미기록'} · 범위 ${JSON.stringify(r.scope)} · 소요 ${r.elapsed_seconds===null||r.elapsed_seconds===undefined?'미기록':number(r.elapsed_seconds,3)+'초'} · ${r.timing_basis} · ${r.error||''}`;$('dataset').replaceChildren(...d.tables.map(t=>option(t.id,t.title)));$('results').hidden=!d.tables.length;$('plot').replaceChildren();this.graph=null;$('plot-expand').disabled=true;$('graphs').replaceChildren(...d.graphs.map(id=>{const m=this.config.datasets.find(g=>g.id===id),b=element('button',m?.title||id);b.onclick=()=>this.graphs.image(id,m);return b;}));if(!d.graphs.length)$('graphs').append(element('p','이 실행에는 별도 PNG가 없습니다. 저장된 예측/재고 표는 조회 그래프로 볼 수 있습니다. 다른 연구 그림을 이 실행의 결과로 붙이지 않습니다.'));if(d.tables.length){this.table.apply();await this.table.load();}this.glossary.bind();}
++ invalidateComparison(){this.compareSequence++;this.compared=null;this.comparedKey=null;$('compare-download').disabled=true;$('compare-note').textContent='조건이 변경되었거나 아직 비교하지 않았습니다. 비교 버튼으로 적용하세요.';for(const id of ['conditions','differences'])$(id).replaceChildren();$('compare-page').textContent='';$('compare-prev').disabled=true;$('compare-next').disabled=true;}
++ cancel(){this.openSequence++;this.loadSequence++;this.invalidateComparison();this.clearPlot();this.table.invalidate();this.detail=null;}
++ comparisonParams(){const p=new URLSearchParams({left:$('left').value,right:$('right').value,page:String(this.comparePage),page_size:'20'});for(const key of ['left','right'])if($(key+'-table').value)p.set(key+'_table',$(key+'-table').value);return p;}
++ async compareTables(side){this.invalidateComparison();const id=$(side).value;$(side+'-table').replaceChildren();if(!id)return;let d;try{d=await api('/web-api/history/detail/'+id);}catch(e){if($(side).value!==id)return;throw e;}if($(side).value!==id)return;$(side+'-table').replaceChildren(option('','조건만 비교'),...d.tables.map(t=>option(t.id,t.title)));}
++ async compare(){
++  const p=this.comparisonParams(),key=p.toString();this.invalidateComparison();const token=this.compareSequence;
++  if(!p.get('left')||!p.get('right'))throw new Error('비교할 실행 두 개를 선택하세요.');
++  try{const d=await api('/web-api/history/compare?'+p);if(token!==this.compareSequence||key!==this.comparisonParams().toString())return;
++   this.compared=d;this.comparedKey=key;$('compare-download').disabled=!d.rows.length;$('compare-note').textContent=(d.same_conditions?'기록된 조건 일치':'조건 차이 또는 확인 불가')+' · '+d.warning+' · '+(d.note||'');this.render($('conditions'),d.conditions.map(c=>({condition:c.condition,left:JSON.stringify(c.left),right:JSON.stringify(c.right),equal:c.equal===null?'확인 불가':String(c.equal)})));this.render($('differences'),d.rows);$('compare-page').textContent=`${this.comparePage}페이지 · ${d.total}행`;$('compare-prev').disabled=this.comparePage<=1;$('compare-next').disabled=this.comparePage*20>=d.total;
++  }catch(e){if(token!==this.compareSequence)return;this.invalidateComparison();throw e;}
++ }
++ render(host,rows){host.replaceChildren();if(!rows.length){host.append(element('p','표를 선택하면 키별 수량 차이를 확인할 수 있습니다.'));return;}const t=element('table'),h=element('tr');for(const k of Object.keys(rows[0]))h.append(element('th',k));t.append(h);for(const r of rows){const tr=element('tr');for(const v of Object.values(r))tr.append(element('td',v===null?'—':String(v)));t.append(tr);}host.append(t);}
++ downloadCompare(){if(this.comparedKey!==this.comparisonParams().toString()){this.invalidateComparison();return;}if(!this.compared?.rows.length)return;const rows=this.compared.rows,columns=Object.keys(rows[0]),quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const text='\ufeff'+[columns,...rows.map(r=>columns.map(c=>r[c]))].map(r=>r.map(quote).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=element('a');a.href=url;a.download='history_comparison_current_page.csv';a.click();URL.revokeObjectURL(url);}
++ async plot(){
++  if(!this.detail||!$('dataset').value)return;const id=this.detail.info.id,table=$('dataset').value,scenario=$('plot-scenario').value;this.clearPlot();const token=this.plotSequence;
++  try{const d=await api('/web-api/history/plot/'+id+'?'+new URLSearchParams({table_id:table,scenario}));if(token!==this.plotSequence||id!==this.detail?.info.id||table!==$('dataset').value||scenario!==$('plot-scenario').value)return;
++   this.graph=plotGraph(d);$('plot').replaceChildren(this.graph);$('plot-note').textContent=d.note+' · 표 검색/페이지 미반영: 선택 저장 표 전체의 날짜 합계';$('plot-expand').disabled=false;
++  }catch(e){if(token!==this.plotSequence)return;this.clearPlot();$('plot-note').textContent=e.message;throw e;}
++ }
++ async gallery(){const p=new URLSearchParams({page:String(this.page),page_size:'12',q:$('gallery-search').value});for(const k of ['kind','menu'])if($('gallery-'+k).value)p.set(k==='menu'?'menu_id':k,$('gallery-'+k).value);const d=await api('/web-api/gallery?'+p);$('gallery-grid').replaceChildren(...d.rows.map(g=>{const card=element('article',undefined,'panel'),img=element('img');img.loading='lazy';img.src=this.graphs.url(g.id);img.alt=g.title;img.className='research-preview';const title=element('h3',g.title),kind=element('p',`${g.kind==='research'?'연구 그림':'보존 실행 그림'} · ${g.source_run_id||g.group}`),expand=element('button','확대'),download=element('a',g.correction?'정정본 다운로드':'원본 다운로드'),link=element('a','해당 분석 화면');expand.onclick=()=>this.graphs.image(g.id,this.config.datasets.find(d=>d.id===g.id));download.href=this.graphs.url(g.id,true);link.href='#'+g.menu_id;card.append(title,kind,img,expand,download,link);this.glossary.annotate(title,g.title);return card;}));$('gallery-page').textContent=`${this.page}페이지 · 전체 ${d.total}개 · 필요한12개 미리보기만 요청`;$('gallery-prev').disabled=this.page<=1;$('gallery-next').disabled=this.page*12>=d.total;}
++}
+--- before/web/templates/layout.html
++++ after/web/templates/layout.html
+@@ -1,10 +1,10 @@
+ <!doctype html>
+ <html lang="ko">
+-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>FeedForecast · AI 분석</title><link rel="stylesheet" href="/static/css/app.css?v=55"><script type="module" src="/static/js/app.js?v=55"></script></head>
++<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>FeedForecast · AI 분석</title><link rel="stylesheet" href="/static/css/app.css?v=55"><script type="module" src="/static/js/app.js?v=55"></script></head>
+ <body>
+ <a class="skip" href="#main">본문 바로가기</a>
+ <aside id="sidebar" aria-label="분석 메뉴"><div class="brand"><span class="brand-icon">F</span><div>FeedForecast<small>한우 사료 · AI 분석</small></div></div><nav id="nav"></nav><div class="side-foot">LOCAL WORKSPACE<br>저장 결과 조회가 기본입니다.<br>모의 자료 · 실제 업무 거래 아님</div></aside>
+-<div class="workspace"><header><button id="menu-toggle" class="icon-button" aria-label="메뉴 열기/닫기" aria-expanded="false">☰</button><strong>AI 분석 워크스페이스</strong><div class="system-info"><span id="data-version">자료 확인 중</span><span id="base-date">기준일 —</span><span id="model-version" data-term="TWO_STAGE_RF_HARD" title="모델 버전">모델 —</span><span id="saved-status" class="badge">분석 상태 확인 중</span><span id="analysis-state" class="badge">저장 결과 조회</span></div></header>
++<div class="workspace"><header><button id="menu-toggle" class="icon-button" aria-label="메뉴 열기/닫기" aria-expanded="false">☰</button><strong>AI 분석 워크스페이스</strong><button id="theme-toggle" aria-pressed="false">다크 모드</button><div class="system-info"><span id="data-version">자료 확인 중</span><span id="base-date">기준일 —</span><span id="model-version" data-term="TWO_STAGE_RF_HARD" title="모델 버전">모델 —</span><span id="saved-status" class="badge">분석 상태 확인 중</span><span id="analysis-state" class="badge">저장 결과 조회</span></div></header>
+ <main id="main" tabindex="-1"><div class="page-heading"><div><p class="eyebrow">FEEDFORECAST / LOCAL ANALYTICS</p><h1 id="page-title">종합 대시보드</h1><p id="page-description">저장된 분석 결과를 한눈에 확인합니다.</p></div><span class="badge blue">V4 · 모의 데이터</span></div>
+ <div id="error" class="notice error" role="alert" hidden></div><div id="progress" role="status" aria-live="polite"></div>
+ <div class="mode-tabs" role="group" aria-label="조회 및 실행 방식"><button id="view-mode" class="active" aria-pressed="true">기존 결과 조회</button><button id="run-mode" aria-pressed="false">신규 분석 실행</button></div>
+@@ -13,8 +13,8 @@
+ <form id="filters" class="panel filters"><div class="section-heading"><h2>분석 조건</h2><span class="muted">저장 자료 · BASE 시나리오</span></div><div class="filter-grid"><label>사업자<select id="business"><option value="">전체 사업자</option></select></label><label>상품<select id="product"><option value="">전체 상품</option></select></label><label>농가 · 상세 표<select id="farm"><option value="">전체 농가</option></select></label><label>조회 시작일 · 상세 표<input type="date" id="date-from"></label><label>조회 종료일 · 상세 표<input type="date" id="date-to"></label></div><div class="filter-actions"><p>요약·그래프: 사업자/상품 · 기간/농가: 지원하는 상세 표만 적용</p><button type="submit" class="primary">저장 결과 조회</button><button type="button" id="reset-filters">조건 초기화</button></div></form>
+ <section class="panel scope-panel" aria-label="요약 적용 범위"><strong id="dashboard-scope">적용 범위 확인 중</strong><p id="dashboard-run" class="muted"></p><p id="scope-pending" hidden>조건이 변경되었습니다. 저장 결과 조회 버튼을 눌러 요약에 적용하세요.</p></section>
+ <section id="metrics" class="metric-grid" aria-label="주요 분석 수치"></section>
+-<div class="content-grid"><section class="panel"><div class="section-heading"><div><h2><span data-term="forecast">사업자별 예상 주문량</span></h2><p class="muted">저장된 7일 예측 합계 · kg</p></div><button id="expand-chart">그래프 확대</button></div><div id="business-chart" class="business-chart"></div><p class="chart-caption">가로축: 예상 주문량(kg) · 세로축: 사업자 · 범례: 파란색 = 저장 예측</p></section><section class="panel interpretation"><h2>결과 해석과 주의사항</h2><p><span data-term="partial">부분 발주 검토량</span>은 최종 발주량이 아닙니다. 검토주기·발주배수·MOQ가 미확정이므로 실제 발주 지시로 사용할 수 없습니다.</p><p id="forecast-period">예측 기간 확인 중</p><p id="calendar-note"></p><p id="freshness" class="muted"></p><button id="view-original-graph">기존 PNG 원본 보기</button></section></div>
+-<section class="panel"><div class="section-heading"><h2>상세 결과</h2><a id="download" class="button" href="#">필터 결과 CSV 다운로드</a></div><div class="table-tools"><label>조회 자료<select id="dataset"></select></label><label>전체 컬럼 검색<input id="table-search" type="search" placeholder="상품명·코드·ID 검색"></label><label>페이지 크기<select id="page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="table-refresh">표 조회</button></div><p id="table-note" class="muted"></p><div id="table-host" class="table-host" tabindex="0" aria-label="상세 결과 표"></div><div class="pagination"><button id="previous">이전</button><span id="page-info" role="status"></span><button id="next">다음</button></div><p class="muted">화면 수량은 표시용 반올림입니다. CSV는 원정밀도 문자열을 보존합니다. Excel에서 식별번호는 텍스트 열로 가져오세요. NULL은 —로 표시합니다.</p></section>
++<div class="content-grid"><section class="panel"><div class="section-heading"><div><h2><span data-term="forecast">사업자별 예상 주문량</span></h2><p class="muted">저장된 7일 예측 합계 · kg</p></div><button id="expand-chart">그래프 확대</button></div><div id="business-chart" class="business-chart"></div><p id="business-axis-note" class="chart-caption">가로축: 예상 주문량(kg) · 세로축: 사업자 · 범례: 파란색 = 저장 예측</p></section><section class="panel interpretation"><h2>결과 해석과 주의사항</h2><p><span data-term="partial">부분 발주 검토량</span>은 최종 발주량이 아닙니다. 검토주기·발주배수·MOQ가 미확정이므로 실제 발주 지시로 사용할 수 없습니다.</p><p id="forecast-period">예측 기간 확인 중</p><p id="calendar-note"></p><p id="freshness" class="muted"></p><button id="view-original-graph">기존 PNG 원본 보기</button></section></div>
++<section class="panel"><div class="section-heading"><h2>날짜별 예상 주문량 · M07 저장 예측</h2><button id="expand-daily" disabled>그래프 확대</button></div><div id="dashboard-daily" class="basic-plot-host"></div><p id="dashboard-daily-note" class="chart-caption"></p><a href="/#M07">수요 예측 상세 보기</a></section><section class="panel"><div class="section-heading"><h2>상세 결과</h2><a id="download" class="button" href="#">필터 결과 CSV 다운로드</a></div><div class="table-tools"><label>조회 자료<select id="dataset"></select></label><label>전체 컬럼 검색<input id="table-search" type="search" placeholder="상품명·코드·ID 검색"></label><label>페이지 크기<select id="page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="table-refresh">표 조회</button></div><p id="table-note" class="muted"></p><div id="table-host" class="table-host" tabindex="0" aria-label="상세 결과 표"></div><div class="pagination"><button id="previous">이전</button><span id="page-info" role="status"></span><button id="next">다음</button></div><p class="muted">화면 수량은 표시용 반올림입니다. CSV는 원정밀도 문자열을 보존합니다. Excel에서 식별번호는 텍스트 열로 가져오세요. NULL은 —로 표시합니다.</p></section>
+ <section class="panel"><h2>주요 분석 바로가기</h2><div id="shortcuts" class="shortcut-grid"></div></section><section class="panel sources"><h2>자료 출처와 기준</h2><p>내부 V4 모의 자료의 저장 결과입니다. 첫 접속과 조회는 신규 예측·모델 학습을 실행하지 않습니다.</p><ul id="sources"></ul></section>
+ </section>
+ <section id="basic-screen" hidden>
+@@ -28,7 +28,7 @@
+ </section>
+ <section id="forecast-screen" hidden><section class="panel"><h2 data-term="forecast">저장 수요 예측</h2><p>저장 결과만 읽습니다. 새 기준일 예측은 신규 분석 실행에서 명시적으로 요청하세요. 미확인 미래 자료나 미래 사육 두수는 입력하지 않습니다.</p><label>예측 실행 이력<select id="forecast-source"></select></label><form id="forecast-filters"><div class="filter-grid"><label>사업자<select id="forecast-business"></select></label><label>상품<select id="forecast-product"></select></label><label>농가<select id="forecast-farm"></select></label><label>예측 범위<select id="forecast-horizon"><option value="7">향후7일</option><option value="1">데이터 기준일 다음 날</option></select></label><label>선택 결과의 기준일<input type="date" id="forecast-base-select" readonly></label></div><button type="submit">저장 예측 조회</button></form><p id="forecast-scope"></p><p id="forecast-meta"></p><p id="forecast-date-note"></p><div class="metrics"><article class="metric"><span data-term="forecast">선택 기간 합계</span><strong id="forecast-total"></strong></article><article class="metric"><span data-term="forecast">데이터 다음 날</span><strong id="forecast-next"></strong></article></div></section><section class="panel"><div class="section-heading"><h2>날짜별 예상 주문량</h2><button id="forecast-expand">그래프 확대</button></div><div id="forecast-plot"></div><p>가로축: 예측 대상 날짜 · 세로축: kg · 현재 선택 범위의 농가 예측 합계</p><button id="forecast-original">기존 연구 그래프 원본 · 현재 필터 미반영</button></section><section class="panel"><h2>예측 상세 · 원정밀도 CSV</h2><div class="table-tools"><label>연결 표<select id="forecast-dataset"></select></label><label>전체 컬럼 검색<input type="search" id="forecast-table-search"></label><label>페이지 크기<select id="forecast-page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button type="button" id="forecast-table-refresh">표 조회</button><a id="forecast-download">CSV 다운로드</a></div><p id="forecast-table-note"></p><div id="forecast-table-host" class="table-host"></div><div class="pagination"><button id="forecast-previous">이전</button><span id="forecast-page-info" role="status"></span><button id="forecast-next">다음</button></div></section><section class="panel"><h2>해석과 한계</h2><p>예측은 AI 권장 수요이며 확정 주문이 아닙니다. 고정 주문 주기 모의자료의 성능을 실제 농가 성능으로 해석하지 않습니다. 다음 날과7일 수치는 동일한7일 예측 결과에서 조회합니다. 재학습은 수행하지 않습니다.</p></section></section>
+ <section id="inventory-screen" hidden><section class="panel"><h2>분석 목적 · 자료 및 결과 범위</h2><p id="inventory-purpose"></p><form id="inventory-filters"><div class="filter-grid"><label>재고 분석 이력<select id="inventory-source"></select></label><label>사업자<select id="inventory-business"></select></label><label>상품<select id="inventory-product"></select></label><label>시나리오<select id="inventory-scenario"><option value="BASE">BASE · 정상 입고</option></select></label></div><button class="primary" type="submit">기존 저장 결과 조회</button></form><p id="inventory-scope"></p><p id="inventory-metadata"></p><p id="inventory-dependency"></p><p id="inventory-scenario-note"></p><p class="notice">부분 발주 검토량은 실제 확정 발주량이 아닙니다. 운영 정책 미확정으로 최종 발주량은 NULL입니다. 거래를 생성하지 않습니다.</p></section><section id="inventory-metrics" class="metrics"></section><section class="panel"><div class="section-heading"><h2>선택 시나리오의7일 예상 재고</h2><button id="inventory-expand">그래프 확대</button></div><div id="inventory-plot"></div><p>가로축 분석일 · 세로축 kg · 범례 물리 재고/순재고/안전재고. 순재고의 음수는 미충족 수요를 뜻하며 음수 실물 재고가 아닙니다. 전체 합계는 상품 간 대체 가능량이 아니며 개별 부족은 위험 표에서 확인하세요.</p><h2>같은 범위의 시나리오 비교</h2><div id="inventory-comparison" class="table-host"></div></section><section class="panel"><h2>상세 표 · 원정밀도 자료</h2><p>선택 표에 없는 사업자·상품 필터는 명시 오류로 안내합니다. 요약의 선택 범위와 다른 전체 표를 조용히 표시하지 않습니다. 기존 연구의 공급업체/납품 참고 표는 저장 시점 자료입니다.</p><div class="table-tools"><label>조회 표<select id="inventory-dataset"></select></label><label>검색<input id="inventory-table-search" type="search"></label><label>페이지 크기<select id="inventory-page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="inventory-table-refresh">표 조회</button><a id="inventory-download">필터 결과 CSV 다운로드</a></div><p id="inventory-table-note"></p><div id="inventory-table-host" class="table-host"></div><div class="pagination"><button id="inventory-previous">이전</button><span id="inventory-page-info" role="status"></span><button id="inventory-next">다음</button></div></section><section class="panel"><h2>기존 연구 그래프 원본 · 현재 필터 미반영</h2><div id="inventory-gallery" class="basic-gallery"></div></section><section class="panel"><h2>기존 연구 목적·결과·해석 원문</h2><label>보고서<select id="inventory-document"></select></label><button id="inventory-load-document">등록 원문 보기</button><p id="inventory-document-source"></p><pre id="inventory-document-text" class="source-document"></pre></section><section class="panel"><h2>해석과 한계</h2><p id="inventory-interpretation"></p><p id="inventory-limitations"></p></section></section>
+-<section id="research-screen" hidden><section class="panel"><h2>연구 목적·가설·평가 조건</h2><p id="research-purpose"></p><p id="research-hypothesis"></p><p id="research-interpretation"></p><p id="research-limitations"></p><p id="research-execution"></p><p id="research-conditions"></p><form id="research-filters"><div class="filter-grid"><label>사업자<select id="research-business"></select></label><label>상품<select id="research-product"></select></label><label>농가<select id="research-farm"></select></label><label>연구 모델/비교군<select id="research-model"></select></label><label>평가 집계 범위<select id="research-scope"></select></label><label>과거 평가 기준일<input type="date" id="research-origin"></label><label>조회 그래프 지표<select id="research-metric"><option>MAE</option><option>RMSE</option><option>MAE_7days</option><option>Bias</option><option>WAPE</option></select></label></div><button type="submit" class="primary">저장 연구 결과 조회</button></form></section><section id="research-table-panel" class="panel"><h2>실제 연구 수치·상세 표</h2><div class="table-tools"><label>연결 표<select id="research-dataset"></select></label><label>검색<input type="search" id="research-table-search"></label><label>페이지 크기<select id="research-page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="research-table-refresh">표 조회</button><a id="research-download">필터 결과 CSV 다운로드</a></div><p id="research-table-note"></p><div id="research-table-host" class="table-host"></div><div class="pagination"><button id="research-previous">이전</button><span id="research-page-info" role="status"></span><button id="research-next">다음</button></div></section><section id="research-plot-panel" class="panel"><div class="section-heading"><h2>선택 저장 결과의 조회 그래프</h2><button id="research-expand">그래프 확대</button></div><div id="research-plot"></div><p id="research-plot-note"></p><h2>기존 연구 그래프 · 생성 당시 조건</h2><div id="research-gallery" class="basic-gallery"></div><a href="#M19">전체 그래프 모아보기·분석 이력으로</a></section><section class="panel"><h2>원문 목적·실제 결과·해석·한계</h2><label>원문<select id="research-document"></select></label><button id="research-load-document">등록 원문 보기</button><p id="research-document-source"></p><pre id="research-document-text" class="source-document"></pre></section><section id="research-system" class="panel" hidden><h2>서버와 실제 분석 준비 상태</h2><p>서버 생존200은 분석 준비 완료를 뜻하지 않습니다. 버튼을 눌러 기존 GET 상태 API로 자료/모델 준비 상태를 확인합니다. 신규 예측·학습은 실행하지 않습니다. 로컬 분석 화면과 Swagger의 CDN 의존 여부를 구분합니다.</p><button id="research-health">서버 생존 확인</button><button id="research-ready">실제 분석 준비 상태 확인</button><pre id="research-system-result" class="source-document"></pre></section></section><section id="history-screen" hidden><div class="mode-tabs"><button id="history-history-tab">분석 이력·비교</button><button id="history-gallery-tab">전체 그래프 모아보기</button></div><section id="history-history-panel"><section class="panel"><h2>과거·신규 분석 이력</h2><p>보존된 원문과53·54단계 공통 이력을 함께 조회합니다. 연구·운영/전체·부분/성공·실패·중단을 구분하며 자료가 없는 값은 미기록으로 표시합니다.</p><div class="filter-grid"><label>이력 검색<input type="search" id="history-search"></label><label>실행 상태<select id="history-state-filter"><option value="">전체</option><option>COMPLETED</option><option>FAILED</option><option>INTERRUPTED</option><option>RUNNING</option><option>QUEUED</option></select></label></div><button id="history-refresh">이력 새로 조회</button><p id="history-count"></p><label>실행 선택<select id="history-source"></select></label><p id="history-metadata"></p></section><section id="history-results" class="panel"><h2>선택 실행의 저장 결과</h2><div class="table-tools"><label>연결 표<select id="history-dataset"></select></label><label>검색<input type="search" id="history-table-search"></label><label>페이지 크기<select id="history-page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="history-table-refresh">표 조회</button><a id="history-download">필터 결과 CSV 다운로드</a></div><p id="history-table-note"></p><div id="history-table-host" class="table-host"></div><div class="pagination"><button id="history-previous">이전</button><span id="history-page-info" role="status"></span><button id="history-next">다음</button></div><label>조회 그래프 시나리오<select id="history-plot-scenario"><option>BASE</option><option>NO_FUTURE_RECEIPTS</option><option>RECEIPT_DELAY_1D</option><option>OVERDUE_RECEIPTS_NEXT_DAY</option><option>OVERDUE_SHIPMENTS_UNSCHEDULED</option><option>SUM_INDEPENDENT</option><option>SUM_EMPIRICAL_DELIVERY</option></select></label><button id="history-plot-button">저장 표 조회 그래프</button><button id="history-plot-expand" disabled>확대</button><div id="history-plot"></div><p id="history-plot-note"></p></section><section class="panel"><h2>이 실행에 보존된 원본 그림</h2><div id="history-graphs" class="basic-gallery"></div></section><section class="panel"><h2>이전·신규 결과 비교</h2><p>오른쪽−왼쪽 원정밀도 수량 차이입니다. 조건이 다르거나 미확인이면 개선 효과로 해석하지 않습니다. 아래 CSV는 현재 비교 페이지를 내려받습니다. 전체 원문 CSV는 각 실행의 상세 표에서 받습니다.</p><div class="filter-grid"><label>왼쪽 실행<select id="history-left"></select></label><label>오른쪽 실행<select id="history-right"></select></label><label>왼쪽 표<select id="history-left-table"></select></label><label>오른쪽 표<select id="history-right-table"></select></label></div><button id="history-compare">조건·키별 수량 비교</button><p id="history-compare-note"></p><div id="history-conditions" class="table-host"></div><div id="history-differences" class="table-host"></div><button id="history-compare-prev">이전</button><span id="history-compare-page"></span><button id="history-compare-next">다음</button><button id="history-compare-download">현재 비교 페이지 CSV</button></section></section><section id="history-gallery-panel" hidden><section class="panel"><h2>전체 기존 연구·실행 그래프</h2><p>50단계 목록의 원본 파일을 동일 경로로 재사용하며 복제하지 않습니다. 연구 그림과 보존 실행 그림을 구분합니다. 새 웹 실행에 PNG가 없으면 이력의 저장 표 조회 그래프를 이용하세요.</p><div class="filter-grid"><label>그림 검색<input type="search" id="history-gallery-search"></label><label>그림 종류<select id="history-gallery-kind"><option value="">전체</option><option value="research">연구 그림</option><option value="archived_run">보존 실행 그림</option></select></label><label>분석 종류<select id="history-gallery-menu"></select></label></div><p id="history-gallery-page"></p><button id="history-gallery-prev">이전</button><button id="history-gallery-next">다음</button></section><div id="history-gallery-grid" class="research-gallery-grid"></div></section></section><section id="placeholder" class="panel" hidden><span class="badge">준비 중</span><h2>분석 화면 연결 예정</h2><p>공통 메뉴 이동은 구현되어 있습니다. 이 분석 화면과 실행 연결은 후속 단계의 범위입니다.</p><ul id="planned-items"></ul><button id="back-dashboard">종합 대시보드로</button></section>
++<section id="research-screen" hidden><section class="panel"><h2>연구 목적·가설·평가 조건</h2><p id="research-purpose"></p><p id="research-hypothesis"></p><p id="research-interpretation"></p><p id="research-limitations"></p><p id="research-execution"></p><p id="research-conditions"></p><form id="research-filters"><div class="filter-grid"><label>사업자<select id="research-business"></select></label><label>상품<select id="research-product"></select></label><label>농가<select id="research-farm"></select></label><label>연구 모델/비교군<select id="research-model"></select></label><label>평가 집계 범위<select id="research-scope"></select></label><label>과거 평가 기준일<input type="date" id="research-origin"></label><label>조회 그래프 지표<select id="research-metric"><option>MAE</option><option>RMSE</option><option>MAE_7days</option><option>Bias</option><option>WAPE</option></select></label></div><button type="submit" class="primary">저장 연구 결과 조회</button></form></section><section id="research-table-panel" class="panel"><h2>실제 연구 수치·상세 표</h2><div class="table-tools"><label>연결 표<select id="research-dataset"></select></label><label>검색<input type="search" id="research-table-search"></label><label>페이지 크기<select id="research-page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="research-table-refresh">표 조회</button><a id="research-download">필터 결과 CSV 다운로드</a></div><p id="research-table-note"></p><div id="research-table-host" class="table-host"></div><div class="pagination"><button id="research-previous">이전</button><span id="research-page-info" role="status"></span><button id="research-next">다음</button></div></section><section id="research-plot-panel" class="panel"><div class="section-heading"><h2>선택 저장 결과의 조회 그래프</h2><button id="research-expand">그래프 확대</button></div><div id="research-plot"></div><p id="research-plot-note"></p><h2>기존 연구 그래프 · 생성 당시 조건</h2><div id="research-gallery" class="basic-gallery"></div><a href="#M19">전체 그래프 모아보기·분석 이력으로</a></section><section class="panel"><h2>원문 목적·실제 결과·해석·한계</h2><label>원문<select id="research-document"></select></label><button id="research-load-document">등록 원문 보기</button><p id="research-document-source"></p><pre id="research-document-text" class="source-document"></pre></section><section id="research-system" class="panel" hidden><h2>서버와 실제 분석 준비 상태</h2><p>서버 생존200은 분석 준비 완료를 뜻하지 않습니다. 버튼을 눌러 기존 GET 상태 API로 자료/모델 준비 상태를 확인합니다. 신규 예측·학습은 실행하지 않습니다. 로컬 분석 화면과 Swagger의 CDN 의존 여부를 구분합니다.</p><button id="research-health">서버 생존 확인</button><button id="research-ready">실제 분석 준비 상태 확인</button><pre id="research-system-result" class="source-document"></pre></section></section><section id="history-screen" hidden><div class="mode-tabs"><button id="history-history-tab">분석 이력·비교</button><button id="history-gallery-tab">전체 그래프 모아보기</button></div><section id="history-history-panel"><section class="panel"><h2>과거·신규 분석 이력</h2><p>보존된 원문과53·54단계 공통 이력을 함께 조회합니다. 연구·운영/전체·부분/성공·실패·중단을 구분하며 자료가 없는 값은 미기록으로 표시합니다.</p><div class="filter-grid"><label>이력 검색<input type="search" id="history-search"></label><label>실행 상태<select id="history-state-filter"><option value="">전체</option><option>COMPLETED</option><option>FAILED</option><option>INTERRUPTED</option><option>RUNNING</option><option>QUEUED</option></select></label></div><button id="history-refresh">이력 새로 조회</button><p id="history-count"></p><label>실행 선택<select id="history-source"></select></label><p id="history-metadata"></p></section><section id="history-results" class="panel"><h2>선택 실행의 저장 결과</h2><div class="table-tools"><label>연결 표<select id="history-dataset"></select></label><label>검색<input type="search" id="history-table-search"></label><label>페이지 크기<select id="history-page-size"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label><button id="history-table-refresh">표 조회</button><a id="history-download">필터 결과 CSV 다운로드</a></div><p id="history-table-note"></p><div id="history-table-host" class="table-host"></div><div class="pagination"><button id="history-previous">이전</button><span id="history-page-info" role="status"></span><button id="history-next">다음</button></div><label>조회 그래프 시나리오<select id="history-plot-scenario"><option>BASE</option><option>NO_FUTURE_RECEIPTS</option><option>RECEIPT_DELAY_1D</option><option>OVERDUE_RECEIPTS_NEXT_DAY</option><option>OVERDUE_SHIPMENTS_UNSCHEDULED</option><option>SUM_INDEPENDENT</option><option>SUM_EMPIRICAL_DELIVERY</option></select></label><button id="history-plot-button">저장 표 조회 그래프</button><button id="history-plot-expand" disabled>확대</button><div id="history-plot"></div><p id="history-plot-note"></p></section><section class="panel"><h2>이 실행에 보존된 원본 그림</h2><div id="history-graphs" class="basic-gallery"></div></section><section class="panel"><h2>이전·신규 결과 비교</h2><p>오른쪽−왼쪽 원정밀도 수량 차이입니다. 조건이 다르거나 미확인이면 개선 효과로 해석하지 않습니다. 아래 CSV는 현재 비교 페이지를 내려받습니다. 전체 원문 CSV는 각 실행의 상세 표에서 받습니다.</p><div class="filter-grid"><label>왼쪽 실행<select id="history-left"></select></label><label>오른쪽 실행<select id="history-right"></select></label><label>왼쪽 표<select id="history-left-table"></select></label><label>오른쪽 표<select id="history-right-table"></select></label></div><button id="history-compare">조건·키별 수량 비교</button><p id="history-compare-note"></p><div id="history-conditions" class="table-host"></div><div id="history-differences" class="table-host"></div><button id="history-compare-prev">이전</button><span id="history-compare-page"></span><button id="history-compare-next">다음</button><button id="history-compare-download">현재 비교 페이지 CSV</button></section></section><section id="history-gallery-panel" hidden><section class="panel"><h2>전체 기존 연구·실행 그래프</h2><p>50단계 목록의 기존 파일을 재사용합니다. 범례 정정 그림 5개는 별도 정정본을 연결하며 원본은 보존합니다. 연구 그림과 보존 실행 그림을 구분합니다. 새 웹 실행에 PNG가 없으면 이력의 저장 표 조회 그래프를 이용하세요.</p><div class="filter-grid"><label>그림 검색<input type="search" id="history-gallery-search"></label><label>그림 종류<select id="history-gallery-kind"><option value="">전체</option><option value="research">연구 그림</option><option value="archived_run">보존 실행 그림</option></select></label><label>분석 종류<select id="history-gallery-menu"></select></label></div><p id="history-gallery-page"></p><button id="history-gallery-prev">이전</button><button id="history-gallery-next">다음</button></section><div id="history-gallery-grid" class="research-gallery-grid"></div></section></section><section id="placeholder" class="panel" hidden><span class="badge">준비 중</span><h2>분석 화면 연결 예정</h2><p>공통 메뉴 이동은 구현되어 있습니다. 이 분석 화면과 실행 연결은 후속 단계의 범위입니다.</p><ul id="planned-items"></ul><button id="back-dashboard">종합 대시보드로</button></section>
+ <section id="dictionary" class="panel" hidden><h2>전체 용어 사전</h2><p>대시보드·기초 통계·농가 분석과 주요 평가·모델 용어를 제공합니다. 나머지 용어는 분석 화면 연결 시 추가합니다.</p><label>용어 검색<input id="glossary-search" type="search" placeholder="영어·한글·모델명으로 검색"></label><p id="glossary-count" role="status"></p><div id="dictionary-results"></div></section>
+ <section id="screen-terms" class="panel terms"><h2>이 화면의 용어</h2><div id="screen-term-list"></div></section>
+ <footer>FeedForecast · 독립 로컬 분석 화면 · 분석 결과와 실제 업무 거래를 구분합니다.</footer>

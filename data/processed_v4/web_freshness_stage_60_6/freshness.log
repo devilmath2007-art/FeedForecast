@@ -1,0 +1,11 @@
+test_changed_data_or_model (test_freshness.FreshnessTests.test_changed_data_or_model) ... ok
+test_legacy_missing_proof_remains_unknown_and_invalid_source_rejected (test_freshness.FreshnessTests.test_legacy_missing_proof_remains_unknown_and_invalid_source_rejected) ... ok
+test_missing_partial_invalid_hashes_and_data_id_are_not_proof (test_freshness.FreshnessTests.test_missing_partial_invalid_hashes_and_data_id_are_not_proof) ... ok
+test_read_only_http_selected_result_is_reference_not_last_full (test_freshness.FreshnessTests.test_read_only_http_selected_result_is_reference_not_last_full) ... ok
+test_same_full_and_partial_separate_without_mutation (test_freshness.FreshnessTests.test_same_full_and_partial_separate_without_mutation) ... ok
+test_unknown_model_or_current_data (test_freshness.FreshnessTests.test_unknown_model_or_current_data) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.807s
+
+OK

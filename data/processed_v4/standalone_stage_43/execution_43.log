@@ -1,0 +1,15 @@
+health_before_first_analysis 200 0.1
+cold_first_full_HTTP 200 22.816
+second_full_HTTP 200 15.07
+/api/v1/status 200 2.194
+/api/v1/data/status 200 2.124
+/api/v1/models/current 200 0.239
+/docs 200 0.002
+/redoc 200 0.026
+/openapi.json 200 0.033
+warm_demand_HTTP 200 6.511
+inventory/projection_copied_saved_reuse 200 7.964
+inventory/risk_copied_saved_reuse 200 8.295
+purchase/recommendation_copied_saved_reuse 200 10.811
+evaluation_HTTP 200 0.065
+{"project": "C:\\FeedForecast_Standalone_Test_43\\FeedForecast Portable Copy", "external_cwd": "C:\\FeedForecast_Standalone_Test_43\\External Working Directory", "port": 8122, "required_files": 110, "required_bytes": 171444240, "optional_support_files": 7, "copied_runtime_files": 117, "copied_runtime_bytes": 172013117, "trial_all_files": 121, "trial_all_bytes": 172040866, "passed": 630, "regression_tables": 15, "preservation": {"baseline_files": 2475, "unchanged": 2474, "approved_path_only_changes": ["feedforecast\\data_loader.py"], "unexpected_changes": [], "missing": [], "status": "PASS"}, "server_stopped": true, "new_environment": false, "other_computer": false, "other_OS": false}

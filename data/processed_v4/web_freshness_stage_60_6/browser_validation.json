@@ -1,0 +1,67 @@
+{
+  "server": "http://127.0.0.1:8166",
+  "real_browser": true,
+  "cases": [
+    {
+      "screen": "M07",
+      "selected": "legacy",
+      "stored_scope": "FULL",
+      "view_scope": "PARTIAL",
+      "state": "UNKNOWN",
+      "data_compared": "0/30",
+      "model": "SAME"
+    },
+    {
+      "screen": "M07",
+      "selected": "7cb18694d4a04b1d9cbf891acd96cee8",
+      "stored_scope": "PARTIAL",
+      "view_scope": "PARTIAL",
+      "state": "SAME",
+      "data_compared": "30/30",
+      "model": "SAME"
+    },
+    {
+      "screen": "M15",
+      "selected": "legacy",
+      "stored_scope": "FULL",
+      "view_scope": "FULL",
+      "state": "UNKNOWN",
+      "data_compared": "22/30",
+      "model": "SAME"
+    },
+    {
+      "screen": "M15",
+      "selected": "737573912aff4d9ab804d31b959db9cd",
+      "stored_scope": "FULL",
+      "view_scope": "FULL",
+      "state": "SAME",
+      "data_compared": "30/30",
+      "model": "SAME"
+    },
+    {
+      "screen": "M15",
+      "selected": "3ed6d5bcc6104eb2a6ae66ea047b7600",
+      "stored_scope": "PARTIAL",
+      "view_scope": "PARTIAL",
+      "state": "SAME",
+      "data_compared": "30/30",
+      "model": "SAME"
+    },
+    {
+      "screen": "M19",
+      "selected": "archive_1",
+      "state": "UNKNOWN",
+      "model": "SAME"
+    },
+    {
+      "screen": "M19",
+      "selected": "archive_2",
+      "state": "CHANGED",
+      "data_compared": "0/30",
+      "model": "CHANGED"
+    }
+  ],
+  "console_error_warn_count": 0,
+  "no_post_or_training": true,
+  "server_stopped": true
+}

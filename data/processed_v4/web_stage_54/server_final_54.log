@@ -1,0 +1,44 @@
+INFO:     Started server process [13188]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:1770 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2241 - "GET /static/js/app.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:1770 - "GET /static/css/app.css?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:1770 - "GET /static/js/inventory.js?v=54 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2241 - "GET /static/js/execution.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:5439 - "GET /static/js/basic.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:1566 - "GET /static/js/components/common.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:2358 - "GET /static/js/components/graph.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:2241 - "GET /static/js/components/glossary.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:7686 - "GET /static/js/components/table.js?v=54 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:7686 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/inventory/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/inventory/view?menu_id=M18&run_id=legacy&scenario=BASE HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/table/inventory54_28?scenario=BASE&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7686 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12390 - "GET /web-api/inventory/view?menu_id=M18&run_id=3ed6d5bcc6104eb2a6ae66ea047b7600&scenario=BASE HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12390 - "GET /web-api/table/job_3ed6d5bcc6104eb2a6ae66ea047b7600_inventory_daily?business_id=1&product_id=1&scenario=NO_FUTURE_RECEIPTS&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12390 - "GET /web-api/inventory/view?menu_id=M18&run_id=3ed6d5bcc6104eb2a6ae66ea047b7600&scenario=NO_FUTURE_RECEIPTS&business_id=1&product_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12390 - "GET /web-api/table/job_3ed6d5bcc6104eb2a6ae66ea047b7600_inventory_daily?business_id=1&product_id=1&scenario=NO_FUTURE_RECEIPTS&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6017 - "GET /web-api/inventory/view?menu_id=M18&run_id=737573912aff4d9ab804d31b959db9cd&scenario=NO_FUTURE_RECEIPTS&business_id=1&product_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6017 - "GET /web-api/table/job_737573912aff4d9ab804d31b959db9cd_inventory_daily?business_id=1&product_id=1&scenario=NO_FUTURE_RECEIPTS&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3444 - "GET /web-api/inventory/view?menu_id=M18&run_id=737573912aff4d9ab804d31b959db9cd&scenario=NO_FUTURE_RECEIPTS HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3444 - "GET /web-api/table/job_737573912aff4d9ab804d31b959db9cd_inventory_daily?scenario=NO_FUTURE_RECEIPTS&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10024 - "GET /web-api/table/job_737573912aff4d9ab804d31b959db9cd_inventory_daily?scenario=NO_FUTURE_RECEIPTS&page=1&page_size=20&q=P002&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7802 - "GET /web-api/document/inventory54_38 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6925 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6926 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6927 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6928 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6930 - "GET /web-api/inventory/view?menu_id=M15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6931 - "GET /web-api/inventory/view?menu_id=M16&run_id=737573912aff4d9ab804d31b959db9cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6934 - "GET /web-api/inventory/view?menu_id=M17&run_id=737573912aff4d9ab804d31b959db9cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6935 - "GET /web-api/inventory/view?menu_id=M18&run_id=3ed6d5bcc6104eb2a6ae66ea047b7600&scenario=NO_FUTURE_RECEIPTS HTTP/1.1" 200 OK

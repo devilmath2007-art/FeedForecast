@@ -1,0 +1,1 @@
+﻿business_id,farm_id,product_id,origin_date,forecast_date,horizon_day,actual_kg_A,order_probability_A,conditional_quantity_kg_A,predicted_kg_A,arm_A,model_version_A,validation_month_A,actual_kg_B,order_probability_B,conditional_quantity_kg_B,predicted_kg_B,arm_B,model_version_B,validation_month_B,changed

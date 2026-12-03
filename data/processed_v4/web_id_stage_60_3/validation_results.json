@@ -1,0 +1,52 @@
+{
+  "resolved": [
+    "U05"
+  ],
+  "registered_not_implemented": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12"
+  ],
+  "tests": {
+    "new_id": 3,
+    "existing_research": 15,
+    "empty_openapi": 1,
+    "60_1_state": 11,
+    "60_2_conditions": 6,
+    "total": 36
+  },
+  "http_matrix": {
+    "dataset": "research55_078",
+    "product_arms": 54,
+    "composite_table_checks": 54,
+    "composite_csv_checks": 54,
+    "single_product_checks": 54,
+    "single_business_checks": 54,
+    "original_row_strings_and_metrics_preserved": true,
+    "macro_micro_null_ids_preserved": true,
+    "nonempty_origin_micro_checks": 2
+  },
+  "comparison_policy": "Only research55_078 business_id/product_id; ASCII canonical unsigned integer with optional zero-only decimal suffix; lexical comparison without float/int; leading-zero identifiers remain distinct; original response and CSV text unchanged.",
+  "remaining": [
+    "U04",
+    "U06",
+    "U08",
+    "U09",
+    "U10",
+    "U11",
+    "U13"
+  ],
+  "research_rerun": false,
+  "training": false,
+  "browser_validation": "not performed in 60-3; changed Python filter covered through actual FastAPI TestClient HTTP and CSV responses",
+  "source_csv_sha256": "da077f42d62e2e0e7c644a24c9232d1e39632d25921a656860d003a855c0aa43"
+}

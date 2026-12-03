@@ -1,0 +1,16 @@
+{
+  "confirmed_client_cause": "poll catch stopped scheduling and set busy=false after one status GET failure",
+  "initial_server_500_cause": "unconfirmed",
+  "evidence_reviewed": [
+    "web_audit_report_59.md P59-01",
+    "forecast_audit_59_6/requests.jsonl",
+    "forecast_audit_59_6/execution_checks.json",
+    ".feedforecast_runtime/server.log",
+    "feedforecast/web_jobs.py info/atomic/_run",
+    "api/error_handlers.py unexpected"
+  ],
+  "historical_exception_stack_found": false,
+  "repeat_inference_runs": 0,
+  "server_code_modified": false,
+  "inference": "Potential file/timer concurrency is not proof of the historical cause. No speculative backend fix."
+}

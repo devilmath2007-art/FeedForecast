@@ -1,0 +1,137 @@
+{
+  "table": {
+    "id": "period67_monthly",
+    "title": "기간 월별 수요·부분월",
+    "columns": [
+      "data_version",
+      "business_id",
+      "product_id",
+      "date",
+      "demand_kg",
+      "observed_days",
+      "observed_from",
+      "observed_to",
+      "period_from",
+      "period_to",
+      "business_name",
+      "product_name",
+      "product_code"
+    ],
+    "rows": [
+      {
+        "data_version": "V4",
+        "business_id": "1",
+        "product_id": "1",
+        "date": "2021-12-01",
+        "demand_kg": "4371.46",
+        "observed_days": "12",
+        "observed_from": "2021-12-20",
+        "observed_to": "2021-12-31",
+        "period_from": "2021-12-20",
+        "period_to": "2022-01-05",
+        "business_name": "가상 사료 유통업체 1",
+        "product_name": "육성기용 볏짚",
+        "product_code": "P001-G"
+      },
+      {
+        "data_version": "V4",
+        "business_id": "1",
+        "product_id": "1",
+        "date": "2022-01-01",
+        "demand_kg": "722.31",
+        "observed_days": "5",
+        "observed_from": "2022-01-01",
+        "observed_to": "2022-01-05",
+        "period_from": "2021-12-20",
+        "period_to": "2022-01-05",
+        "business_name": "가상 사료 유통업체 1",
+        "product_name": "육성기용 볏짚",
+        "product_code": "P001-G"
+      }
+    ],
+    "total": 2,
+    "page": 1,
+    "page_size": 20,
+    "source": "data/processed_v4/daily_demand_v4.csv",
+    "data_version": "V4",
+    "note": "2021-12-20~2022-01-05 · 선택기간을 먼저 자른 뒤 집계. 확인된 주문 관측일의 무주문은0, 소비 미관측은NULL. 표본분산 ddof=1, 평균0의CV는NULL. 원연구/회귀 재적합 없음.",
+    "supports": {
+      "business_id": true,
+      "product_id": true,
+      "farm_id": true,
+      "date": true
+    },
+    "numeric_columns": [
+      "demand_kg",
+      "observed_days"
+    ],
+    "column_terms": {
+      "business_id": "identifier",
+      "product_id": "identifier",
+      "observed_days": "sample-size"
+    },
+    "column_labels": {
+      "business_name": "사업자명",
+      "farm_name": "농가명",
+      "product_name": "상품명",
+      "other_product_name": "비교 상품명",
+      "product_count": "포함 상품 수",
+      "farm_count": "선택 범위 등록 농가 수",
+      "order_events": "일별 주문 사건 수",
+      "consumption_observations": "소비 관측 건수",
+      "source_policy": "버전별 자료 출처 정책",
+      "data_version": "자료 버전",
+      "period_from": "조회기간 시작",
+      "period_to": "조회기간 종료",
+      "herd_months": "기간 내 두수 월 기록 수",
+      "observed_from": "실제 포함 시작일",
+      "observed_to": "실제 포함 종료일",
+      "x_kg": "선택 상품 수요 kg",
+      "y_kg": "비교 상품 수요 kg"
+    },
+    "column_precision": {
+      "observed_days": 0
+    }
+  },
+  "plot": {
+    "type": "line",
+    "tick_labels": null,
+    "title": "선택기간 기간 월별 수요·부분월",
+    "x_label": "선택기간에 포함된 관측일/부분 집계월·연",
+    "y_label": "kg",
+    "series": [
+      {
+        "key": "demand_kg",
+        "label": "demand_kg"
+      }
+    ],
+    "points": [
+      {
+        "x": "2021-12-01",
+        "values": {
+          "demand_kg": 4371.46
+        }
+      },
+      {
+        "x": "2022-01-01",
+        "values": {
+          "demand_kg": 722.31
+        }
+      }
+    ],
+    "scope": {
+      "version": "V4",
+      "business_id": "1",
+      "product_id": "1",
+      "farm_id": null,
+      "date_from": "2021-12-20",
+      "date_to": "2022-01-05",
+      "other_product_id": null
+    },
+    "source": "data/processed_v4/daily_demand_v4.csv",
+    "stats": {
+      "rows": 2
+    },
+    "note": "선택기간을 먼저 자른 뒤 집계. 확인된 주문 관측일의 무주문은0, 소비 미관측은NULL. 표본분산 ddof=1, 평균0의CV는NULL. 원연구/회귀 재적합 없음."
+  }
+}

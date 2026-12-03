@@ -1,0 +1,20 @@
+{
+  "baseline_files": 3114,
+  "changed": [
+    "api/web_execution_routes.py",
+    "feedforecast/web_jobs.py",
+    "web/templates/layout.html",
+    "web/static/js/execution.js",
+    "web/static/js/history.js",
+    "web/static/js/inventory.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_added": [],
+  "new_files": [
+    "feedforecast/web_freshness.py",
+    "tests/stage60_6/test_freshness.mjs",
+    "tests/stage60_6/test_freshness.py",
+    "web/static/js/components/freshness.js"
+  ]
+}

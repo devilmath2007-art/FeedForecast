@@ -1,0 +1,16 @@
+﻿oracle_type,python_type,pandas_type,json_type,java_type,conversion
+CHAR(1),str,string/object,string,String,"Oracle 빈 문자열=NULL; Y/N은 명시 변환, bool(""N"") 사용 금지"
+DATE,date / pandas Timestamp,datetime64 (버전별 ns/us 해상도 가능),string YYYY-MM-DD,LocalDate,Oracle DATE 시각을 확인해 업무 날짜 자정만 허용
+NUMBER(10),int,Int64/현재 int64·float64(결측 시); 큰ID 주의,integer,Long 또는 BigDecimal(scale=0); Integer는 범위 검증 후,정수·범위 검증
+"NUMBER(10,2)",Decimal(전달/저장) → float64(모델 계산),현재 float64; 입력경계 Decimal 검증,제안: 십진 문자열,BigDecimal,입력 scale 초과 거부; 저장 예측만 HALF_UP
+"NUMBER(12,2)",Decimal(전달/저장) → float64(모델 계산),현재 float64; 입력경계 Decimal 검증,제안: 십진 문자열,BigDecimal,입력 scale 초과 거부; 저장 예측만 HALF_UP
+"NUMBER(12,4)",Decimal(전달/저장) → float64(모델 계산),현재 float64; 입력경계 Decimal 검증,제안: 십진 문자열,BigDecimal,입력 scale 초과 거부; 저장 예측만 HALF_UP
+NUMBER(19),int,Int64/현재 int64·float64(결측 시); 큰ID 주의,"제안: 십진 문자열(정밀도 보존), 현재 API ID는 JSON integer",BigInteger; Long은 범위 검증 후,식별자 문자열→정수; 소수/오버플로 거부
+TIMESTAMP(6),datetime / pandas Timestamp,datetime64 (timezone 없는 local convention),string YYYY-MM-DDTHH:mm:ss.ffffff,LocalDateTime,시간대 없는 DB값; Asia/Seoul 전달규약은 팀 확정 필요
+VARCHAR2(100 CHAR),str,string/object,string,String,문자 길이 CHAR 의미/NULL 구분
+VARCHAR2(1000 CHAR),str,string/object,string,String,문자 길이 CHAR 의미/NULL 구분
+VARCHAR2(20 CHAR),str,string/object,string,String,문자 길이 CHAR 의미/NULL 구분
+VARCHAR2(255 CHAR),str,string/object,string,String,문자 길이 CHAR 의미/NULL 구분
+VARCHAR2(30 CHAR),str,string/object,string,String,문자 길이 CHAR 의미/NULL 구분
+VARCHAR2(50 CHAR),str,string/object,string,String,문자 길이 CHAR 의미/NULL 구분
+NULL,None/pd.NA/NaN/NaT,nullable Int64/string/datetime NaT,null,null / wrapper,입력 무자료≠0; NN는 거부. 결과 undefined는 null+설명; Infinity 입력은 거부

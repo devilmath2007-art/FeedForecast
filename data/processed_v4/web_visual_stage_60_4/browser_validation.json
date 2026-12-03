@@ -1,0 +1,56 @@
+{
+  "server": "http://127.0.0.1:8164",
+  "actual_browser": "in-app browser",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "verified": {
+    "white_graph_surface": "rgb(255, 255, 255)",
+    "graph_text": "rgb(33, 58, 86)",
+    "dashboard_global_axis_max_kg": "99798.2765388981",
+    "business_2_total_kg": "96324.8787527387389",
+    "business_2_axis_unchanged": true,
+    "dashboard_raw_total_kg": "282379.0894902978267",
+    "all_forecast_dates": [
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28"
+    ],
+    "weekday_labels": [
+      "월요일",
+      "화요일",
+      "수요일",
+      "목요일",
+      "금요일",
+      "토요일",
+      "일요일"
+    ],
+    "legend_click_hide": true,
+    "expanded_enter_space_restore": true,
+    "zoom": "125%",
+    "multiple_series_other_lines_preserved": true,
+    "non_base_safety_breach_products": "25",
+    "glossary_current_scenario_formula_in_dialog_and_footer": true,
+    "inventory_desktop_columns": 4,
+    "inventory_560px_columns": 2,
+    "forecast_560px_columns": 2,
+    "corrected_MAE_browser_preview": true,
+    "gallery_corrected_preview_loaded": true,
+    "corrected_download_label": "정정본 다운로드",
+    "console_error_warn_count": 0
+  },
+  "not_tested": [
+    "third-party forced-dark extensions",
+    "all 153 PNG visual review",
+    "physical mobile device",
+    "different computer"
+  ],
+  "temporary_viewport_reset": true,
+  "analysis_and_training_guarded": true,
+  "server_stopped": true
+}

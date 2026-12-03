@@ -1,0 +1,9 @@
+PASS U03 entry/reset/plot normalization selects required product and comparison
+PASS U15 all farm tables return to a compatible kind and restore supported filters
+PASS U15 compatible farm plot selection is retained and fixed research stays none
+PASS U14 unsupported scenario normalizes before view and valid scenario is retained
+PASS U14 no BASE falls back to first supported scenario and empty support fails explicitly
+PASS U14 obsolete async metadata cannot replace newer scenario choices
+{"passed":6,"tests":["U03 entry/reset/plot normalization selects required product and comparison","U15 all farm tables return to a compatible kind and restore supported filters","U15 compatible farm plot selection is retained and fixed research stays none","U14 unsupported scenario normalizes before view and valid scenario is retained","U14 no BASE falls back to first supported scenario and empty support fails explicitly","U14 obsolete async metadata cannot replace newer scenario choices"]}
+(node:29068) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

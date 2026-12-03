@@ -1,0 +1,11 @@
+{
+  "korean_encoding_issues": [],
+  "changed_existing_files": [
+    "feedforecast\\data_loader.py"
+  ],
+  "server_port_listening": false,
+  "trial_files_count": 117,
+  "trial_runtime_MiB": 164.0444917678833,
+  "core_MiB": 163.50196838378906,
+  "default_requirements_lines": 26
+}

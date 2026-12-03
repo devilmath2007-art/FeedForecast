@@ -1,0 +1,8 @@
+test_schema (tests.stage53.test_execution.ContractTests.test_schema) ... ok
+test_submission_http_accepted (tests.stage53.test_execution.ContractTests.test_submission_http_accepted) ... ok
+test_openapi_unchanged (tests.stage53.test_execution.ContractTests.test_openapi_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.155s
+
+OK

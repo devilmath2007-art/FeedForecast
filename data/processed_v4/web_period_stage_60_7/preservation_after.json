@@ -1,0 +1,26 @@
+{
+  "baseline_files": 3140,
+  "changed": [
+    "api/web_routes.py",
+    "feedforecast/web_research.py",
+    "feedforecast/web_result_store.py",
+    "tests/stage52/test_basic_web.py",
+    "web/catalog/basic_pages.json",
+    "web/catalog/datasets.json",
+    "web/templates/layout.html",
+    "web/static/js/app.js",
+    "web/static/js/basic.js",
+    "web/static/js/research.js",
+    "web/static/js/components/graph.js",
+    "web/static/js/components/table.js"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_added": [],
+  "new_files": [
+    "feedforecast/web_period.py",
+    "tests/stage60_7/test_period.py",
+    "tests/stage60_7/test_period_state.mjs",
+    "web/static/js/period_panel.js"
+  ]
+}

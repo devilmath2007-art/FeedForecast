@@ -1,0 +1,18 @@
+{
+  "menus": 21,
+  "checklist_items": 34,
+  "unique_connected_source_files": 219,
+  "source_types": {
+    ".txt": 13,
+    ".md": 16,
+    ".csv": 171,
+    ".json": 19
+  },
+  "processed_v4_CSV_files": 162,
+  "unique_connected_graphs": 153,
+  "canonical_graphs": 103,
+  "archived_graphs": 50,
+  "all_existing_png_in_data": 153,
+  "analysis_executed": false,
+  "web_implemented": false
+}

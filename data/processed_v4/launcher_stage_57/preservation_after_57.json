@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "baseline_files": 2907,
+  "baseline_code_hashes": 191,
+  "changed": [],
+  "missing": [],
+  "method": "기존 전체파일 size/mtime_ns 및 기존 코드/AGENTS SHA256 대조. 기존 대용량 모델/자료 전체를 새로 해시 계산하지 않음.",
+  "original_server_stopped": true,
+  "copy_server_stopped": true,
+  "port8000_free": true
+}

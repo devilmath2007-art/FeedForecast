@@ -1,0 +1,2 @@
+Checking Python: C:\Users\User\.conda\envs\condamin\python.exe
+오류: 포트 8000가 사용 중입니다. 다른 프로그램 또는 직접 실행한 run_api.py를 확인하세요. 기존 프로세스를 종료하지 않았습니다.

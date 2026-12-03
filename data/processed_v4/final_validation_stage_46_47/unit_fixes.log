@@ -1,0 +1,19 @@
+test_legacy_run_traversal_rejected (test_fixes.PathTests.test_legacy_run_traversal_rejected) ... ok
+test_missing_copy_never_falls_back (test_fixes.PathTests.test_missing_copy_never_falls_back) ... ok
+test_relative_reference_only (test_fixes.PathTests.test_relative_reference_only) ... ok
+test_child_preserves_elapsed_and_override (test_fixes.TimeTests.test_child_preserves_elapsed_and_override) ... ok
+test_render_preserves_service_elapsed (test_fixes.TimeTests.test_render_preserves_service_elapsed) ... ok
+test_adjacent_large_ids_remain_distinct (test_fixes.TypeTests.test_adjacent_large_ids_remain_distinct) ... ok
+test_csv_records_consistency (test_fixes.TypeTests.test_csv_records_consistency) ... ok
+test_direct_bundle_validation_rejects_unsafe_float (test_fixes.TypeTests.test_direct_bundle_validation_rejects_unsafe_float) ... ok
+test_fractional_dataframe_rejected (test_fixes.TypeTests.test_fractional_dataframe_rejected) ... ok
+test_integer_invalid_inputs (test_fixes.TypeTests.test_integer_invalid_inputs) ... ok
+test_large_integer_and_null_records (test_fixes.TypeTests.test_large_integer_and_null_records) ... ok
+test_string_tokens_preserved (test_fixes.TypeTests.test_string_tokens_preserved) ... ok
+test_v4_business_number (test_fixes.TypeTests.test_v4_business_number) ... ok
+test_zero_is_not_null (test_fixes.TypeTests.test_zero_is_not_null) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 13.158s
+
+OK

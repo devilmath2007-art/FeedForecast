@@ -1,0 +1,632 @@
+{
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.05290909996256232
+    },
+    {
+      "path": "/web-api/config",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.011171700083650649
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.0028437000000849366
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.0015422999858856201
+    },
+    {
+      "path": "/redoc",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.02641719998791814
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.04019269999116659
+    },
+    {
+      "path": "/web-api/basic/screen/M02",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01035490003414452
+    },
+    {
+      "path": "/web-api/basic/screen/M03",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.015122300013899803
+    },
+    {
+      "path": "/web-api/basic/screen/M04",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.021323899971321225
+    },
+    {
+      "path": "/web-api/basic/screen/M05",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005147700081579387
+    },
+    {
+      "path": "/web-api/basic/screen/M06",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005144699942320585
+    },
+    {
+      "path": "/web-api/table/basic_table_summary",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.006708099972456694
+    },
+    {
+      "path": "/web-api/table/basic_v3_summary",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.008151700021699071
+    },
+    {
+      "path": "/web-api/table/basic_mapping",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.015294900047592819
+    },
+    {
+      "path": "/web-api/table/basic_quantity_comparison",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.007383399992249906
+    },
+    {
+      "path": "/web-api/table/basic_supplier_policy",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.024469400057569146
+    },
+    {
+      "path": "/web-api/table/basic_coefficients",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01991300005465746
+    },
+    {
+      "path": "/web-api/table/basic_daily",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.05475580005440861
+    },
+    {
+      "path": "/web-api/table/basic_monthly",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.026600500103086233
+    },
+    {
+      "path": "/web-api/table/basic_yearly",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.024977199966087937
+    },
+    {
+      "path": "/web-api/table/basic_statistics",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.03262750001158565
+    },
+    {
+      "path": "/web-api/table/basic_moving_average",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.583533399971202
+    },
+    {
+      "path": "/web-api/table/basic_product_correlation",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.010291600017808378
+    },
+    {
+      "path": "/web-api/table/basic_farm_statistics",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01772399991750717
+    },
+    {
+      "path": "/web-api/table/basic_herd_monthly",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01998809992801398
+    },
+    {
+      "path": "/web-api/table/basic_herd_mean",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.008319699903950095
+    },
+    {
+      "path": "/web-api/table/basic_weekday",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.011041900026611984
+    },
+    {
+      "path": "/web-api/table/basic_regression_saved",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.012266600038856268
+    },
+    {
+      "path": "/web-api/table/basic_trained_coefficients",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.007412699982523918
+    },
+    {
+      "path": "/web-api/document/basic_doc_01",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009192100027576089
+    },
+    {
+      "path": "/web-api/document/basic_doc_02",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004962900071404874
+    },
+    {
+      "path": "/web-api/document/basic_doc_03",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.0060876000206917524
+    },
+    {
+      "path": "/web-api/document/basic_doc_04",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.00958760001230985
+    },
+    {
+      "path": "/web-api/document/basic_doc_05",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005327800055965781
+    },
+    {
+      "path": "/web-api/document/basic_doc_06",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.008133199997246265
+    },
+    {
+      "path": "/web-api/document/basic_doc_07",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004880399908870459
+    },
+    {
+      "path": "/web-api/document/basic_doc_08",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009041799930855632
+    },
+    {
+      "path": "/web-api/document/basic_doc_09",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.007655699970200658
+    },
+    {
+      "path": "/web-api/document/basic_doc_10",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005364299984648824
+    },
+    {
+      "path": "/web-api/document/basic_doc_11",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004045900073833764
+    },
+    {
+      "path": "/web-api/document/basic_doc_12",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005286899977363646
+    },
+    {
+      "path": "/web-api/document/basic_doc_13",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005233300034888089
+    },
+    {
+      "path": "/web-api/document/basic_doc_14",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009250700008124113
+    },
+    {
+      "path": "/web-api/document/basic_doc_15",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.003720399923622608
+    },
+    {
+      "path": "/web-api/graph/basic_graph_01",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005611000000499189
+    },
+    {
+      "path": "/web-api/graph/basic_graph_02",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004655900062061846
+    },
+    {
+      "path": "/web-api/graph/basic_graph_03",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005172000033780932
+    },
+    {
+      "path": "/web-api/graph/basic_graph_04",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004792100051417947
+    },
+    {
+      "path": "/web-api/graph/basic_graph_05",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009673599968664348
+    },
+    {
+      "path": "/web-api/graph/basic_graph_06",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.03538209991529584
+    },
+    {
+      "path": "/web-api/graph/basic_graph_07",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005751499906182289
+    },
+    {
+      "path": "/web-api/graph/basic_graph_08",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.007823400082997978
+    },
+    {
+      "path": "/web-api/graph/basic_graph_09",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004146900027990341
+    },
+    {
+      "path": "/web-api/graph/basic_graph_10",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009961700066924095
+    },
+    {
+      "path": "/web-api/graph/basic_graph_11",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.007697400054894388
+    },
+    {
+      "path": "/web-api/graph/basic_graph_12",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.00806879997253418
+    },
+    {
+      "path": "/web-api/graph/basic_graph_13",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004254500032402575
+    },
+    {
+      "path": "/web-api/graph/basic_graph_14",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004056299920193851
+    },
+    {
+      "path": "/web-api/graph/basic_graph_15",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.010521500022150576
+    },
+    {
+      "path": "/web-api/graph/basic_graph_16",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005629300023429096
+    },
+    {
+      "path": "/web-api/graph/basic_graph_17",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.025539100053720176
+    },
+    {
+      "path": "/web-api/graph/basic_graph_18",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.006329800002276897
+    },
+    {
+      "path": "/web-api/graph/basic_graph_19",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.007008300046436489
+    },
+    {
+      "path": "/web-api/graph/basic_graph_20",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.006269700010307133
+    },
+    {
+      "path": "/web-api/graph/basic_graph_21",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.006195800029672682
+    },
+    {
+      "path": "/web-api/graph/basic_graph_22",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.010730299982242286
+    },
+    {
+      "path": "/web-api/graph/basic_graph_23",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.00487900001462549
+    },
+    {
+      "path": "/web-api/graph/basic_graph_24",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01669919991400093
+    },
+    {
+      "path": "/web-api/graph/basic_graph_25",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01313450001180172
+    },
+    {
+      "path": "/web-api/graph/basic_graph_26",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.00651009997818619
+    },
+    {
+      "path": "/web-api/graph/basic_graph_27",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.005260100006125867
+    },
+    {
+      "path": "/web-api/graph/basic_graph_28",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.004927300033159554
+    },
+    {
+      "path": "/web-api/dashboard",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.07439339999109507
+    },
+    {
+      "path": "/web-api/dashboard?business_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.06528839992824942
+    },
+    {
+      "path": "/web-api/dashboard?business_id=1&product_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.03995569993276149
+    },
+    {
+      "path": "/web-api/basic/plot/timeline?dataset_id=basic_daily",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.07847549999132752
+    },
+    {
+      "path": "/web-api/basic/plot/timeline?dataset_id=basic_monthly",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.009270699927583337
+    },
+    {
+      "path": "/web-api/basic/plot/timeline?dataset_id=basic_yearly",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.010450799949467182
+    },
+    {
+      "path": "/web-api/basic/plot/moving?product_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.05688879999797791
+    },
+    {
+      "path": "/web-api/basic/plot/correlation?product_id=1&other_product_id=2",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.0448585000121966
+    },
+    {
+      "path": "/web-api/basic/plot/farm-cycle?product_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.03565779991913587
+    },
+    {
+      "path": "/web-api/basic/plot/consumption?product_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.032904100022278726
+    },
+    {
+      "path": "/web-api/basic/plot/herd-regression?product_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.01140529999975115
+    },
+    {
+      "path": "/web-api/basic/plot/herd-time?farm_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.030886500026099384
+    },
+    {
+      "path": "/web-api/basic/plot/weekday?product_id=1",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.0305726999649778
+    },
+    {
+      "path": "/web-api/document/unknown",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "seconds": 0.025792200001887977
+    },
+    {
+      "path": "/web-api/basic/screen/M07",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "seconds": 0.004639199934899807
+    },
+    {
+      "path": "/web-api/basic/plot/correlation?product_id=1&other_product_id=10",
+      "status": 400,
+      "expected": 400,
+      "passed": true,
+      "seconds": 0.006917200051248074
+    },
+    {
+      "path": "/web-api/download/basic_farm_statistics?business_id=2&product_id=10&farm_id=11",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "seconds": 0.006323100067675114
+    }
+  ],
+  "passed": 89,
+  "actual_run_api": true,
+  "AI_analysis_POST_requests": 0,
+  "model_training": false,
+  "old_OpenAPI_equal": true
+}

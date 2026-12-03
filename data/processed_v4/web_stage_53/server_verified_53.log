@@ -1,0 +1,36 @@
+INFO:     Started server process [23392]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:9772 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9772 - "GET /static/css/app.css?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:3850 - "GET /static/js/app.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:3850 - "GET /static/js/execution.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9772 - "GET /static/js/basic.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:11369 - "GET /static/js/components/common.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:12082 - "GET /static/js/components/table.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:6202 - "GET /static/js/components/graph.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:10557 - "GET /static/js/components/glossary.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:10557 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/forecast/view?run_id=legacy&horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/table/forecast_farm?date_from=2026-11-22&date_to=2026-11-28&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8&horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10557 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?date_from=2026-11-22&date_to=2026-11-28&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14353 - "GET /web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8&horizon=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14353 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?date_from=2026-11-22&date_to=2026-11-22&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11820 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11821 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11822 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11823 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11824 - "GET /web-api/forecast/view?horizon=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11825 - "GET /web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11826 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11827 - "GET /web-api/execution/runs HTTP/1.1" 200 OK

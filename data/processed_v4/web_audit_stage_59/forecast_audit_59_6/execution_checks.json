@@ -1,0 +1,188 @@
+{
+  "run_id": "fdd0c107eac744a99cc7191b67bdaafc",
+  "state": "COMPLETED",
+  "elapsed_seconds": 26.296993800089695,
+  "scope": {
+    "business_id": "1",
+    "product_id": "1",
+    "farm_id": "4",
+    "forecast_base_date": "2026-11-21",
+    "date_from": null,
+    "date_to": null,
+    "is_partial": true
+  },
+  "tables": [
+    {
+      "title": "farm",
+      "rows": 7,
+      "sum": "234.47693016291848",
+      "sha256_ok": true
+    },
+    {
+      "title": "product",
+      "rows": 7,
+      "sum": "234.47693016291848",
+      "sha256_ok": true
+    },
+    {
+      "title": "weekly",
+      "rows": 1,
+      "sum": "234.47693016291848",
+      "sha256_ok": true
+    }
+  ],
+  "http": [
+    {
+      "url": "/web-api/forecast/view?run_id=fdd0c107eac744a99cc7191b67bdaafc&horizon=7",
+      "status": 200,
+      "body": {
+        "query_scope": {
+          "business_id": null,
+          "product_id": null,
+          "farm_id": null,
+          "is_partial": true,
+          "products": 1,
+          "farms": 1,
+          "businesses": 1
+        },
+        "table_id": "job_fdd0c107eac744a99cc7191b67bdaafc_farm",
+        "total_kg": "234.47693016291848",
+        "next_day_kg": "0.0",
+        "calendar_tomorrow": "2026-12-02",
+        "forecast_from": "2026-11-22",
+        "forecast_to": "2026-11-28",
+        "source": "data/processed_v4/web_audit_stage_59/forecast_audit_59_6/runs/fdd0c107eac744a99cc7191b67bdaafc/exports/0b2c4fedfd9d4102969ec47f9decae79/farm.csv"
+      }
+    },
+    {
+      "url": "/web-api/forecast/view?run_id=fdd0c107eac744a99cc7191b67bdaafc&horizon=1",
+      "status": 200,
+      "body": {
+        "query_scope": {
+          "business_id": null,
+          "product_id": null,
+          "farm_id": null,
+          "is_partial": true,
+          "products": 1,
+          "farms": 1,
+          "businesses": 1
+        },
+        "table_id": "job_fdd0c107eac744a99cc7191b67bdaafc_farm",
+        "total_kg": "0.0",
+        "next_day_kg": "0.0",
+        "calendar_tomorrow": "2026-12-02",
+        "forecast_from": "2026-11-22",
+        "forecast_to": "2026-11-22",
+        "source": "data/processed_v4/web_audit_stage_59/forecast_audit_59_6/runs/fdd0c107eac744a99cc7191b67bdaafc/exports/0b2c4fedfd9d4102969ec47f9decae79/farm.csv"
+      }
+    },
+    {
+      "url": "/web-api/forecast/view?run_id=fdd0c107eac744a99cc7191b67bdaafc&farm_id=1",
+      "status": 404,
+      "body": {
+        "error": "선택 실행에 해당 범위가 없습니다: farm_id",
+        "state": "FAILED"
+      }
+    },
+    {
+      "url": "/web-api/forecast/view?horizon=2",
+      "status": 422,
+      "body": {
+        "status": "INVALID_INPUT",
+        "operation": "http_request",
+        "run_id": "7ae12ab1a172469891093def7674c020",
+        "data_id": null,
+        "forecast_base_date": null,
+        "forecast_start": null,
+        "forecast_end": null,
+        "model_name": null,
+        "model_version": null,
+        "training_to": null,
+        "data": {},
+        "unit": "kg",
+        "policies": {},
+        "warnings": [],
+        "missing": [],
+        "elapsed_seconds": 0.0,
+        "error": {
+          "code": "REQUEST_SCHEMA_INVALID",
+          "message": "요청 필드·자료형·날짜·지원 범위를 확인하세요.",
+          "details": {}
+        }
+      }
+    },
+    {
+      "url": "/web-api/forecast/view?business_id=999",
+      "status": 404,
+      "body": {
+        "error": "선택 실행에 해당 범위가 없습니다: business_id",
+        "state": "FAILED"
+      }
+    },
+    {
+      "url": "/web-api/execution/check?forecast_base_date=2026-11-20",
+      "status": 409,
+      "body": {
+        "status": "MODEL_UNAVAILABLE",
+        "operation": "http_request",
+        "run_id": "d6d6d2381284494f8da7273c7dc05e6e",
+        "data_id": null,
+        "forecast_base_date": null,
+        "forecast_start": null,
+        "forecast_end": null,
+        "model_name": null,
+        "model_version": null,
+        "training_to": null,
+        "data": {},
+        "unit": "kg",
+        "policies": {},
+        "warnings": [],
+        "missing": [],
+        "elapsed_seconds": 0.0,
+        "error": {
+          "code": "MODEL_DATE_RULE_VIOLATION",
+          "message": "요청과 현재 데이터·모델의 날짜 또는 버전이 충돌합니다.",
+          "details": {}
+        }
+      }
+    },
+    {
+      "url": "/web-api/execution/check?forecast_base_date=2026-11-22",
+      "status": 409,
+      "body": {
+        "status": "INVALID_INPUT",
+        "operation": "http_request",
+        "run_id": "80c3830b55754b5e8692d651d50d5e2e",
+        "data_id": null,
+        "forecast_base_date": null,
+        "forecast_start": null,
+        "forecast_end": null,
+        "model_name": null,
+        "model_version": null,
+        "training_to": null,
+        "data": {},
+        "unit": "kg",
+        "policies": {},
+        "warnings": [],
+        "missing": [],
+        "elapsed_seconds": 0.0,
+        "error": {
+          "code": "REQUESTED_DATE_NOT_COMPLETE",
+          "message": "요청과 현재 데이터·모델의 날짜 또는 버전이 충돌합니다.",
+          "details": {}
+        }
+      }
+    }
+  ],
+  "download": {
+    "rows": 7,
+    "sum": "234.47693016291848",
+    "ids": [
+      [
+        "1",
+        "1",
+        "4"
+      ]
+    ]
+  }
+}

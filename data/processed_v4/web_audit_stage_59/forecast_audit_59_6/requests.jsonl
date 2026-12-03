@@ -1,0 +1,1 @@
+{"request": {"operations": ["forecast"], "research_dataset_id": null, "research_model": null, "research_origin_date": null, "forecast_source": "legacy", "scenarios": null, "forecast_base_date": "2026-11-21", "business_id": "1", "product_id": "1", "farm_id": "4", "date_from": null, "date_to": null}, "time": 1796134144.3541744}

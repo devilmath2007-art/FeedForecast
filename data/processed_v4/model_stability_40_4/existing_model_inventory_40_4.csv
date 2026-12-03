@@ -1,0 +1,11 @@
+﻿path,version,training_from,training_to,features_match,parameters_match
+C:\PythonStudy\FeedForecast\data\operational_models_v4\tsrfh_20261121_20261127T140107_d8c80dd7\metadata.json,tsrfh_20261121_20261127T140107_d8c80dd7,2021-11-22,2026-11-21,True,True
+C:\PythonStudy\FeedForecast\data\operational_models_v4_39_1\tsrfh_20261120_20261127T150105_ffd792f4\metadata.json,tsrfh_20261120_20261127T150105_ffd792f4,2021-11-22,2026-11-20,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2025-12-15\A\tsrfh_20251215_20261127T150331_91294e08\metadata.json,tsrfh_20251215_20261127T150331_91294e08,2021-11-22,2025-12-15,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2025-12-15\B\tsrfh_20251214_20261127T150708_1841eedf\metadata.json,tsrfh_20251214_20261127T150708_1841eedf,2021-11-22,2025-12-14,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2026-03-18\A\tsrfh_20260318_20261127T151017_85ffe469\metadata.json,tsrfh_20260318_20261127T151017_85ffe469,2021-11-22,2026-03-18,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2026-03-18\B\tsrfh_20260317_20261127T151341_f45c77d2\metadata.json,tsrfh_20260317_20261127T151341_f45c77d2,2021-11-22,2026-03-17,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2026-06-19\A\tsrfh_20260619_20261127T151646_d189d69f\metadata.json,tsrfh_20260619_20261127T151646_d189d69f,2021-11-22,2026-06-19,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2026-06-19\B\tsrfh_20260618_20261127T152010_7a093d9a\metadata.json,tsrfh_20260618_20261127T152010_7a093d9a,2021-11-22,2026-06-18,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2026-09-20\A\tsrfh_20260920_20261127T152337_94345c12\metadata.json,tsrfh_20260920_20261127T152337_94345c12,2021-11-22,2026-09-20,True,True
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\validation_models\2026-09-20\B\tsrfh_20260919_20261127T152719_d15e0757\metadata.json,tsrfh_20260919_20261127T152719_d15e0757,2021-11-22,2026-09-19,True,True

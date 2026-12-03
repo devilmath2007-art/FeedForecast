@@ -1,0 +1,1570 @@
+{
+  "contract_status": "PROPOSAL_ONLY_NOT_INSERT_READY",
+  "actual_Oracle_INSERT": false,
+  "api_request_run_id": "15f7fb637ecb46c8b5eaf63255941e3e",
+  "api_id_is_not_Oracle_PK": true,
+  "data_type": "SIMULATED",
+  "run_context": "44단계 Python 검증실행. 과거 기준일에 대한 모의 예측; 실제 DB 실행 아님",
+  "forecast_base_date": "2026-11-21",
+  "requires_before_insert": [
+    "실제DDL/error_message NULL정책 확인",
+    "실제 Oracle product/config PK 대응 확인",
+    "각상품 Oracle 생성 run_id를 결과 FK에 바인딩",
+    "Spring가 실행/트랜잭션 사실을 기록"
+  ],
+  "timestamp_convention_proposed": "Asia/Seoul local ISO; TIMESTAMP(6) 시간대 규약 팀 확인",
+  "model": {
+    "name": "TWO_STAGE_RF_HARD",
+    "version": "tsrfh_20261120_20261127T150105_ffd792f4",
+    "Oracle_model_code": "RANDOM_FOREST"
+  },
+  "rounding": {
+    "method": "business/product/date 농가합산 후 NUMBER(12,2) HALF_UP",
+    "raw_total_kg": "282379.089490297824365",
+    "display_rounded_raw_total_kg": "282379.09",
+    "sum_of_stored_daily_rows_kg": "282379.14",
+    "sum_difference_kg": "0.050509702175635",
+    "no_residual_redistribution": true
+  },
+  "product_runs": [
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "1"
+      },
+      "forecast_runs_fields": {
+        "config_id": "4",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "345.03"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "484.62"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "633.37"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "528.48"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "748.78"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "2"
+      },
+      "forecast_runs_fields": {
+        "config_id": "5",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "363.18"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "384.04"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "206.48"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "627.44"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "307.25"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "3"
+      },
+      "forecast_runs_fields": {
+        "config_id": "6",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "297.65"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "214.08"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "579.28"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "450.61"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "366.42"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "4"
+      },
+      "forecast_runs_fields": {
+        "config_id": "10",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "1471.12"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "1069.34"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1089.26"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "1834.59"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "1466.26"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "5"
+      },
+      "forecast_runs_fields": {
+        "config_id": "11",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "3352.10"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "1993.18"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1968.56"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2184.69"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3321.02"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "6"
+      },
+      "forecast_runs_fields": {
+        "config_id": "12",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "4096.19"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "4285.94"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "2892.94"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "4841.54"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "4085.87"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "7"
+      },
+      "forecast_runs_fields": {
+        "config_id": "16",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "1258.99"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "2577.91"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "6662.75"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1772.64"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2242.27"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "2476.97"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "8"
+      },
+      "forecast_runs_fields": {
+        "config_id": "17",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "963.54"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "1587.12"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "6625.64"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "2589.83"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "766.33"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3856.98"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "1",
+        "product_id": "9"
+      },
+      "forecast_runs_fields": {
+        "config_id": "18",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "1296.47"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "3258.14"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "6362.25"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "2638.50"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2753.55"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3619.07"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "10"
+      },
+      "forecast_runs_fields": {
+        "config_id": "22",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "383.57"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "544.32"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "663.86"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "170.76"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "646.88"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "11"
+      },
+      "forecast_runs_fields": {
+        "config_id": "23",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "600.79"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "387.46"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "739.90"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "253.20"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "527.52"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "12"
+      },
+      "forecast_runs_fields": {
+        "config_id": "24",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "289.77"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "286.41"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "335.89"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "291.28"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "352.63"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "13"
+      },
+      "forecast_runs_fields": {
+        "config_id": "28",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "334.20"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "360.75"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "697.76"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "374.37"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "2745.56"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "1026.05"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "14"
+      },
+      "forecast_runs_fields": {
+        "config_id": "29",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "277.95"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "826.22"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "2355.39"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "917.70"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "6226.98"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "968.73"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "15"
+      },
+      "forecast_runs_fields": {
+        "config_id": "30",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "665.55"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "1344.59"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "3413.25"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1016.71"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "6007.87"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "2103.40"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "16"
+      },
+      "forecast_runs_fields": {
+        "config_id": "34",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "4812.86"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "847.53"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "793.91"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1587.80"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "4297.59"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2537.60"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3060.09"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "17"
+      },
+      "forecast_runs_fields": {
+        "config_id": "35",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "6561.74"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "898.00"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "317.29"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "2735.77"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "4617.68"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2208.59"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "4273.89"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "2",
+        "product_id": "18"
+      },
+      "forecast_runs_fields": {
+        "config_id": "36",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "4963.78"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "1104.09"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "413.91"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "3005.68"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "3681.55"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2323.70"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3144.60"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "19"
+      },
+      "forecast_runs_fields": {
+        "config_id": "40",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "203.92"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "157.90"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "766.55"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "20"
+      },
+      "forecast_runs_fields": {
+        "config_id": "41",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "58.84"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "198.54"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "395.29"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "21"
+      },
+      "forecast_runs_fields": {
+        "config_id": "42",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "122.69"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "105.79"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "661.99"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "0.00"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "22"
+      },
+      "forecast_runs_fields": {
+        "config_id": "46",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "160.59"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "351.99"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1734.58"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "1061.13"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "1174.71"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "516.05"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "23"
+      },
+      "forecast_runs_fields": {
+        "config_id": "47",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "722.60"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "291.53"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "3452.53"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "1426.61"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "1016.09"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "1019.10"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "24"
+      },
+      "forecast_runs_fields": {
+        "config_id": "48",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "2503.93"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "1120.88"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "5072.82"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "4072.97"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "2410.29"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3610.49"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "25"
+      },
+      "forecast_runs_fields": {
+        "config_id": "52",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "5135.17"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "646.32"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "2527.92"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "972.93"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "3204.68"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "3317.29"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "26"
+      },
+      "forecast_runs_fields": {
+        "config_id": "53",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "3951.60"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "391.41"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "1589.51"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "574.62"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "4255.15"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "2980.70"
+        }
+      ]
+    },
+    {
+      "correlation": {
+        "business_id": "3",
+        "product_id": "27"
+      },
+      "forecast_runs_fields": {
+        "config_id": "54",
+        "forecast_base_date": "2026-11-21",
+        "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+        "applied_horizon_days": 7,
+        "training_from": "2021-11-22",
+        "training_to": "2026-11-20",
+        "evaluation_from": null,
+        "evaluation_to": null,
+        "training_data_source": "SIMULATED",
+        "run_status": "SUCCEEDED",
+        "evaluation_mae_kg": null,
+        "evaluation_rmse_kg": null,
+        "started_at": "2026-12-01T10:54:58.076360",
+        "completed_at": "2026-12-01T10:55:56.769017",
+        "error_message": null
+      },
+      "identity_binding": {
+        "run_id": "Oracle 생성 PK를 외부 시스템이 받아 이 그룹의7개 결과에 바인딩",
+        "forecast_id": "Oracle IDENTITY 생성; 예시에서 임의 부여하지 않음"
+      },
+      "forecast_results_fields_without_run_id": [
+        {
+          "forecast_date": "2026-11-22",
+          "predicted_demand_kg": "5017.07"
+        },
+        {
+          "forecast_date": "2026-11-23",
+          "predicted_demand_kg": "599.76"
+        },
+        {
+          "forecast_date": "2026-11-24",
+          "predicted_demand_kg": "4015.75"
+        },
+        {
+          "forecast_date": "2026-11-25",
+          "predicted_demand_kg": "1670.00"
+        },
+        {
+          "forecast_date": "2026-11-26",
+          "predicted_demand_kg": "0.00"
+        },
+        {
+          "forecast_date": "2026-11-27",
+          "predicted_demand_kg": "6580.07"
+        },
+        {
+          "forecast_date": "2026-11-28",
+          "predicted_demand_kg": "4435.61"
+        }
+      ]
+    }
+  ]
+}

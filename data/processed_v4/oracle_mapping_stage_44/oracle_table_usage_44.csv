@@ -1,0 +1,23 @@
+﻿table,rows,logical_analysis_input,demand_direct_input,inventory_current_interface,purpose,send_actual_rows,notes
+businesses,3,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+accounts,0,False,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),현재 분석 미사용,금지: 인증자료,농가 보고 잔량/대체출고/계정은 현재 알고리즘에 사용 안 함
+products,27,True,True,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요+재고,필요,
+product_substitutes,0,False,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),현재 분석 미사용,불필요,농가 보고 잔량/대체출고/계정은 현재 알고리즘에 사용 안 함
+farms,30,True,True,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요+재고,필요,
+farm_feed_profiles,0,False,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),현재 분석 미사용,불필요,농가 보고 잔량/대체출고/계정은 현재 알고리즘에 사용 안 함
+farm_daily_consumptions,493020,True,True,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요+재고,필요,
+suppliers,6,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+supplier_products,54,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+purchase_orders,2518,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+purchase_order_items,7554,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+receipts,2816,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+receipt_items,8448,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+lots,8475,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+stock_movements,99135,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+orders,27421,True,True,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요+재고,필요,
+order_items,82263,True,True,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요+재고,필요,
+shipments,30220,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+shipment_items,90660,True,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),재고/입고/미출고/발주 후보,필요,
+forecast_configs,54,False,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),결과 저장 설정 조회,불필요,
+forecast_runs,0,False,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요 결과 저장 대상,불필요,빈 결과표를 근거 없이 채우지 않음
+forecast_results,0,False,False,22개 헤더 필요(계정은 빈 placeholder; 인증값 제외),수요 결과 저장 대상,불필요,빈 결과표를 근거 없이 채우지 않음

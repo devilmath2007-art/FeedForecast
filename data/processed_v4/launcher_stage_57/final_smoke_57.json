@@ -1,0 +1,16 @@
+[
+  {
+    "action": "Start",
+    "passed": true,
+    "seconds": 18.765898399986327,
+    "log": "C:\\PythonStudy\\FeedForecast\\data\\processed_v4\\launcher_stage_57\\start_8c3bc099.log",
+    "pid": 31736
+  },
+  {
+    "action": "Stop",
+    "passed": true,
+    "seconds": 2.3552966999122873,
+    "log": "C:\\PythonStudy\\FeedForecast\\data\\processed_v4\\launcher_stage_57\\stop_673fc3ec.log",
+    "pid": 31736
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "full_run_id": "737573912aff4d9ab804d31b959db9cd",
+  "full_seconds": 103.46433630003594,
+  "full_stages": [
+    {
+      "operation": "inventory",
+      "status": "WARNING",
+      "elapsed_seconds": 13.843999999924563
+    },
+    {
+      "operation": "inventory_risk",
+      "status": "WARNING",
+      "elapsed_seconds": 2.062000000034459
+    },
+    {
+      "operation": "purchase",
+      "status": "PARTIAL",
+      "elapsed_seconds": 10.952999999979511
+    }
+  ],
+  "full_prediction_executed": false,
+  "partial_run_id": "3ed6d5bcc6104eb2a6ae66ea047b7600",
+  "partial_seconds": 35.092219799989834,
+  "partial_prediction_executed": false,
+  "failure_run_id": "6eeb6260b1644c488f34e36e8a8d5f0b",
+  "tables_compared": [
+    {
+      "role": "inventory_lot_balance",
+      "rows": 8475,
+      "passed": true
+    },
+    {
+      "role": "inventory_available",
+      "rows": 27,
+      "passed": true
+    },
+    {
+      "role": "inventory_expected_receipts",
+      "rows": 18,
+      "passed": true
+    },
+    {
+      "role": "inventory_pending_shipments",
+      "rows": 33,
+      "passed": true
+    },
+    {
+      "role": "inventory_daily",
+      "rows": 1323,
+      "passed": true
+    },
+    {
+      "role": "inventory_expiry",
+      "rows": 0,
+      "passed": true
+    },
+    {
+      "role": "inventory_shipping_conversion",
+      "rows": 1890,
+      "passed": true
+    },
+    {
+      "role": "risk_product",
+      "rows": 189,
+      "passed": true
+    },
+    {
+      "role": "risk_business",
+      "rows": 21,
+      "passed": true
+    },
+    {
+      "role": "risk_scenarios",
+      "rows": 7,
+      "passed": true
+    },
+    {
+      "role": "purchase_recommendations",
+      "rows": 189,
+      "passed": true
+    },
+    {
+      "role": "purchase_candidates",
+      "rows": 54,
+      "passed": true
+    },
+    {
+      "role": "purchase_projection_with_recommendation",
+      "rows": 1323,
+      "passed": true
+    },
+    {
+      "role": "purchase_comparison",
+      "rows": 189,
+      "passed": true
+    }
+  ],
+  "old_pointer_unchanged": true,
+  "completed_result_preserved": true
+}

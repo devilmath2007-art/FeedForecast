@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "path": "/web-api/forecast/view?horizon=7",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.15290180000010878
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.008744199993088841
+    },
+    {
+      "path": "/web-api/forecast/view?run_id=275afd58646a4b4f91f589b496843d37",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031060899957083166
+    },
+    {
+      "path": "/api/v1/forecast/demand",
+      "status": 200,
+      "expected": 200,
+      "seconds": 25.66405600006692
+    },
+    {
+      "path": "/web-api/execution/check",
+      "status": 200,
+      "expected": 200,
+      "seconds": 2.5094291999703273
+    },
+    {
+      "path": "/web-api/execution/check?forecast_base_date=2026-11-22",
+      "status": 409,
+      "expected": 409,
+      "seconds": 2.357782499981113
+    },
+    {
+      "path": "/web-api/execution/check?forecast_base_date=2026-11-20",
+      "status": 409,
+      "expected": 409,
+      "seconds": 3.3121863999404013
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 202,
+      "expected": 202,
+      "seconds": 0.012538100010715425
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 409,
+      "expected": 409,
+      "seconds": 0.007150200079195201
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.003919200040400028
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.011765699950046837
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.024266700027510524
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.6585806000512093
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.523029400035739
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.016141399974003434
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.6109394999220967
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.9518963999580592
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.5190010999795049
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.21234910003840923
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.020816400065086782
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.007607599953189492
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.006786999991163611
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.017644000006839633
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.7260206000646576
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.5077056000009179
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.6156560000963509
+    },
+    {
+      "path": "/web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02359330002218485
+    }
+  ],
+  "new_forecast_id": "275afd58646a4b4f91f589b496843d37",
+  "batch_id": "8621ec839e3c4ffc88ecd2d1610a627c",
+  "forecast_elapsed_seconds": 27.447524999966845,
+  "api_timing": {
+    "queue_seconds": 1.600012183189392e-06,
+    "analysis_and_input_seconds": 25.64762810000684,
+    "new_model_objects_loaded": 54,
+    "model_resource_seconds": 3.9200706998817623,
+    "prediction_source": "computed",
+    "result_cache_used": false,
+    "last_data_preparation_seconds": 11.930553100071847
+  },
+  "api_call_seconds": 25.66405600006692,
+  "batch_elapsed_seconds": 10.523916599922813,
+  "rows_compared": 1890,
+  "api_web_equal": true,
+  "descriptive_vs_stage52_equal": true,
+  "restart_saved_query": true
+}

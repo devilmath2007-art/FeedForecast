@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "seconds": 0.0685767000541091
+    },
+    {
+      "path": "/api/v1/status",
+      "status": 200,
+      "seconds": 11.503478499944322
+    },
+    {
+      "path": "/api/v1/models/current",
+      "status": 200,
+      "seconds": 0.20570140006020665
+    },
+    {
+      "path": "/web-api/history/detail/a0c0508b1075416c93b72e4b72db5a0d",
+      "status": 200,
+      "seconds": 0.06889959995169193
+    },
+    {
+      "path": "/web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8",
+      "status": 200,
+      "seconds": 0.031156199984252453
+    }
+  ],
+  "passed": true,
+  "training": false,
+  "prediction": false
+}

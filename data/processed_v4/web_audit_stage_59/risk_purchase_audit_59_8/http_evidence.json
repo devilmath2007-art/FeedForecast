@@ -1,0 +1,4270 @@
+[
+  {
+    "menu": "M16",
+    "query": "",
+    "view": {
+      "spec": {
+        "menu_id": "M16",
+        "datasets": [
+          "inventory54_14",
+          "inventory54_15",
+          "inventory54_32",
+          "inventory54_33"
+        ],
+        "documents": [
+          "inventory54_16"
+        ],
+        "graphs": [
+          "inventory54_17"
+        ],
+        "checklist_ids": [
+          "A028"
+        ],
+        "roles": [
+          "risk_product",
+          "risk_business",
+          "risk_scenarios"
+        ],
+        "purpose": "안전재고 미달과 실제 수요 미충족을 구분하고 부족일·미충족 수량을 확인합니다.",
+        "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+        "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+        "term_ids": [
+          "LOT",
+          "FEFO",
+          "expiry",
+          "book-stock",
+          "available-stock",
+          "unavailable-stock",
+          "physical-stock",
+          "net-stock",
+          "safety-stock",
+          "shortage",
+          "unmet-demand",
+          "backlog",
+          "receipts",
+          "pending-shipment",
+          "fulfillment",
+          "projection",
+          "risk",
+          "partial",
+          "supplier",
+          "lead-time",
+          "MOQ",
+          "order-multiple",
+          "order-timing",
+          "protection-period",
+          "review-period",
+          "reference-policy",
+          "supply-status",
+          "counterfactual",
+          "assumption",
+          "scenario",
+          "BASE",
+          "MAX",
+          "SUM",
+          "delay"
+        ]
+      },
+      "metadata": {
+        "run_id": "20261127T160036_1cf964b2",
+        "forecast_base_date": "2026-11-21",
+        "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+        "data_version": "V4",
+        "scope": {
+          "is_partial": false,
+          "scenarios": [
+            "BASE",
+            "RECEIPT_DELAY_1D",
+            "NO_FUTURE_RECEIPTS",
+            "OVERDUE_RECEIPTS_NEXT_DAY",
+            "OVERDUE_SHIPMENTS_UNSCHEDULED",
+            "SUM_INDEPENDENT",
+            "SUM_EMPIRICAL_DELIVERY"
+          ]
+        },
+        "state": "COMPLETED",
+        "analysis_status": "PARTIAL",
+        "elapsed_seconds": "72.968",
+        "forecast_dependency": {
+          "source": "verified_saved_39_1",
+          "source_run_id": "forecast_20261127T150809_457c7484",
+          "prediction_executed": false
+        },
+        "analysis_warnings": [
+          "과거 저장 연구 결과. 현재 입력 변경 여부는 신규 실행 탭에서 확인하세요."
+        ]
+      },
+      "query_scope": {
+        "business_id": null,
+        "product_id": null,
+        "scenario": "BASE",
+        "is_partial": false,
+        "product_count": 27
+      },
+      "scenarios": {
+        "BASE": "정상 입고 · MAX 수요",
+        "RECEIPT_DELAY_1D": "정상 예정 입고1일 지연",
+        "NO_FUTURE_RECEIPTS": "향후 입고 미확보",
+        "OVERDUE_RECEIPTS_NEXT_DAY": "기한 경과 미입고 다음 날 회수 가정",
+        "OVERDUE_SHIPMENTS_UNSCHEDULED": "기한 경과 미출고 일정 미확정",
+        "SUM_INDEPENDENT": "신규 예측과 기존 미출고 독립 합산",
+        "SUM_EMPIRICAL_DELIVERY": "경험적 출고일 전환 후 독립 합산"
+      },
+      "tables": [
+        {
+          "id": "inventory54_14",
+          "title": "사업자별 위험",
+          "path": "{inventory_run}/inventory_risk_by_business_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "backlog",
+            "net-stock",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "scenario",
+            "shortage"
+          ],
+          "columns": [
+            "scenario",
+            "business_id",
+            "shortage_products",
+            "safety_breach_products",
+            "first_shortage_date",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg",
+            "min_net_sum_of_product_min_kg"
+          ],
+          "filter_support": [
+            "business_id"
+          ],
+          "numeric_columns": [
+            "shortage_products",
+            "safety_breach_products",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg",
+            "min_net_sum_of_product_min_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "risk_business",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id": "identifier",
+            "shortage_products": "shortage",
+            "safety_breach_products": "safety-stock",
+            "first_shortage_date": "shortage",
+            "unmet_at_due_kg": "unmet-demand",
+            "ending_backlog_kg": "backlog",
+            "expiry_loss_kg": "expiry",
+            "min_net_sum_of_product_min_kg": "net-stock"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "ending_backlog_kg": "종료 미충족 잔량 (kg)",
+            "expiry_loss_kg": "만료 손실 (kg)"
+          }
+        },
+        {
+          "id": "inventory54_15",
+          "title": "상품별 위험·부족일·안전재고",
+          "path": "{inventory_run}/inventory_risk_by_product_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "supply-status",
+            "net-stock",
+            "available-stock",
+            "feeding-stage",
+            "physical-stock",
+            "identifier",
+            "forecast",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario",
+            "shortage",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "business_id",
+            "product_id",
+            "product_code",
+            "product_name",
+            "feed_type",
+            "feeding_stage",
+            "current_available_kg",
+            "safety_stock_kg",
+            "total_forecast_orders_kg",
+            "total_planned_demand_kg",
+            "scheduled_receipts_kg",
+            "min_net_stock_kg",
+            "ending_net_stock_kg",
+            "ending_physical_kg",
+            "first_safety_breach",
+            "first_shortage_date",
+            "shortage_days",
+            "max_shortage_kg",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg",
+            "inventory_risk",
+            "supply_restricted",
+            "data_status",
+            "final_protection_status"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "current_available_kg",
+            "safety_stock_kg",
+            "total_forecast_orders_kg",
+            "total_planned_demand_kg",
+            "scheduled_receipts_kg",
+            "min_net_stock_kg",
+            "ending_net_stock_kg",
+            "ending_physical_kg",
+            "shortage_days",
+            "max_shortage_kg",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "risk_product",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_code": "assumption",
+            "product_name": "assumption",
+            "feed_type": "assumption",
+            "feeding_stage": "feeding-stage",
+            "current_available_kg": "available-stock",
+            "safety_stock_kg": "safety-stock",
+            "total_forecast_orders_kg": "forecast",
+            "total_planned_demand_kg": "MAX",
+            "scheduled_receipts_kg": "receipts",
+            "min_net_stock_kg": "net-stock",
+            "ending_net_stock_kg": "net-stock",
+            "ending_physical_kg": "physical-stock",
+            "first_safety_breach": "safety-stock",
+            "first_shortage_date": "shortage",
+            "shortage_days": "shortage",
+            "max_shortage_kg": "shortage",
+            "unmet_at_due_kg": "unmet-demand",
+            "ending_backlog_kg": "backlog",
+            "expiry_loss_kg": "expiry",
+            "inventory_risk": "assumption",
+            "supply_restricted": "supply-status",
+            "data_status": "assumption",
+            "final_protection_status": "protection-period"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "current_available_kg": "현재 가용 재고 (kg)",
+            "total_forecast_orders_kg": "7일 예측 수요 (kg)",
+            "total_planned_demand_kg": "7일 정책 수요 (kg)",
+            "scheduled_receipts_kg": "7일 정상 예정 입고 (kg)",
+            "min_net_stock_kg": "기간 내 최소 순재고 (kg)",
+            "ending_net_stock_kg": "종료 순재고 (kg)",
+            "ending_physical_kg": "종료 물리 재고 (kg)",
+            "first_safety_breach": "최초 안전재고 미달일",
+            "shortage_days": "부족 일수",
+            "max_shortage_kg": "최대 부족량 (kg)",
+            "ending_backlog_kg": "종료 미충족 잔량 (kg)",
+            "expiry_loss_kg": "만료 손실 (kg)",
+            "inventory_risk": "재고 위험 분류",
+            "supply_restricted": "공급 제한",
+            "data_status": "자료·가정 상태",
+            "final_protection_status": "전체 보호기간 정책 상태"
+          }
+        },
+        {
+          "id": "inventory54_32",
+          "title": "inventory_risk_by_feed_type_v4",
+          "path": "{inventory_run}/inventory_risk_by_feed_type_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "scenario",
+            "unmet-demand",
+            "shortage",
+            "assumption"
+          ],
+          "columns": [
+            "scenario",
+            "feed_type",
+            "products",
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "filter_support": [],
+          "numeric_columns": [
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "scenario_support": true,
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "feed_type": "assumption",
+            "products": "assumption",
+            "shortage_products": "shortage",
+            "unmet_at_due_kg": "unmet-demand"
+          },
+          "column_labels": {
+            "scenario": "시나리오"
+          }
+        },
+        {
+          "id": "inventory54_33",
+          "title": "inventory_risk_by_feeding_stage_v4",
+          "path": "{inventory_run}/inventory_risk_by_feeding_stage_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "assumption",
+            "feeding-stage",
+            "unmet-demand",
+            "scenario",
+            "shortage"
+          ],
+          "columns": [
+            "scenario",
+            "feeding_stage",
+            "products",
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "filter_support": [],
+          "numeric_columns": [
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "scenario_support": true,
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "feeding_stage": "feeding-stage",
+            "products": "assumption",
+            "shortage_products": "shortage",
+            "unmet_at_due_kg": "unmet-demand"
+          },
+          "column_labels": {
+            "scenario": "시나리오"
+          }
+        }
+      ],
+      "metrics": {
+        "available_stock_kg": "261997.7299999999987",
+        "book_stock_kg": "261997.7299999999987",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "139000.00",
+        "overdue_receipts_kg": "28000.00",
+        "safety_breach_products": 14,
+        "shortage_products": 8,
+        "unmet_demand_kg": "28193.779097204320805",
+        "first_shortage_date": "2026-11-23",
+        "partial_purchase_kg": "44663.497239890555568",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "139000.00"
+      },
+      "comparison": [
+        {
+          "scenario": "BASE",
+          "label": "정상 입고 · MAX 수요",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "RECEIPT_DELAY_1D",
+          "label": "정상 예정 입고1일 지연",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "NO_FUTURE_RECEIPTS",
+          "label": "향후 입고 미확보",
+          "unmet_demand_kg": "49261.982827064180712",
+          "shortage_products": 18,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+          "label": "기한 경과 미입고 다음 날 회수 가정",
+          "unmet_demand_kg": "2255.269270944265505",
+          "shortage_products": 6,
+          "first_shortage_date": "2026-11-27"
+        },
+        {
+          "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+          "label": "기한 경과 미출고 일정 미확정",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "SUM_INDEPENDENT",
+          "label": "신규 예측과 기존 미출고 독립 합산",
+          "unmet_demand_kg": "35296.135023878955805",
+          "shortage_products": 9,
+          "first_shortage_date": "2026-11-22"
+        },
+        {
+          "scenario": "SUM_EMPIRICAL_DELIVERY",
+          "label": "경험적 출고일 전환 후 독립 합산",
+          "unmet_demand_kg": "23675.438859947270375",
+          "shortage_products": 6,
+          "first_shortage_date": "2026-11-23"
+        }
+      ],
+      "plot": {
+        "type": "line",
+        "title": "7일 예상 재고 · 정상 입고 · MAX 수요",
+        "x_label": "분석 대상일",
+        "y_label": "kg",
+        "series": [
+          {
+            "key": "physical_stock_kg",
+            "label": "물리 재고"
+          },
+          {
+            "key": "net_stock_kg",
+            "label": "순재고"
+          },
+          {
+            "key": "safety_stock_kg",
+            "label": "안전재고"
+          }
+        ],
+        "points": [
+          {
+            "x": "2026-11-22",
+            "values": {
+              "physical_stock_kg": "221413.8548335503400",
+              "net_stock_kg": "221413.8548335503400",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-23",
+            "values": {
+              "physical_stock_kg": "194900.2655192124625",
+              "net_stock_kg": "191599.72016088292181",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-24",
+            "values": {
+              "physical_stock_kg": "240277.7911599754944",
+              "net_stock_kg": "236977.24580164595371",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-25",
+            "values": {
+              "physical_stock_kg": "207002.5482872390736",
+              "net_stock_kg": "197751.2481356219476",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-26",
+            "values": {
+              "physical_stock_kg": "214719.024688578022955",
+              "net_stock_kg": "205467.724536960896955",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-27",
+            "values": {
+              "physical_stock_kg": "181046.50402522275512",
+              "net_stock_kg": "162184.405165275483245",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-28",
+            "values": {
+              "physical_stock_kg": "141096.01327322349432",
+              "net_stock_kg": "112902.234176019173515",
+              "safety_stock_kg": "89462.48"
+            }
+          }
+        ]
+      },
+      "forecast_link": "/#M07",
+      "new_analysis_executed": false
+    }
+  },
+  {
+    "menu": "M17",
+    "query": "",
+    "view": {
+      "spec": {
+        "menu_id": "M17",
+        "datasets": [
+          "inventory54_18",
+          "inventory54_19",
+          "inventory54_21",
+          "inventory54_22",
+          "inventory54_25",
+          "inventory54_26",
+          "inventory54_34",
+          "inventory54_35"
+        ],
+        "documents": [
+          "inventory54_20"
+        ],
+        "graphs": [
+          "inventory54_23",
+          "inventory54_24",
+          "inventory54_27"
+        ],
+        "checklist_ids": [
+          "A029",
+          "A030"
+        ],
+        "roles": [
+          "purchase_recommendations",
+          "purchase_candidates",
+          "purchase_comparison",
+          "purchase_projection_with_recommendation"
+        ],
+        "purpose": "순수7일 부분 발주 검토량, 공급업체·조달 소요일·검토 시점과 가상 입고 효과를 확인합니다.",
+        "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+        "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+        "term_ids": [
+          "LOT",
+          "FEFO",
+          "expiry",
+          "book-stock",
+          "available-stock",
+          "unavailable-stock",
+          "physical-stock",
+          "net-stock",
+          "safety-stock",
+          "shortage",
+          "unmet-demand",
+          "backlog",
+          "receipts",
+          "pending-shipment",
+          "fulfillment",
+          "projection",
+          "risk",
+          "partial",
+          "supplier",
+          "lead-time",
+          "MOQ",
+          "order-multiple",
+          "order-timing",
+          "protection-period",
+          "review-period",
+          "reference-policy",
+          "supply-status",
+          "counterfactual",
+          "assumption",
+          "scenario",
+          "BASE",
+          "MAX",
+          "SUM",
+          "delay"
+        ]
+      },
+      "metadata": {
+        "run_id": "20261127T160036_1cf964b2",
+        "forecast_base_date": "2026-11-21",
+        "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+        "data_version": "V4",
+        "scope": {
+          "is_partial": false,
+          "scenarios": [
+            "BASE",
+            "RECEIPT_DELAY_1D",
+            "NO_FUTURE_RECEIPTS",
+            "OVERDUE_RECEIPTS_NEXT_DAY",
+            "OVERDUE_SHIPMENTS_UNSCHEDULED",
+            "SUM_INDEPENDENT",
+            "SUM_EMPIRICAL_DELIVERY"
+          ]
+        },
+        "state": "COMPLETED",
+        "analysis_status": "PARTIAL",
+        "elapsed_seconds": "72.968",
+        "forecast_dependency": {
+          "source": "verified_saved_39_1",
+          "source_run_id": "forecast_20261127T150809_457c7484",
+          "prediction_executed": false
+        },
+        "analysis_warnings": [
+          "과거 저장 연구 결과. 현재 입력 변경 여부는 신규 실행 탭에서 확인하세요."
+        ]
+      },
+      "query_scope": {
+        "business_id": null,
+        "product_id": null,
+        "scenario": "BASE",
+        "is_partial": false,
+        "product_count": 27
+      },
+      "scenarios": {
+        "BASE": "정상 입고 · MAX 수요",
+        "RECEIPT_DELAY_1D": "정상 예정 입고1일 지연",
+        "NO_FUTURE_RECEIPTS": "향후 입고 미확보",
+        "OVERDUE_RECEIPTS_NEXT_DAY": "기한 경과 미입고 다음 날 회수 가정",
+        "OVERDUE_SHIPMENTS_UNSCHEDULED": "기한 경과 미출고 일정 미확정",
+        "SUM_INDEPENDENT": "신규 예측과 기존 미출고 독립 합산",
+        "SUM_EMPIRICAL_DELIVERY": "경험적 출고일 전환 후 독립 합산"
+      },
+      "tables": [
+        {
+          "id": "inventory54_18",
+          "title": "supplier_products",
+          "path": "data/oracle_v4/supplier_products.csv",
+          "kind": "csv",
+          "data_version": "V4 원자료",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "supply-status",
+            "identifier",
+            "as-of"
+          ],
+          "columns": [
+            "supplier_product_id",
+            "supplier_id",
+            "product_id",
+            "lead_time_days",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ],
+          "filter_support": [
+            "product_id"
+          ],
+          "numeric_columns": [
+            "lead_time_days"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "supplier_product_id": "identifier",
+            "supplier_id": "identifier",
+            "product_id": "identifier",
+            "lead_time_days": "lead-time",
+            "is_active": "supply-status",
+            "created_at": "as-of",
+            "updated_at": "as-of"
+          },
+          "column_labels": {
+            "supplier_id": "공급업체 ID",
+            "lead_time_days": "조달 소요일 (달력일)",
+            "is_active": "활성 여부",
+            "created_at": "등록 시각",
+            "updated_at": "수정 시각"
+          }
+        },
+        {
+          "id": "inventory54_19",
+          "title": "suppliers",
+          "path": "data/oracle_v4/suppliers.csv",
+          "kind": "csv",
+          "data_version": "V4 원자료",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "assumption",
+            "as-of",
+            "supply-status",
+            "identifier",
+            "supplier"
+          ],
+          "columns": [
+            "supplier_id",
+            "business_id",
+            "supplier_name",
+            "contact_number",
+            "address",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ],
+          "filter_support": [
+            "business_id"
+          ],
+          "numeric_columns": [],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "supplier_id": "identifier",
+            "business_id": "identifier",
+            "supplier_name": "supplier",
+            "contact_number": "assumption",
+            "address": "assumption",
+            "is_active": "supply-status",
+            "created_at": "as-of",
+            "updated_at": "as-of"
+          },
+          "column_labels": {
+            "supplier_id": "공급업체 ID",
+            "supplier_name": "공급업체명",
+            "is_active": "활성 여부",
+            "created_at": "등록 시각",
+            "updated_at": "수정 시각"
+          }
+        },
+        {
+          "id": "inventory54_21",
+          "title": "부분 발주 검토량·일정",
+          "path": "{inventory_run}/purchase_recommendation_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "receipts",
+            "partial",
+            "base-date",
+            "review-period",
+            "order-multiple",
+            "identifier",
+            "forecast",
+            "safety-stock",
+            "scenario",
+            "shortage",
+            "order-timing",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "business_id",
+            "product_id",
+            "product_code",
+            "product_name",
+            "forecast_base_date",
+            "safety_stock_kg",
+            "selected_supplier_id",
+            "lead_time_days",
+            "earliest_receipt_date",
+            "target_receipt_date",
+            "safety_order_date",
+            "shortage_last_order_date",
+            "pure_required_7d_kg",
+            "recommended_7d_kg",
+            "final_recommended_qty_kg",
+            "full_protection_calculable",
+            "reference_review_days",
+            "protection_days",
+            "additional_forecast_from",
+            "additional_forecast_to",
+            "order_multiple_status",
+            "execution_context",
+            "status",
+            "urgent",
+            "reference_protection_days",
+            "assumed_receipt_date",
+            "feasible_order_date",
+            "past_order_deadline",
+            "normal_lead_can_prevent_first_shortage"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "safety_stock_kg",
+            "lead_time_days",
+            "pure_required_7d_kg",
+            "recommended_7d_kg",
+            "final_recommended_qty_kg",
+            "reference_review_days",
+            "protection_days",
+            "reference_protection_days"
+          ],
+          "scenario_support": true,
+          "inventory_role": "purchase_recommendations",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_code": "assumption",
+            "product_name": "assumption",
+            "forecast_base_date": "base-date",
+            "safety_stock_kg": "safety-stock",
+            "selected_supplier_id": "identifier",
+            "lead_time_days": "lead-time",
+            "earliest_receipt_date": "receipts",
+            "target_receipt_date": "receipts",
+            "safety_order_date": "safety-stock",
+            "shortage_last_order_date": "shortage",
+            "pure_required_7d_kg": "partial",
+            "recommended_7d_kg": "partial",
+            "final_recommended_qty_kg": "partial",
+            "full_protection_calculable": "protection-period",
+            "reference_review_days": "review-period",
+            "protection_days": "protection-period",
+            "additional_forecast_from": "forecast",
+            "additional_forecast_to": "forecast",
+            "order_multiple_status": "order-multiple",
+            "execution_context": "assumption",
+            "status": "partial",
+            "urgent": "order-timing",
+            "reference_protection_days": "protection-period",
+            "assumed_receipt_date": "receipts",
+            "feasible_order_date": "order-timing",
+            "past_order_deadline": "order-timing",
+            "normal_lead_can_prevent_first_shortage": "shortage"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "selected_supplier_id": "선택 공급업체 ID",
+            "lead_time_days": "조달 소요일 (달력일)",
+            "earliest_receipt_date": "최단 입고 가능일",
+            "target_receipt_date": "목표 입고일",
+            "safety_order_date": "안전재고 기준 발주 검토일",
+            "shortage_last_order_date": "부족 방지 마지막 발주일",
+            "pure_required_7d_kg": "순수7일 필요량 (kg)",
+            "full_protection_calculable": "전체 보호기간 계산 가능",
+            "reference_review_days": "참고 검토주기 (일)",
+            "protection_days": "확정 보호기간 (일)",
+            "order_multiple_status": "발주단위 확정 상태",
+            "execution_context": "의사결정 해석 범위",
+            "urgent": "긴급 검토 여부",
+            "reference_protection_days": "참고 보호기간 (일)",
+            "assumed_receipt_date": "가정 입고일",
+            "feasible_order_date": "가능 발주일",
+            "past_order_deadline": "발주 시점 경과 여부",
+            "normal_lead_can_prevent_first_shortage": "정상 납기로 최초 부족 예방 가능"
+          }
+        },
+        {
+          "id": "inventory54_22",
+          "title": "공급업체 후보·조달 소요일",
+          "path": "{inventory_run}/purchase_supplier_candidates_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "supply-status",
+            "as-of",
+            "receipts",
+            "review-period",
+            "identifier",
+            "MOQ",
+            "order-multiple",
+            "supplier"
+          ],
+          "columns": [
+            "supplier_product_id",
+            "supplier_id",
+            "product_id",
+            "lead_time_days",
+            "is_active_link",
+            "created_at",
+            "updated_at",
+            "business_id_supplier",
+            "supplier_name",
+            "is_active_supplier",
+            "business_id_product",
+            "product_name",
+            "product_code",
+            "is_active",
+            "supply_status",
+            "business_id",
+            "eligible",
+            "reference_multiple_kg",
+            "operational_order_multiple_kg",
+            "minimum_order_kg",
+            "reference_review_days",
+            "operational_review_days",
+            "completed_receipt_details",
+            "mean_actual_lead_days",
+            "late_receipt_details",
+            "calendar_basis"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "lead_time_days",
+            "reference_multiple_kg",
+            "operational_order_multiple_kg",
+            "minimum_order_kg",
+            "reference_review_days",
+            "operational_review_days",
+            "completed_receipt_details",
+            "mean_actual_lead_days",
+            "late_receipt_details"
+          ],
+          "scenario_support": false,
+          "inventory_role": "purchase_candidates",
+          "filter_aliases": {},
+          "column_terms": {
+            "supplier_product_id": "identifier",
+            "supplier_id": "identifier",
+            "product_id": "identifier",
+            "lead_time_days": "lead-time",
+            "is_active_link": "supply-status",
+            "created_at": "as-of",
+            "updated_at": "as-of",
+            "business_id_supplier": "supplier",
+            "supplier_name": "supplier",
+            "is_active_supplier": "supplier",
+            "business_id_product": "assumption",
+            "product_name": "assumption",
+            "product_code": "assumption",
+            "is_active": "supply-status",
+            "supply_status": "supply-status",
+            "business_id": "identifier",
+            "eligible": "supply-status",
+            "reference_multiple_kg": "order-multiple",
+            "operational_order_multiple_kg": "order-multiple",
+            "minimum_order_kg": "MOQ",
+            "reference_review_days": "review-period",
+            "operational_review_days": "review-period",
+            "completed_receipt_details": "receipts",
+            "mean_actual_lead_days": "lead-time",
+            "late_receipt_details": "receipts",
+            "calendar_basis": "assumption"
+          },
+          "column_labels": {
+            "supplier_id": "공급업체 ID",
+            "lead_time_days": "조달 소요일 (달력일)",
+            "is_active_link": "공급 관계 활성 여부",
+            "created_at": "등록 시각",
+            "updated_at": "수정 시각",
+            "supplier_name": "공급업체명",
+            "is_active_supplier": "공급업체 활성 여부",
+            "is_active": "활성 여부",
+            "supply_status": "공급 상태",
+            "eligible": "공급 후보 적합 여부",
+            "reference_multiple_kg": "과거 참고 발주배수 (kg)",
+            "operational_order_multiple_kg": "운영 발주배수 · 미확정",
+            "minimum_order_kg": "최소 발주량 · 미확정",
+            "reference_review_days": "참고 검토주기 (일)",
+            "operational_review_days": "운영 검토주기 · 미확정",
+            "completed_receipt_details": "완료 입고 상세 수",
+            "mean_actual_lead_days": "관측 평균 납품일수",
+            "late_receipt_details": "지연 입고 상세 수",
+            "calendar_basis": "날짜 계산 가정"
+          }
+        },
+        {
+          "id": "inventory54_25",
+          "title": "권장 전후 가정 비교",
+          "path": "{inventory_run}/purchase_recommendation_effect_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "supply-status",
+            "net-stock",
+            "available-stock",
+            "feeding-stage",
+            "physical-stock",
+            "identifier",
+            "forecast",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario",
+            "shortage",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "business_id_before",
+            "product_id",
+            "product_code_before",
+            "product_name_before",
+            "feed_type_before",
+            "feeding_stage_before",
+            "current_available_kg_before",
+            "safety_stock_kg_before",
+            "total_forecast_orders_kg_before",
+            "total_planned_demand_kg_before",
+            "scheduled_receipts_kg_before",
+            "min_net_stock_kg_before",
+            "ending_net_stock_kg_before",
+            "ending_physical_kg_before",
+            "first_safety_breach_before",
+            "first_shortage_date_before",
+            "shortage_days_before",
+            "max_shortage_kg_before",
+            "unmet_at_due_kg_before",
+            "ending_backlog_kg_before",
+            "expiry_loss_kg_before",
+            "inventory_risk_before",
+            "supply_restricted_before",
+            "data_status_before",
+            "final_protection_status_before",
+            "business_id_after",
+            "product_code_after",
+            "product_name_after",
+            "feed_type_after",
+            "feeding_stage_after",
+            "current_available_kg_after",
+            "safety_stock_kg_after",
+            "total_forecast_orders_kg_after",
+            "total_planned_demand_kg_after",
+            "scheduled_receipts_kg_after",
+            "min_net_stock_kg_after",
+            "ending_net_stock_kg_after",
+            "ending_physical_kg_after",
+            "first_safety_breach_after",
+            "first_shortage_date_after",
+            "shortage_days_after",
+            "max_shortage_kg_after",
+            "unmet_at_due_kg_after",
+            "ending_backlog_kg_after",
+            "expiry_loss_kg_after",
+            "inventory_risk_after",
+            "supply_restricted_after",
+            "data_status_after",
+            "final_protection_status_after"
+          ],
+          "filter_support": [
+            "product_id",
+            "business_id"
+          ],
+          "numeric_columns": [],
+          "scenario_support": true,
+          "inventory_role": "purchase_comparison",
+          "filter_aliases": {
+            "business_id": "business_id_before"
+          },
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id_before": "identifier",
+            "product_id": "identifier",
+            "product_code_before": "assumption",
+            "product_name_before": "assumption",
+            "feed_type_before": "assumption",
+            "feeding_stage_before": "feeding-stage",
+            "current_available_kg_before": "available-stock",
+            "safety_stock_kg_before": "safety-stock",
+            "total_forecast_orders_kg_before": "forecast",
+            "total_planned_demand_kg_before": "MAX",
+            "scheduled_receipts_kg_before": "receipts",
+            "min_net_stock_kg_before": "net-stock",
+            "ending_net_stock_kg_before": "net-stock",
+            "ending_physical_kg_before": "physical-stock",
+            "first_safety_breach_before": "safety-stock",
+            "first_shortage_date_before": "shortage",
+            "shortage_days_before": "shortage",
+            "max_shortage_kg_before": "shortage",
+            "unmet_at_due_kg_before": "unmet-demand",
+            "ending_backlog_kg_before": "backlog",
+            "expiry_loss_kg_before": "expiry",
+            "inventory_risk_before": "assumption",
+            "supply_restricted_before": "supply-status",
+            "data_status_before": "assumption",
+            "final_protection_status_before": "protection-period",
+            "business_id_after": "identifier",
+            "product_code_after": "assumption",
+            "product_name_after": "assumption",
+            "feed_type_after": "assumption",
+            "feeding_stage_after": "feeding-stage",
+            "current_available_kg_after": "available-stock",
+            "safety_stock_kg_after": "safety-stock",
+            "total_forecast_orders_kg_after": "forecast",
+            "total_planned_demand_kg_after": "MAX",
+            "scheduled_receipts_kg_after": "receipts",
+            "min_net_stock_kg_after": "net-stock",
+            "ending_net_stock_kg_after": "net-stock",
+            "ending_physical_kg_after": "physical-stock",
+            "first_safety_breach_after": "safety-stock",
+            "first_shortage_date_after": "shortage",
+            "shortage_days_after": "shortage",
+            "max_shortage_kg_after": "shortage",
+            "unmet_at_due_kg_after": "unmet-demand",
+            "ending_backlog_kg_after": "backlog",
+            "expiry_loss_kg_after": "expiry",
+            "inventory_risk_after": "assumption",
+            "supply_restricted_after": "supply-status",
+            "data_status_after": "assumption",
+            "final_protection_status_after": "protection-period"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "current_available_kg_before": "현재 가용 재고 (kg) · 반영 전",
+            "total_forecast_orders_kg_before": "7일 예측 수요 (kg) · 반영 전",
+            "total_planned_demand_kg_before": "7일 정책 수요 (kg) · 반영 전",
+            "scheduled_receipts_kg_before": "7일 정상 예정 입고 (kg) · 반영 전",
+            "min_net_stock_kg_before": "기간 내 최소 순재고 (kg) · 반영 전",
+            "ending_net_stock_kg_before": "종료 순재고 (kg) · 반영 전",
+            "ending_physical_kg_before": "종료 물리 재고 (kg) · 반영 전",
+            "first_safety_breach_before": "최초 안전재고 미달일 · 반영 전",
+            "shortage_days_before": "부족 일수 · 반영 전",
+            "max_shortage_kg_before": "최대 부족량 (kg) · 반영 전",
+            "ending_backlog_kg_before": "종료 미충족 잔량 (kg) · 반영 전",
+            "expiry_loss_kg_before": "만료 손실 (kg) · 반영 전",
+            "inventory_risk_before": "재고 위험 분류 · 반영 전",
+            "supply_restricted_before": "공급 제한 · 반영 전",
+            "data_status_before": "자료·가정 상태 · 반영 전",
+            "final_protection_status_before": "전체 보호기간 정책 상태 · 반영 전",
+            "current_available_kg_after": "현재 가용 재고 (kg) · 반영 후",
+            "total_forecast_orders_kg_after": "7일 예측 수요 (kg) · 반영 후",
+            "total_planned_demand_kg_after": "7일 정책 수요 (kg) · 반영 후",
+            "scheduled_receipts_kg_after": "7일 정상 예정 입고 (kg) · 반영 후",
+            "min_net_stock_kg_after": "기간 내 최소 순재고 (kg) · 반영 후",
+            "ending_net_stock_kg_after": "종료 순재고 (kg) · 반영 후",
+            "ending_physical_kg_after": "종료 물리 재고 (kg) · 반영 후",
+            "first_safety_breach_after": "최초 안전재고 미달일 · 반영 후",
+            "shortage_days_after": "부족 일수 · 반영 후",
+            "max_shortage_kg_after": "최대 부족량 (kg) · 반영 후",
+            "ending_backlog_kg_after": "종료 미충족 잔량 (kg) · 반영 후",
+            "expiry_loss_kg_after": "만료 손실 (kg) · 반영 후",
+            "inventory_risk_after": "재고 위험 분류 · 반영 후",
+            "supply_restricted_after": "공급 제한 · 반영 후",
+            "data_status_after": "자료·가정 상태 · 반영 후",
+            "final_protection_status_after": "전체 보호기간 정책 상태 · 반영 후"
+          }
+        },
+        {
+          "id": "inventory54_26",
+          "title": "가상 권장 입고 반영 재고",
+          "path": "{inventory_run}/purchase_recommendation_projection_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "partial",
+            "net-stock",
+            "base-date",
+            "physical-stock",
+            "fulfillment",
+            "feeding-stage",
+            "pending-shipment",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario"
+          ],
+          "columns": [
+            "analysis_date",
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "below_safety",
+            "business_id",
+            "product_id",
+            "product_name",
+            "product_code",
+            "feed_type",
+            "feeding_stage",
+            "forecast_base_date",
+            "model_version",
+            "scenario",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg",
+            "recommendation_assumption"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "purchase_projection_with_recommendation",
+          "filter_aliases": {},
+          "column_terms": {
+            "analysis_date": "base-date",
+            "previous_physical_kg": "physical-stock",
+            "previous_backlog_kg": "backlog",
+            "previous_net_kg": "net-stock",
+            "incoming_kg": "receipts",
+            "recommended_incoming_kg": "partial",
+            "expired_remaining_kg": "expiry",
+            "planned_demand_kg": "MAX",
+            "fulfilled_kg": "fulfillment",
+            "new_unmet_kg": "unmet-demand",
+            "carry_unmet_kg": "unmet-demand",
+            "physical_stock_kg": "physical-stock",
+            "net_stock_kg": "net-stock",
+            "safety_stock_kg": "safety-stock",
+            "below_safety": "safety-stock",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_name": "assumption",
+            "product_code": "assumption",
+            "feed_type": "assumption",
+            "feeding_stage": "feeding-stage",
+            "forecast_base_date": "base-date",
+            "model_version": "assumption",
+            "scenario": "scenario",
+            "forecast_planned_kg": "MAX",
+            "confirmed_pending_kg": "pending-shipment",
+            "scheduled_receipt_kg": "receipts",
+            "delayed_receipt_assumed_kg": "receipts",
+            "future_order_kg": "assumption",
+            "recommendation_assumption": "partial"
+          },
+          "column_labels": {
+            "analysis_date": "분석 대상일",
+            "previous_physical_kg": "전일 물리 재고 (kg)",
+            "previous_backlog_kg": "전일 미충족 잔량 (kg)",
+            "previous_net_kg": "전일 순재고 (kg)",
+            "incoming_kg": "반영 입고량 (kg)",
+            "recommended_incoming_kg": "가상 권장 입고량 (kg)",
+            "expired_remaining_kg": "만료 제외 잔량 (kg)",
+            "planned_demand_kg": "정책상 계획 수요 (kg)",
+            "fulfilled_kg": "충족 수요 (kg)",
+            "new_unmet_kg": "당일 신규 미충족 (kg)",
+            "carry_unmet_kg": "이월 미충족 (kg)",
+            "physical_stock_kg": "물리 재고 (kg)",
+            "net_stock_kg": "순재고 (kg)",
+            "below_safety": "안전재고 미달",
+            "scenario": "시나리오",
+            "forecast_planned_kg": "예측 수요 (kg)",
+            "confirmed_pending_kg": "기존 확정 미출고 (kg)",
+            "scheduled_receipt_kg": "정상 예정 입고 (kg)",
+            "delayed_receipt_assumed_kg": "지연 입고 가정량 (kg)",
+            "future_order_kg": "향후 주문 수요 (kg)"
+          },
+          "date_column": "analysis_date"
+        },
+        {
+          "id": "inventory54_34",
+          "title": "order_delivery_lead_analysis_v4",
+          "path": "{inventory_run}/order_delivery_lead_analysis_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "identifier"
+          ],
+          "columns": [
+            "business_id",
+            "farm_id",
+            "count",
+            "mean",
+            "median",
+            "min",
+            "max",
+            "empirical_lead_days",
+            "master_lead_days",
+            "master_default_applied"
+          ],
+          "filter_support": [
+            "business_id",
+            "farm_id"
+          ],
+          "numeric_columns": [
+            "empirical_lead_days",
+            "master_lead_days"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "business_id": "identifier",
+            "farm_id": "identifier",
+            "count": "assumption",
+            "mean": "assumption",
+            "median": "assumption",
+            "min": "assumption",
+            "max": "assumption",
+            "empirical_lead_days": "lead-time",
+            "master_lead_days": "lead-time",
+            "master_default_applied": "assumption"
+          },
+          "column_labels": {}
+        },
+        {
+          "id": "inventory54_35",
+          "title": "purchase_recommendation_additional_validation_v4",
+          "path": "{inventory_run}/purchase_recommendation_additional_validation_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "receipts",
+            "partial",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "scenario",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "product_id",
+            "recommended_7d_kg",
+            "assumed_receipt_date",
+            "unmet_before_arrival_kg",
+            "ending_excess_above_safety_kg",
+            "final_protection_confirmed"
+          ],
+          "filter_support": [
+            "product_id"
+          ],
+          "numeric_columns": [
+            "recommended_7d_kg",
+            "unmet_before_arrival_kg",
+            "ending_excess_above_safety_kg"
+          ],
+          "scenario_support": true,
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "product_id": "identifier",
+            "recommended_7d_kg": "partial",
+            "assumed_receipt_date": "receipts",
+            "unmet_before_arrival_kg": "unmet-demand",
+            "ending_excess_above_safety_kg": "safety-stock",
+            "final_protection_confirmed": "protection-period"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "assumed_receipt_date": "가정 입고일"
+          }
+        }
+      ],
+      "metrics": {
+        "available_stock_kg": "261997.7299999999987",
+        "book_stock_kg": "261997.7299999999987",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "139000.00",
+        "overdue_receipts_kg": "28000.00",
+        "safety_breach_products": 14,
+        "shortage_products": 8,
+        "unmet_demand_kg": "28193.779097204320805",
+        "first_shortage_date": "2026-11-23",
+        "partial_purchase_kg": "44663.497239890555568",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "139000.00"
+      },
+      "comparison": [
+        {
+          "scenario": "BASE",
+          "label": "정상 입고 · MAX 수요",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "RECEIPT_DELAY_1D",
+          "label": "정상 예정 입고1일 지연",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "NO_FUTURE_RECEIPTS",
+          "label": "향후 입고 미확보",
+          "unmet_demand_kg": "49261.982827064180712",
+          "shortage_products": 18,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+          "label": "기한 경과 미입고 다음 날 회수 가정",
+          "unmet_demand_kg": "2255.269270944265505",
+          "shortage_products": 6,
+          "first_shortage_date": "2026-11-27"
+        },
+        {
+          "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+          "label": "기한 경과 미출고 일정 미확정",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "SUM_INDEPENDENT",
+          "label": "신규 예측과 기존 미출고 독립 합산",
+          "unmet_demand_kg": "35296.135023878955805",
+          "shortage_products": 9,
+          "first_shortage_date": "2026-11-22"
+        },
+        {
+          "scenario": "SUM_EMPIRICAL_DELIVERY",
+          "label": "경험적 출고일 전환 후 독립 합산",
+          "unmet_demand_kg": "23675.438859947270375",
+          "shortage_products": 6,
+          "first_shortage_date": "2026-11-23"
+        }
+      ],
+      "plot": {
+        "type": "line",
+        "title": "7일 예상 재고 · 정상 입고 · MAX 수요",
+        "x_label": "분석 대상일",
+        "y_label": "kg",
+        "series": [
+          {
+            "key": "physical_stock_kg",
+            "label": "물리 재고"
+          },
+          {
+            "key": "net_stock_kg",
+            "label": "순재고"
+          },
+          {
+            "key": "safety_stock_kg",
+            "label": "안전재고"
+          }
+        ],
+        "points": [
+          {
+            "x": "2026-11-22",
+            "values": {
+              "physical_stock_kg": "221413.8548335503400",
+              "net_stock_kg": "221413.8548335503400",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-23",
+            "values": {
+              "physical_stock_kg": "194900.2655192124625",
+              "net_stock_kg": "191599.72016088292181",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-24",
+            "values": {
+              "physical_stock_kg": "240277.7911599754944",
+              "net_stock_kg": "236977.24580164595371",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-25",
+            "values": {
+              "physical_stock_kg": "207002.5482872390736",
+              "net_stock_kg": "197751.2481356219476",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-26",
+            "values": {
+              "physical_stock_kg": "214719.024688578022955",
+              "net_stock_kg": "205467.724536960896955",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-27",
+            "values": {
+              "physical_stock_kg": "181046.50402522275512",
+              "net_stock_kg": "162184.405165275483245",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-28",
+            "values": {
+              "physical_stock_kg": "141096.01327322349432",
+              "net_stock_kg": "112902.234176019173515",
+              "safety_stock_kg": "89462.48"
+            }
+          }
+        ]
+      },
+      "forecast_link": "/#M07",
+      "new_analysis_executed": false
+    }
+  },
+  {
+    "menu": "M18",
+    "query": "",
+    "view": {
+      "spec": {
+        "menu_id": "M18",
+        "datasets": [
+          "inventory54_08",
+          "inventory54_28",
+          "inventory54_36",
+          "inventory54_37"
+        ],
+        "documents": [
+          "inventory54_38",
+          "inventory54_39"
+        ],
+        "graphs": [
+          "inventory54_29"
+        ],
+        "checklist_ids": [
+          "A031"
+        ],
+        "roles": [
+          "risk_scenarios",
+          "inventory_daily",
+          "risk_product"
+        ],
+        "purpose": "동일 예측·자료·기준일에서 정상 입고와 입고 미확보 등7개 가정의 차이를 비교합니다.",
+        "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+        "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+        "term_ids": [
+          "LOT",
+          "FEFO",
+          "expiry",
+          "book-stock",
+          "available-stock",
+          "unavailable-stock",
+          "physical-stock",
+          "net-stock",
+          "safety-stock",
+          "shortage",
+          "unmet-demand",
+          "backlog",
+          "receipts",
+          "pending-shipment",
+          "fulfillment",
+          "projection",
+          "risk",
+          "partial",
+          "supplier",
+          "lead-time",
+          "MOQ",
+          "order-multiple",
+          "order-timing",
+          "protection-period",
+          "review-period",
+          "reference-policy",
+          "supply-status",
+          "counterfactual",
+          "assumption",
+          "scenario",
+          "BASE",
+          "MAX",
+          "SUM",
+          "delay"
+        ]
+      },
+      "metadata": {
+        "run_id": "20261127T160036_1cf964b2",
+        "forecast_base_date": "2026-11-21",
+        "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+        "data_version": "V4",
+        "scope": {
+          "is_partial": false,
+          "scenarios": [
+            "BASE",
+            "RECEIPT_DELAY_1D",
+            "NO_FUTURE_RECEIPTS",
+            "OVERDUE_RECEIPTS_NEXT_DAY",
+            "OVERDUE_SHIPMENTS_UNSCHEDULED",
+            "SUM_INDEPENDENT",
+            "SUM_EMPIRICAL_DELIVERY"
+          ]
+        },
+        "state": "COMPLETED",
+        "analysis_status": "PARTIAL",
+        "elapsed_seconds": "72.968",
+        "forecast_dependency": {
+          "source": "verified_saved_39_1",
+          "source_run_id": "forecast_20261127T150809_457c7484",
+          "prediction_executed": false
+        },
+        "analysis_warnings": [
+          "과거 저장 연구 결과. 현재 입력 변경 여부는 신규 실행 탭에서 확인하세요."
+        ]
+      },
+      "query_scope": {
+        "business_id": null,
+        "product_id": null,
+        "scenario": "BASE",
+        "is_partial": false,
+        "product_count": 27
+      },
+      "scenarios": {
+        "BASE": "정상 입고 · MAX 수요",
+        "RECEIPT_DELAY_1D": "정상 예정 입고1일 지연",
+        "NO_FUTURE_RECEIPTS": "향후 입고 미확보",
+        "OVERDUE_RECEIPTS_NEXT_DAY": "기한 경과 미입고 다음 날 회수 가정",
+        "OVERDUE_SHIPMENTS_UNSCHEDULED": "기한 경과 미출고 일정 미확정",
+        "SUM_INDEPENDENT": "신규 예측과 기존 미출고 독립 합산",
+        "SUM_EMPIRICAL_DELIVERY": "경험적 출고일 전환 후 독립 합산"
+      },
+      "tables": [
+        {
+          "id": "inventory54_08",
+          "title": "시나리오별7일 예상 재고",
+          "path": "{inventory_run}/inventory_all_scenario_projection_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "partial",
+            "net-stock",
+            "base-date",
+            "physical-stock",
+            "fulfillment",
+            "feeding-stage",
+            "pending-shipment",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario"
+          ],
+          "columns": [
+            "analysis_date",
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "below_safety",
+            "business_id",
+            "product_id",
+            "product_name",
+            "product_code",
+            "feed_type",
+            "feeding_stage",
+            "forecast_base_date",
+            "model_version",
+            "scenario",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "inventory_daily",
+          "filter_aliases": {},
+          "column_terms": {
+            "analysis_date": "base-date",
+            "previous_physical_kg": "physical-stock",
+            "previous_backlog_kg": "backlog",
+            "previous_net_kg": "net-stock",
+            "incoming_kg": "receipts",
+            "recommended_incoming_kg": "partial",
+            "expired_remaining_kg": "expiry",
+            "planned_demand_kg": "MAX",
+            "fulfilled_kg": "fulfillment",
+            "new_unmet_kg": "unmet-demand",
+            "carry_unmet_kg": "unmet-demand",
+            "physical_stock_kg": "physical-stock",
+            "net_stock_kg": "net-stock",
+            "safety_stock_kg": "safety-stock",
+            "below_safety": "safety-stock",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_name": "assumption",
+            "product_code": "assumption",
+            "feed_type": "assumption",
+            "feeding_stage": "feeding-stage",
+            "forecast_base_date": "base-date",
+            "model_version": "assumption",
+            "scenario": "scenario",
+            "forecast_planned_kg": "MAX",
+            "confirmed_pending_kg": "pending-shipment",
+            "scheduled_receipt_kg": "receipts",
+            "delayed_receipt_assumed_kg": "receipts",
+            "future_order_kg": "assumption"
+          },
+          "column_labels": {
+            "analysis_date": "분석 대상일",
+            "previous_physical_kg": "전일 물리 재고 (kg)",
+            "previous_backlog_kg": "전일 미충족 잔량 (kg)",
+            "previous_net_kg": "전일 순재고 (kg)",
+            "incoming_kg": "반영 입고량 (kg)",
+            "recommended_incoming_kg": "가상 권장 입고량 (kg)",
+            "expired_remaining_kg": "만료 제외 잔량 (kg)",
+            "planned_demand_kg": "정책상 계획 수요 (kg)",
+            "fulfilled_kg": "충족 수요 (kg)",
+            "new_unmet_kg": "당일 신규 미충족 (kg)",
+            "carry_unmet_kg": "이월 미충족 (kg)",
+            "physical_stock_kg": "물리 재고 (kg)",
+            "net_stock_kg": "순재고 (kg)",
+            "below_safety": "안전재고 미달",
+            "scenario": "시나리오",
+            "forecast_planned_kg": "예측 수요 (kg)",
+            "confirmed_pending_kg": "기존 확정 미출고 (kg)",
+            "scheduled_receipt_kg": "정상 예정 입고 (kg)",
+            "delayed_receipt_assumed_kg": "지연 입고 가정량 (kg)",
+            "future_order_kg": "향후 주문 수요 (kg)"
+          },
+          "date_column": "analysis_date"
+        },
+        {
+          "id": "inventory54_28",
+          "title": "시나리오 비교",
+          "path": "{inventory_run}/inventory_scenario_comparison_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "backlog",
+            "unmet-demand",
+            "safety-stock",
+            "scenario",
+            "shortage"
+          ],
+          "columns": [
+            "scenario",
+            "shortage_products",
+            "safety_breach_products",
+            "first_shortage_date",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg"
+          ],
+          "filter_support": [],
+          "numeric_columns": [
+            "shortage_products",
+            "safety_breach_products",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "risk_scenarios",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "shortage_products": "shortage",
+            "safety_breach_products": "safety-stock",
+            "first_shortage_date": "shortage",
+            "unmet_at_due_kg": "unmet-demand",
+            "ending_backlog_kg": "backlog",
+            "expiry_loss_kg": "expiry"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "ending_backlog_kg": "종료 미충족 잔량 (kg)",
+            "expiry_loss_kg": "만료 손실 (kg)"
+          }
+        },
+        {
+          "id": "inventory54_36",
+          "title": "forecast_shipping_date_conversion_v4",
+          "path": "{inventory_run}/forecast_shipping_date_conversion_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "base-date",
+            "feeding-stage",
+            "identifier",
+            "order-timing"
+          ],
+          "columns": [
+            "business_id",
+            "farm_id",
+            "product_id",
+            "product_code",
+            "product_name",
+            "feeding_stage",
+            "forecast_base_date",
+            "forecast_date",
+            "horizon_day",
+            "last_order_date",
+            "mean_order_interval_days",
+            "recent_5_mean_order_kg",
+            "recent_7_mean_consumption_kg",
+            "recent_30_mean_consumption_kg",
+            "order_probability",
+            "predicted_order_occurs",
+            "conditional_quantity_kg",
+            "predicted_kg",
+            "model",
+            "model_version",
+            "model_training_to",
+            "is_confirmed_order",
+            "empirical_lead_days",
+            "analysis_date",
+            "outside_horizon"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id",
+            "farm_id"
+          ],
+          "numeric_columns": [
+            "mean_order_interval_days",
+            "recent_5_mean_order_kg",
+            "recent_7_mean_consumption_kg",
+            "recent_30_mean_consumption_kg",
+            "conditional_quantity_kg",
+            "predicted_kg",
+            "empirical_lead_days"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "business_id": "identifier",
+            "farm_id": "identifier",
+            "product_id": "identifier",
+            "product_code": "assumption",
+            "product_name": "assumption",
+            "feeding_stage": "feeding-stage",
+            "forecast_base_date": "base-date",
+            "forecast_date": "base-date",
+            "horizon_day": "assumption",
+            "last_order_date": "order-timing",
+            "mean_order_interval_days": "assumption",
+            "recent_5_mean_order_kg": "assumption",
+            "recent_7_mean_consumption_kg": "assumption",
+            "recent_30_mean_consumption_kg": "assumption",
+            "order_probability": "assumption",
+            "predicted_order_occurs": "assumption",
+            "conditional_quantity_kg": "assumption",
+            "predicted_kg": "assumption",
+            "model": "assumption",
+            "model_version": "assumption",
+            "model_training_to": "assumption",
+            "is_confirmed_order": "assumption",
+            "empirical_lead_days": "lead-time",
+            "analysis_date": "base-date",
+            "outside_horizon": "assumption"
+          },
+          "column_labels": {
+            "analysis_date": "분석 대상일"
+          },
+          "date_column": "analysis_date"
+        },
+        {
+          "id": "inventory54_37",
+          "title": "shipment_history_analysis_v4",
+          "path": "{inventory_run}/shipment_history_analysis_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "assumption",
+            "identifier"
+          ],
+          "columns": [
+            "business_id",
+            "product_id",
+            "detail_rows",
+            "mean_order_to_shipment_days",
+            "max_order_to_shipment_days",
+            "late_details",
+            "note"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "mean_order_to_shipment_days",
+            "max_order_to_shipment_days",
+            "late_details"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "detail_rows": "assumption",
+            "mean_order_to_shipment_days": "assumption",
+            "max_order_to_shipment_days": "assumption",
+            "late_details": "assumption",
+            "note": "assumption"
+          },
+          "column_labels": {}
+        }
+      ],
+      "metrics": {
+        "available_stock_kg": "261997.7299999999987",
+        "book_stock_kg": "261997.7299999999987",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "139000.00",
+        "overdue_receipts_kg": "28000.00",
+        "safety_breach_products": 14,
+        "shortage_products": 8,
+        "unmet_demand_kg": "28193.779097204320805",
+        "first_shortage_date": "2026-11-23",
+        "partial_purchase_kg": "44663.497239890555568",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "139000.00"
+      },
+      "comparison": [
+        {
+          "scenario": "BASE",
+          "label": "정상 입고 · MAX 수요",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "RECEIPT_DELAY_1D",
+          "label": "정상 예정 입고1일 지연",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "NO_FUTURE_RECEIPTS",
+          "label": "향후 입고 미확보",
+          "unmet_demand_kg": "49261.982827064180712",
+          "shortage_products": 18,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+          "label": "기한 경과 미입고 다음 날 회수 가정",
+          "unmet_demand_kg": "2255.269270944265505",
+          "shortage_products": 6,
+          "first_shortage_date": "2026-11-27"
+        },
+        {
+          "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+          "label": "기한 경과 미출고 일정 미확정",
+          "unmet_demand_kg": "28193.779097204320805",
+          "shortage_products": 8,
+          "first_shortage_date": "2026-11-23"
+        },
+        {
+          "scenario": "SUM_INDEPENDENT",
+          "label": "신규 예측과 기존 미출고 독립 합산",
+          "unmet_demand_kg": "35296.135023878955805",
+          "shortage_products": 9,
+          "first_shortage_date": "2026-11-22"
+        },
+        {
+          "scenario": "SUM_EMPIRICAL_DELIVERY",
+          "label": "경험적 출고일 전환 후 독립 합산",
+          "unmet_demand_kg": "23675.438859947270375",
+          "shortage_products": 6,
+          "first_shortage_date": "2026-11-23"
+        }
+      ],
+      "plot": {
+        "type": "line",
+        "title": "7일 예상 재고 · 정상 입고 · MAX 수요",
+        "x_label": "분석 대상일",
+        "y_label": "kg",
+        "series": [
+          {
+            "key": "physical_stock_kg",
+            "label": "물리 재고"
+          },
+          {
+            "key": "net_stock_kg",
+            "label": "순재고"
+          },
+          {
+            "key": "safety_stock_kg",
+            "label": "안전재고"
+          }
+        ],
+        "points": [
+          {
+            "x": "2026-11-22",
+            "values": {
+              "physical_stock_kg": "221413.8548335503400",
+              "net_stock_kg": "221413.8548335503400",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-23",
+            "values": {
+              "physical_stock_kg": "194900.2655192124625",
+              "net_stock_kg": "191599.72016088292181",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-24",
+            "values": {
+              "physical_stock_kg": "240277.7911599754944",
+              "net_stock_kg": "236977.24580164595371",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-25",
+            "values": {
+              "physical_stock_kg": "207002.5482872390736",
+              "net_stock_kg": "197751.2481356219476",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-26",
+            "values": {
+              "physical_stock_kg": "214719.024688578022955",
+              "net_stock_kg": "205467.724536960896955",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-27",
+            "values": {
+              "physical_stock_kg": "181046.50402522275512",
+              "net_stock_kg": "162184.405165275483245",
+              "safety_stock_kg": "89462.48"
+            }
+          },
+          {
+            "x": "2026-11-28",
+            "values": {
+              "physical_stock_kg": "141096.01327322349432",
+              "net_stock_kg": "112902.234176019173515",
+              "safety_stock_kg": "89462.48"
+            }
+          }
+        ]
+      },
+      "forecast_link": "/#M07",
+      "new_analysis_executed": false
+    }
+  },
+  {
+    "menu": "M16",
+    "query": "&business_id=1&product_id=1",
+    "view": {
+      "spec": {
+        "menu_id": "M16",
+        "datasets": [
+          "inventory54_14",
+          "inventory54_15",
+          "inventory54_32",
+          "inventory54_33"
+        ],
+        "documents": [
+          "inventory54_16"
+        ],
+        "graphs": [
+          "inventory54_17"
+        ],
+        "checklist_ids": [
+          "A028"
+        ],
+        "roles": [
+          "risk_product",
+          "risk_business",
+          "risk_scenarios"
+        ],
+        "purpose": "안전재고 미달과 실제 수요 미충족을 구분하고 부족일·미충족 수량을 확인합니다.",
+        "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+        "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+        "term_ids": [
+          "LOT",
+          "FEFO",
+          "expiry",
+          "book-stock",
+          "available-stock",
+          "unavailable-stock",
+          "physical-stock",
+          "net-stock",
+          "safety-stock",
+          "shortage",
+          "unmet-demand",
+          "backlog",
+          "receipts",
+          "pending-shipment",
+          "fulfillment",
+          "projection",
+          "risk",
+          "partial",
+          "supplier",
+          "lead-time",
+          "MOQ",
+          "order-multiple",
+          "order-timing",
+          "protection-period",
+          "review-period",
+          "reference-policy",
+          "supply-status",
+          "counterfactual",
+          "assumption",
+          "scenario",
+          "BASE",
+          "MAX",
+          "SUM",
+          "delay"
+        ]
+      },
+      "metadata": {
+        "run_id": "20261127T160036_1cf964b2",
+        "forecast_base_date": "2026-11-21",
+        "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+        "data_version": "V4",
+        "scope": {
+          "is_partial": false,
+          "scenarios": [
+            "BASE",
+            "RECEIPT_DELAY_1D",
+            "NO_FUTURE_RECEIPTS",
+            "OVERDUE_RECEIPTS_NEXT_DAY",
+            "OVERDUE_SHIPMENTS_UNSCHEDULED",
+            "SUM_INDEPENDENT",
+            "SUM_EMPIRICAL_DELIVERY"
+          ]
+        },
+        "state": "COMPLETED",
+        "analysis_status": "PARTIAL",
+        "elapsed_seconds": "72.968",
+        "forecast_dependency": {
+          "source": "verified_saved_39_1",
+          "source_run_id": "forecast_20261127T150809_457c7484",
+          "prediction_executed": false
+        },
+        "analysis_warnings": [
+          "과거 저장 연구 결과. 현재 입력 변경 여부는 신규 실행 탭에서 확인하세요."
+        ]
+      },
+      "query_scope": {
+        "business_id": "1",
+        "product_id": "1",
+        "scenario": "BASE",
+        "is_partial": true,
+        "product_count": 1
+      },
+      "scenarios": {
+        "BASE": "정상 입고 · MAX 수요",
+        "RECEIPT_DELAY_1D": "정상 예정 입고1일 지연",
+        "NO_FUTURE_RECEIPTS": "향후 입고 미확보",
+        "OVERDUE_RECEIPTS_NEXT_DAY": "기한 경과 미입고 다음 날 회수 가정",
+        "OVERDUE_SHIPMENTS_UNSCHEDULED": "기한 경과 미출고 일정 미확정",
+        "SUM_INDEPENDENT": "신규 예측과 기존 미출고 독립 합산",
+        "SUM_EMPIRICAL_DELIVERY": "경험적 출고일 전환 후 독립 합산"
+      },
+      "tables": [
+        {
+          "id": "inventory54_14",
+          "title": "사업자별 위험",
+          "path": "{inventory_run}/inventory_risk_by_business_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "backlog",
+            "net-stock",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "scenario",
+            "shortage"
+          ],
+          "columns": [
+            "scenario",
+            "business_id",
+            "shortage_products",
+            "safety_breach_products",
+            "first_shortage_date",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg",
+            "min_net_sum_of_product_min_kg"
+          ],
+          "filter_support": [
+            "business_id"
+          ],
+          "numeric_columns": [
+            "shortage_products",
+            "safety_breach_products",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg",
+            "min_net_sum_of_product_min_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "risk_business",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id": "identifier",
+            "shortage_products": "shortage",
+            "safety_breach_products": "safety-stock",
+            "first_shortage_date": "shortage",
+            "unmet_at_due_kg": "unmet-demand",
+            "ending_backlog_kg": "backlog",
+            "expiry_loss_kg": "expiry",
+            "min_net_sum_of_product_min_kg": "net-stock"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "ending_backlog_kg": "종료 미충족 잔량 (kg)",
+            "expiry_loss_kg": "만료 손실 (kg)"
+          }
+        },
+        {
+          "id": "inventory54_15",
+          "title": "상품별 위험·부족일·안전재고",
+          "path": "{inventory_run}/inventory_risk_by_product_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "supply-status",
+            "net-stock",
+            "available-stock",
+            "feeding-stage",
+            "physical-stock",
+            "identifier",
+            "forecast",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario",
+            "shortage",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "business_id",
+            "product_id",
+            "product_code",
+            "product_name",
+            "feed_type",
+            "feeding_stage",
+            "current_available_kg",
+            "safety_stock_kg",
+            "total_forecast_orders_kg",
+            "total_planned_demand_kg",
+            "scheduled_receipts_kg",
+            "min_net_stock_kg",
+            "ending_net_stock_kg",
+            "ending_physical_kg",
+            "first_safety_breach",
+            "first_shortage_date",
+            "shortage_days",
+            "max_shortage_kg",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg",
+            "inventory_risk",
+            "supply_restricted",
+            "data_status",
+            "final_protection_status"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "current_available_kg",
+            "safety_stock_kg",
+            "total_forecast_orders_kg",
+            "total_planned_demand_kg",
+            "scheduled_receipts_kg",
+            "min_net_stock_kg",
+            "ending_net_stock_kg",
+            "ending_physical_kg",
+            "shortage_days",
+            "max_shortage_kg",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "risk_product",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_code": "assumption",
+            "product_name": "assumption",
+            "feed_type": "assumption",
+            "feeding_stage": "feeding-stage",
+            "current_available_kg": "available-stock",
+            "safety_stock_kg": "safety-stock",
+            "total_forecast_orders_kg": "forecast",
+            "total_planned_demand_kg": "MAX",
+            "scheduled_receipts_kg": "receipts",
+            "min_net_stock_kg": "net-stock",
+            "ending_net_stock_kg": "net-stock",
+            "ending_physical_kg": "physical-stock",
+            "first_safety_breach": "safety-stock",
+            "first_shortage_date": "shortage",
+            "shortage_days": "shortage",
+            "max_shortage_kg": "shortage",
+            "unmet_at_due_kg": "unmet-demand",
+            "ending_backlog_kg": "backlog",
+            "expiry_loss_kg": "expiry",
+            "inventory_risk": "assumption",
+            "supply_restricted": "supply-status",
+            "data_status": "assumption",
+            "final_protection_status": "protection-period"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "current_available_kg": "현재 가용 재고 (kg)",
+            "total_forecast_orders_kg": "7일 예측 수요 (kg)",
+            "total_planned_demand_kg": "7일 정책 수요 (kg)",
+            "scheduled_receipts_kg": "7일 정상 예정 입고 (kg)",
+            "min_net_stock_kg": "기간 내 최소 순재고 (kg)",
+            "ending_net_stock_kg": "종료 순재고 (kg)",
+            "ending_physical_kg": "종료 물리 재고 (kg)",
+            "first_safety_breach": "최초 안전재고 미달일",
+            "shortage_days": "부족 일수",
+            "max_shortage_kg": "최대 부족량 (kg)",
+            "ending_backlog_kg": "종료 미충족 잔량 (kg)",
+            "expiry_loss_kg": "만료 손실 (kg)",
+            "inventory_risk": "재고 위험 분류",
+            "supply_restricted": "공급 제한",
+            "data_status": "자료·가정 상태",
+            "final_protection_status": "전체 보호기간 정책 상태"
+          }
+        },
+        {
+          "id": "inventory54_32",
+          "title": "inventory_risk_by_feed_type_v4",
+          "path": "{inventory_run}/inventory_risk_by_feed_type_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "scenario",
+            "unmet-demand",
+            "shortage",
+            "assumption"
+          ],
+          "columns": [
+            "scenario",
+            "feed_type",
+            "products",
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "filter_support": [],
+          "numeric_columns": [
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "scenario_support": true,
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "feed_type": "assumption",
+            "products": "assumption",
+            "shortage_products": "shortage",
+            "unmet_at_due_kg": "unmet-demand"
+          },
+          "column_labels": {
+            "scenario": "시나리오"
+          }
+        },
+        {
+          "id": "inventory54_33",
+          "title": "inventory_risk_by_feeding_stage_v4",
+          "path": "{inventory_run}/inventory_risk_by_feeding_stage_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "assumption",
+            "feeding-stage",
+            "unmet-demand",
+            "scenario",
+            "shortage"
+          ],
+          "columns": [
+            "scenario",
+            "feeding_stage",
+            "products",
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "filter_support": [],
+          "numeric_columns": [
+            "shortage_products",
+            "unmet_at_due_kg"
+          ],
+          "scenario_support": true,
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "feeding_stage": "feeding-stage",
+            "products": "assumption",
+            "shortage_products": "shortage",
+            "unmet_at_due_kg": "unmet-demand"
+          },
+          "column_labels": {
+            "scenario": "시나리오"
+          }
+        }
+      ],
+      "metrics": {
+        "available_stock_kg": "3063.1",
+        "book_stock_kg": "3063.1",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "0",
+        "overdue_receipts_kg": "0",
+        "safety_breach_products": 1,
+        "shortage_products": 0,
+        "unmet_demand_kg": "0.0",
+        "first_shortage_date": null,
+        "partial_purchase_kg": "257.07718482300834",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "0.0"
+      },
+      "comparison": [
+        {
+          "scenario": "BASE",
+          "label": "정상 입고 · MAX 수요",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "RECEIPT_DELAY_1D",
+          "label": "정상 예정 입고1일 지연",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "NO_FUTURE_RECEIPTS",
+          "label": "향후 입고 미확보",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+          "label": "기한 경과 미입고 다음 날 회수 가정",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+          "label": "기한 경과 미출고 일정 미확정",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "SUM_INDEPENDENT",
+          "label": "신규 예측과 기존 미출고 독립 합산",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "SUM_EMPIRICAL_DELIVERY",
+          "label": "경험적 출고일 전환 후 독립 합산",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        }
+      ],
+      "plot": {
+        "type": "line",
+        "title": "7일 예상 재고 · 정상 입고 · MAX 수요",
+        "x_label": "분석 대상일",
+        "y_label": "kg",
+        "series": [
+          {
+            "key": "physical_stock_kg",
+            "label": "물리 재고"
+          },
+          {
+            "key": "net_stock_kg",
+            "label": "순재고"
+          },
+          {
+            "key": "safety_stock_kg",
+            "label": "안전재고"
+          }
+        ],
+        "points": [
+          {
+            "x": "2026-11-22",
+            "values": {
+              "physical_stock_kg": "3063.1",
+              "net_stock_kg": "3063.1",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-23",
+            "values": {
+              "physical_stock_kg": "2718.0743167112432",
+              "net_stock_kg": "2718.0743167112432",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-24",
+            "values": {
+              "physical_stock_kg": "2233.45034330055",
+              "net_stock_kg": "2233.45034330055",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-25",
+            "values": {
+              "physical_stock_kg": "1600.0805452782338",
+              "net_stock_kg": "1600.0805452782338",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-26",
+            "values": {
+              "physical_stock_kg": "1071.5958025725074",
+              "net_stock_kg": "1071.5958025725074",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-27",
+            "values": {
+              "physical_stock_kg": "322.81281517699165",
+              "net_stock_kg": "322.81281517699165",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-28",
+            "values": {
+              "physical_stock_kg": "322.81281517699165",
+              "net_stock_kg": "322.81281517699165",
+              "safety_stock_kg": "579.89"
+            }
+          }
+        ]
+      },
+      "forecast_link": "/#M07",
+      "new_analysis_executed": false
+    }
+  },
+  {
+    "menu": "M17",
+    "query": "&business_id=1&product_id=1",
+    "view": {
+      "spec": {
+        "menu_id": "M17",
+        "datasets": [
+          "inventory54_18",
+          "inventory54_19",
+          "inventory54_21",
+          "inventory54_22",
+          "inventory54_25",
+          "inventory54_26",
+          "inventory54_34",
+          "inventory54_35"
+        ],
+        "documents": [
+          "inventory54_20"
+        ],
+        "graphs": [
+          "inventory54_23",
+          "inventory54_24",
+          "inventory54_27"
+        ],
+        "checklist_ids": [
+          "A029",
+          "A030"
+        ],
+        "roles": [
+          "purchase_recommendations",
+          "purchase_candidates",
+          "purchase_comparison",
+          "purchase_projection_with_recommendation"
+        ],
+        "purpose": "순수7일 부분 발주 검토량, 공급업체·조달 소요일·검토 시점과 가상 입고 효과를 확인합니다.",
+        "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+        "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+        "term_ids": [
+          "LOT",
+          "FEFO",
+          "expiry",
+          "book-stock",
+          "available-stock",
+          "unavailable-stock",
+          "physical-stock",
+          "net-stock",
+          "safety-stock",
+          "shortage",
+          "unmet-demand",
+          "backlog",
+          "receipts",
+          "pending-shipment",
+          "fulfillment",
+          "projection",
+          "risk",
+          "partial",
+          "supplier",
+          "lead-time",
+          "MOQ",
+          "order-multiple",
+          "order-timing",
+          "protection-period",
+          "review-period",
+          "reference-policy",
+          "supply-status",
+          "counterfactual",
+          "assumption",
+          "scenario",
+          "BASE",
+          "MAX",
+          "SUM",
+          "delay"
+        ]
+      },
+      "metadata": {
+        "run_id": "20261127T160036_1cf964b2",
+        "forecast_base_date": "2026-11-21",
+        "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+        "data_version": "V4",
+        "scope": {
+          "is_partial": false,
+          "scenarios": [
+            "BASE",
+            "RECEIPT_DELAY_1D",
+            "NO_FUTURE_RECEIPTS",
+            "OVERDUE_RECEIPTS_NEXT_DAY",
+            "OVERDUE_SHIPMENTS_UNSCHEDULED",
+            "SUM_INDEPENDENT",
+            "SUM_EMPIRICAL_DELIVERY"
+          ]
+        },
+        "state": "COMPLETED",
+        "analysis_status": "PARTIAL",
+        "elapsed_seconds": "72.968",
+        "forecast_dependency": {
+          "source": "verified_saved_39_1",
+          "source_run_id": "forecast_20261127T150809_457c7484",
+          "prediction_executed": false
+        },
+        "analysis_warnings": [
+          "과거 저장 연구 결과. 현재 입력 변경 여부는 신규 실행 탭에서 확인하세요."
+        ]
+      },
+      "query_scope": {
+        "business_id": "1",
+        "product_id": "1",
+        "scenario": "BASE",
+        "is_partial": true,
+        "product_count": 1
+      },
+      "scenarios": {
+        "BASE": "정상 입고 · MAX 수요",
+        "RECEIPT_DELAY_1D": "정상 예정 입고1일 지연",
+        "NO_FUTURE_RECEIPTS": "향후 입고 미확보",
+        "OVERDUE_RECEIPTS_NEXT_DAY": "기한 경과 미입고 다음 날 회수 가정",
+        "OVERDUE_SHIPMENTS_UNSCHEDULED": "기한 경과 미출고 일정 미확정",
+        "SUM_INDEPENDENT": "신규 예측과 기존 미출고 독립 합산",
+        "SUM_EMPIRICAL_DELIVERY": "경험적 출고일 전환 후 독립 합산"
+      },
+      "tables": [
+        {
+          "id": "inventory54_18",
+          "title": "supplier_products",
+          "path": "data/oracle_v4/supplier_products.csv",
+          "kind": "csv",
+          "data_version": "V4 원자료",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "supply-status",
+            "identifier",
+            "as-of"
+          ],
+          "columns": [
+            "supplier_product_id",
+            "supplier_id",
+            "product_id",
+            "lead_time_days",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ],
+          "filter_support": [
+            "product_id"
+          ],
+          "numeric_columns": [
+            "lead_time_days"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "supplier_product_id": "identifier",
+            "supplier_id": "identifier",
+            "product_id": "identifier",
+            "lead_time_days": "lead-time",
+            "is_active": "supply-status",
+            "created_at": "as-of",
+            "updated_at": "as-of"
+          },
+          "column_labels": {
+            "supplier_id": "공급업체 ID",
+            "lead_time_days": "조달 소요일 (달력일)",
+            "is_active": "활성 여부",
+            "created_at": "등록 시각",
+            "updated_at": "수정 시각"
+          }
+        },
+        {
+          "id": "inventory54_19",
+          "title": "suppliers",
+          "path": "data/oracle_v4/suppliers.csv",
+          "kind": "csv",
+          "data_version": "V4 원자료",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "assumption",
+            "as-of",
+            "supply-status",
+            "identifier",
+            "supplier"
+          ],
+          "columns": [
+            "supplier_id",
+            "business_id",
+            "supplier_name",
+            "contact_number",
+            "address",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ],
+          "filter_support": [
+            "business_id"
+          ],
+          "numeric_columns": [],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "supplier_id": "identifier",
+            "business_id": "identifier",
+            "supplier_name": "supplier",
+            "contact_number": "assumption",
+            "address": "assumption",
+            "is_active": "supply-status",
+            "created_at": "as-of",
+            "updated_at": "as-of"
+          },
+          "column_labels": {
+            "supplier_id": "공급업체 ID",
+            "supplier_name": "공급업체명",
+            "is_active": "활성 여부",
+            "created_at": "등록 시각",
+            "updated_at": "수정 시각"
+          }
+        },
+        {
+          "id": "inventory54_21",
+          "title": "부분 발주 검토량·일정",
+          "path": "{inventory_run}/purchase_recommendation_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "receipts",
+            "partial",
+            "base-date",
+            "review-period",
+            "order-multiple",
+            "identifier",
+            "forecast",
+            "safety-stock",
+            "scenario",
+            "shortage",
+            "order-timing",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "business_id",
+            "product_id",
+            "product_code",
+            "product_name",
+            "forecast_base_date",
+            "safety_stock_kg",
+            "selected_supplier_id",
+            "lead_time_days",
+            "earliest_receipt_date",
+            "target_receipt_date",
+            "safety_order_date",
+            "shortage_last_order_date",
+            "pure_required_7d_kg",
+            "recommended_7d_kg",
+            "final_recommended_qty_kg",
+            "full_protection_calculable",
+            "reference_review_days",
+            "protection_days",
+            "additional_forecast_from",
+            "additional_forecast_to",
+            "order_multiple_status",
+            "execution_context",
+            "status",
+            "urgent",
+            "reference_protection_days",
+            "assumed_receipt_date",
+            "feasible_order_date",
+            "past_order_deadline",
+            "normal_lead_can_prevent_first_shortage"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "safety_stock_kg",
+            "lead_time_days",
+            "pure_required_7d_kg",
+            "recommended_7d_kg",
+            "final_recommended_qty_kg",
+            "reference_review_days",
+            "protection_days",
+            "reference_protection_days"
+          ],
+          "scenario_support": true,
+          "inventory_role": "purchase_recommendations",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_code": "assumption",
+            "product_name": "assumption",
+            "forecast_base_date": "base-date",
+            "safety_stock_kg": "safety-stock",
+            "selected_supplier_id": "identifier",
+            "lead_time_days": "lead-time",
+            "earliest_receipt_date": "receipts",
+            "target_receipt_date": "receipts",
+            "safety_order_date": "safety-stock",
+            "shortage_last_order_date": "shortage",
+            "pure_required_7d_kg": "partial",
+            "recommended_7d_kg": "partial",
+            "final_recommended_qty_kg": "partial",
+            "full_protection_calculable": "protection-period",
+            "reference_review_days": "review-period",
+            "protection_days": "protection-period",
+            "additional_forecast_from": "forecast",
+            "additional_forecast_to": "forecast",
+            "order_multiple_status": "order-multiple",
+            "execution_context": "assumption",
+            "status": "partial",
+            "urgent": "order-timing",
+            "reference_protection_days": "protection-period",
+            "assumed_receipt_date": "receipts",
+            "feasible_order_date": "order-timing",
+            "past_order_deadline": "order-timing",
+            "normal_lead_can_prevent_first_shortage": "shortage"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "selected_supplier_id": "선택 공급업체 ID",
+            "lead_time_days": "조달 소요일 (달력일)",
+            "earliest_receipt_date": "최단 입고 가능일",
+            "target_receipt_date": "목표 입고일",
+            "safety_order_date": "안전재고 기준 발주 검토일",
+            "shortage_last_order_date": "부족 방지 마지막 발주일",
+            "pure_required_7d_kg": "순수7일 필요량 (kg)",
+            "full_protection_calculable": "전체 보호기간 계산 가능",
+            "reference_review_days": "참고 검토주기 (일)",
+            "protection_days": "확정 보호기간 (일)",
+            "order_multiple_status": "발주단위 확정 상태",
+            "execution_context": "의사결정 해석 범위",
+            "urgent": "긴급 검토 여부",
+            "reference_protection_days": "참고 보호기간 (일)",
+            "assumed_receipt_date": "가정 입고일",
+            "feasible_order_date": "가능 발주일",
+            "past_order_deadline": "발주 시점 경과 여부",
+            "normal_lead_can_prevent_first_shortage": "정상 납기로 최초 부족 예방 가능"
+          }
+        },
+        {
+          "id": "inventory54_22",
+          "title": "공급업체 후보·조달 소요일",
+          "path": "{inventory_run}/purchase_supplier_candidates_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "supply-status",
+            "as-of",
+            "receipts",
+            "review-period",
+            "identifier",
+            "MOQ",
+            "order-multiple",
+            "supplier"
+          ],
+          "columns": [
+            "supplier_product_id",
+            "supplier_id",
+            "product_id",
+            "lead_time_days",
+            "is_active_link",
+            "created_at",
+            "updated_at",
+            "business_id_supplier",
+            "supplier_name",
+            "is_active_supplier",
+            "business_id_product",
+            "product_name",
+            "product_code",
+            "is_active",
+            "supply_status",
+            "business_id",
+            "eligible",
+            "reference_multiple_kg",
+            "operational_order_multiple_kg",
+            "minimum_order_kg",
+            "reference_review_days",
+            "operational_review_days",
+            "completed_receipt_details",
+            "mean_actual_lead_days",
+            "late_receipt_details",
+            "calendar_basis"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "lead_time_days",
+            "reference_multiple_kg",
+            "operational_order_multiple_kg",
+            "minimum_order_kg",
+            "reference_review_days",
+            "operational_review_days",
+            "completed_receipt_details",
+            "mean_actual_lead_days",
+            "late_receipt_details"
+          ],
+          "scenario_support": false,
+          "inventory_role": "purchase_candidates",
+          "filter_aliases": {},
+          "column_terms": {
+            "supplier_product_id": "identifier",
+            "supplier_id": "identifier",
+            "product_id": "identifier",
+            "lead_time_days": "lead-time",
+            "is_active_link": "supply-status",
+            "created_at": "as-of",
+            "updated_at": "as-of",
+            "business_id_supplier": "supplier",
+            "supplier_name": "supplier",
+            "is_active_supplier": "supplier",
+            "business_id_product": "assumption",
+            "product_name": "assumption",
+            "product_code": "assumption",
+            "is_active": "supply-status",
+            "supply_status": "supply-status",
+            "business_id": "identifier",
+            "eligible": "supply-status",
+            "reference_multiple_kg": "order-multiple",
+            "operational_order_multiple_kg": "order-multiple",
+            "minimum_order_kg": "MOQ",
+            "reference_review_days": "review-period",
+            "operational_review_days": "review-period",
+            "completed_receipt_details": "receipts",
+            "mean_actual_lead_days": "lead-time",
+            "late_receipt_details": "receipts",
+            "calendar_basis": "assumption"
+          },
+          "column_labels": {
+            "supplier_id": "공급업체 ID",
+            "lead_time_days": "조달 소요일 (달력일)",
+            "is_active_link": "공급 관계 활성 여부",
+            "created_at": "등록 시각",
+            "updated_at": "수정 시각",
+            "supplier_name": "공급업체명",
+            "is_active_supplier": "공급업체 활성 여부",
+            "is_active": "활성 여부",
+            "supply_status": "공급 상태",
+            "eligible": "공급 후보 적합 여부",
+            "reference_multiple_kg": "과거 참고 발주배수 (kg)",
+            "operational_order_multiple_kg": "운영 발주배수 · 미확정",
+            "minimum_order_kg": "최소 발주량 · 미확정",
+            "reference_review_days": "참고 검토주기 (일)",
+            "operational_review_days": "운영 검토주기 · 미확정",
+            "completed_receipt_details": "완료 입고 상세 수",
+            "mean_actual_lead_days": "관측 평균 납품일수",
+            "late_receipt_details": "지연 입고 상세 수",
+            "calendar_basis": "날짜 계산 가정"
+          }
+        },
+        {
+          "id": "inventory54_25",
+          "title": "권장 전후 가정 비교",
+          "path": "{inventory_run}/purchase_recommendation_effect_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "supply-status",
+            "net-stock",
+            "available-stock",
+            "feeding-stage",
+            "physical-stock",
+            "identifier",
+            "forecast",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario",
+            "shortage",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "business_id_before",
+            "product_id",
+            "product_code_before",
+            "product_name_before",
+            "feed_type_before",
+            "feeding_stage_before",
+            "current_available_kg_before",
+            "safety_stock_kg_before",
+            "total_forecast_orders_kg_before",
+            "total_planned_demand_kg_before",
+            "scheduled_receipts_kg_before",
+            "min_net_stock_kg_before",
+            "ending_net_stock_kg_before",
+            "ending_physical_kg_before",
+            "first_safety_breach_before",
+            "first_shortage_date_before",
+            "shortage_days_before",
+            "max_shortage_kg_before",
+            "unmet_at_due_kg_before",
+            "ending_backlog_kg_before",
+            "expiry_loss_kg_before",
+            "inventory_risk_before",
+            "supply_restricted_before",
+            "data_status_before",
+            "final_protection_status_before",
+            "business_id_after",
+            "product_code_after",
+            "product_name_after",
+            "feed_type_after",
+            "feeding_stage_after",
+            "current_available_kg_after",
+            "safety_stock_kg_after",
+            "total_forecast_orders_kg_after",
+            "total_planned_demand_kg_after",
+            "scheduled_receipts_kg_after",
+            "min_net_stock_kg_after",
+            "ending_net_stock_kg_after",
+            "ending_physical_kg_after",
+            "first_safety_breach_after",
+            "first_shortage_date_after",
+            "shortage_days_after",
+            "max_shortage_kg_after",
+            "unmet_at_due_kg_after",
+            "ending_backlog_kg_after",
+            "expiry_loss_kg_after",
+            "inventory_risk_after",
+            "supply_restricted_after",
+            "data_status_after",
+            "final_protection_status_after"
+          ],
+          "filter_support": [
+            "product_id",
+            "business_id"
+          ],
+          "numeric_columns": [],
+          "scenario_support": true,
+          "inventory_role": "purchase_comparison",
+          "filter_aliases": {
+            "business_id": "business_id_before"
+          },
+          "column_terms": {
+            "scenario": "scenario",
+            "business_id_before": "identifier",
+            "product_id": "identifier",
+            "product_code_before": "assumption",
+            "product_name_before": "assumption",
+            "feed_type_before": "assumption",
+            "feeding_stage_before": "feeding-stage",
+            "current_available_kg_before": "available-stock",
+            "safety_stock_kg_before": "safety-stock",
+            "total_forecast_orders_kg_before": "forecast",
+            "total_planned_demand_kg_before": "MAX",
+            "scheduled_receipts_kg_before": "receipts",
+            "min_net_stock_kg_before": "net-stock",
+            "ending_net_stock_kg_before": "net-stock",
+            "ending_physical_kg_before": "physical-stock",
+            "first_safety_breach_before": "safety-stock",
+            "first_shortage_date_before": "shortage",
+            "shortage_days_before": "shortage",
+            "max_shortage_kg_before": "shortage",
+            "unmet_at_due_kg_before": "unmet-demand",
+            "ending_backlog_kg_before": "backlog",
+            "expiry_loss_kg_before": "expiry",
+            "inventory_risk_before": "assumption",
+            "supply_restricted_before": "supply-status",
+            "data_status_before": "assumption",
+            "final_protection_status_before": "protection-period",
+            "business_id_after": "identifier",
+            "product_code_after": "assumption",
+            "product_name_after": "assumption",
+            "feed_type_after": "assumption",
+            "feeding_stage_after": "feeding-stage",
+            "current_available_kg_after": "available-stock",
+            "safety_stock_kg_after": "safety-stock",
+            "total_forecast_orders_kg_after": "forecast",
+            "total_planned_demand_kg_after": "MAX",
+            "scheduled_receipts_kg_after": "receipts",
+            "min_net_stock_kg_after": "net-stock",
+            "ending_net_stock_kg_after": "net-stock",
+            "ending_physical_kg_after": "physical-stock",
+            "first_safety_breach_after": "safety-stock",
+            "first_shortage_date_after": "shortage",
+            "shortage_days_after": "shortage",
+            "max_shortage_kg_after": "shortage",
+            "unmet_at_due_kg_after": "unmet-demand",
+            "ending_backlog_kg_after": "backlog",
+            "expiry_loss_kg_after": "expiry",
+            "inventory_risk_after": "assumption",
+            "supply_restricted_after": "supply-status",
+            "data_status_after": "assumption",
+            "final_protection_status_after": "protection-period"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "current_available_kg_before": "현재 가용 재고 (kg) · 반영 전",
+            "total_forecast_orders_kg_before": "7일 예측 수요 (kg) · 반영 전",
+            "total_planned_demand_kg_before": "7일 정책 수요 (kg) · 반영 전",
+            "scheduled_receipts_kg_before": "7일 정상 예정 입고 (kg) · 반영 전",
+            "min_net_stock_kg_before": "기간 내 최소 순재고 (kg) · 반영 전",
+            "ending_net_stock_kg_before": "종료 순재고 (kg) · 반영 전",
+            "ending_physical_kg_before": "종료 물리 재고 (kg) · 반영 전",
+            "first_safety_breach_before": "최초 안전재고 미달일 · 반영 전",
+            "shortage_days_before": "부족 일수 · 반영 전",
+            "max_shortage_kg_before": "최대 부족량 (kg) · 반영 전",
+            "ending_backlog_kg_before": "종료 미충족 잔량 (kg) · 반영 전",
+            "expiry_loss_kg_before": "만료 손실 (kg) · 반영 전",
+            "inventory_risk_before": "재고 위험 분류 · 반영 전",
+            "supply_restricted_before": "공급 제한 · 반영 전",
+            "data_status_before": "자료·가정 상태 · 반영 전",
+            "final_protection_status_before": "전체 보호기간 정책 상태 · 반영 전",
+            "current_available_kg_after": "현재 가용 재고 (kg) · 반영 후",
+            "total_forecast_orders_kg_after": "7일 예측 수요 (kg) · 반영 후",
+            "total_planned_demand_kg_after": "7일 정책 수요 (kg) · 반영 후",
+            "scheduled_receipts_kg_after": "7일 정상 예정 입고 (kg) · 반영 후",
+            "min_net_stock_kg_after": "기간 내 최소 순재고 (kg) · 반영 후",
+            "ending_net_stock_kg_after": "종료 순재고 (kg) · 반영 후",
+            "ending_physical_kg_after": "종료 물리 재고 (kg) · 반영 후",
+            "first_safety_breach_after": "최초 안전재고 미달일 · 반영 후",
+            "shortage_days_after": "부족 일수 · 반영 후",
+            "max_shortage_kg_after": "최대 부족량 (kg) · 반영 후",
+            "ending_backlog_kg_after": "종료 미충족 잔량 (kg) · 반영 후",
+            "expiry_loss_kg_after": "만료 손실 (kg) · 반영 후",
+            "inventory_risk_after": "재고 위험 분류 · 반영 후",
+            "supply_restricted_after": "공급 제한 · 반영 후",
+            "data_status_after": "자료·가정 상태 · 반영 후",
+            "final_protection_status_after": "전체 보호기간 정책 상태 · 반영 후"
+          }
+        },
+        {
+          "id": "inventory54_26",
+          "title": "가상 권장 입고 반영 재고",
+          "path": "{inventory_run}/purchase_recommendation_projection_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "partial",
+            "net-stock",
+            "base-date",
+            "physical-stock",
+            "fulfillment",
+            "feeding-stage",
+            "pending-shipment",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario"
+          ],
+          "columns": [
+            "analysis_date",
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "below_safety",
+            "business_id",
+            "product_id",
+            "product_name",
+            "product_code",
+            "feed_type",
+            "feeding_stage",
+            "forecast_base_date",
+            "model_version",
+            "scenario",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg",
+            "recommendation_assumption"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "purchase_projection_with_recommendation",
+          "filter_aliases": {},
+          "column_terms": {
+            "analysis_date": "base-date",
+            "previous_physical_kg": "physical-stock",
+            "previous_backlog_kg": "backlog",
+            "previous_net_kg": "net-stock",
+            "incoming_kg": "receipts",
+            "recommended_incoming_kg": "partial",
+            "expired_remaining_kg": "expiry",
+            "planned_demand_kg": "MAX",
+            "fulfilled_kg": "fulfillment",
+            "new_unmet_kg": "unmet-demand",
+            "carry_unmet_kg": "unmet-demand",
+            "physical_stock_kg": "physical-stock",
+            "net_stock_kg": "net-stock",
+            "safety_stock_kg": "safety-stock",
+            "below_safety": "safety-stock",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_name": "assumption",
+            "product_code": "assumption",
+            "feed_type": "assumption",
+            "feeding_stage": "feeding-stage",
+            "forecast_base_date": "base-date",
+            "model_version": "assumption",
+            "scenario": "scenario",
+            "forecast_planned_kg": "MAX",
+            "confirmed_pending_kg": "pending-shipment",
+            "scheduled_receipt_kg": "receipts",
+            "delayed_receipt_assumed_kg": "receipts",
+            "future_order_kg": "assumption",
+            "recommendation_assumption": "partial"
+          },
+          "column_labels": {
+            "analysis_date": "분석 대상일",
+            "previous_physical_kg": "전일 물리 재고 (kg)",
+            "previous_backlog_kg": "전일 미충족 잔량 (kg)",
+            "previous_net_kg": "전일 순재고 (kg)",
+            "incoming_kg": "반영 입고량 (kg)",
+            "recommended_incoming_kg": "가상 권장 입고량 (kg)",
+            "expired_remaining_kg": "만료 제외 잔량 (kg)",
+            "planned_demand_kg": "정책상 계획 수요 (kg)",
+            "fulfilled_kg": "충족 수요 (kg)",
+            "new_unmet_kg": "당일 신규 미충족 (kg)",
+            "carry_unmet_kg": "이월 미충족 (kg)",
+            "physical_stock_kg": "물리 재고 (kg)",
+            "net_stock_kg": "순재고 (kg)",
+            "below_safety": "안전재고 미달",
+            "scenario": "시나리오",
+            "forecast_planned_kg": "예측 수요 (kg)",
+            "confirmed_pending_kg": "기존 확정 미출고 (kg)",
+            "scheduled_receipt_kg": "정상 예정 입고 (kg)",
+            "delayed_receipt_assumed_kg": "지연 입고 가정량 (kg)",
+            "future_order_kg": "향후 주문 수요 (kg)"
+          },
+          "date_column": "analysis_date"
+        },
+        {
+          "id": "inventory54_34",
+          "title": "order_delivery_lead_analysis_v4",
+          "path": "{inventory_run}/order_delivery_lead_analysis_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "identifier"
+          ],
+          "columns": [
+            "business_id",
+            "farm_id",
+            "count",
+            "mean",
+            "median",
+            "min",
+            "max",
+            "empirical_lead_days",
+            "master_lead_days",
+            "master_default_applied"
+          ],
+          "filter_support": [
+            "business_id",
+            "farm_id"
+          ],
+          "numeric_columns": [
+            "empirical_lead_days",
+            "master_lead_days"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "business_id": "identifier",
+            "farm_id": "identifier",
+            "count": "assumption",
+            "mean": "assumption",
+            "median": "assumption",
+            "min": "assumption",
+            "max": "assumption",
+            "empirical_lead_days": "lead-time",
+            "master_lead_days": "lead-time",
+            "master_default_applied": "assumption"
+          },
+          "column_labels": {}
+        },
+        {
+          "id": "inventory54_35",
+          "title": "purchase_recommendation_additional_validation_v4",
+          "path": "{inventory_run}/purchase_recommendation_additional_validation_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "receipts",
+            "partial",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "scenario",
+            "protection-period"
+          ],
+          "columns": [
+            "scenario",
+            "product_id",
+            "recommended_7d_kg",
+            "assumed_receipt_date",
+            "unmet_before_arrival_kg",
+            "ending_excess_above_safety_kg",
+            "final_protection_confirmed"
+          ],
+          "filter_support": [
+            "product_id"
+          ],
+          "numeric_columns": [
+            "recommended_7d_kg",
+            "unmet_before_arrival_kg",
+            "ending_excess_above_safety_kg"
+          ],
+          "scenario_support": true,
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "product_id": "identifier",
+            "recommended_7d_kg": "partial",
+            "assumed_receipt_date": "receipts",
+            "unmet_before_arrival_kg": "unmet-demand",
+            "ending_excess_above_safety_kg": "safety-stock",
+            "final_protection_confirmed": "protection-period"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "assumed_receipt_date": "가정 입고일"
+          }
+        }
+      ],
+      "metrics": {
+        "available_stock_kg": "3063.1",
+        "book_stock_kg": "3063.1",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "0",
+        "overdue_receipts_kg": "0",
+        "safety_breach_products": 1,
+        "shortage_products": 0,
+        "unmet_demand_kg": "0.0",
+        "first_shortage_date": null,
+        "partial_purchase_kg": "257.07718482300834",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "0.0"
+      },
+      "comparison": [
+        {
+          "scenario": "BASE",
+          "label": "정상 입고 · MAX 수요",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "RECEIPT_DELAY_1D",
+          "label": "정상 예정 입고1일 지연",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "NO_FUTURE_RECEIPTS",
+          "label": "향후 입고 미확보",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+          "label": "기한 경과 미입고 다음 날 회수 가정",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+          "label": "기한 경과 미출고 일정 미확정",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "SUM_INDEPENDENT",
+          "label": "신규 예측과 기존 미출고 독립 합산",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "SUM_EMPIRICAL_DELIVERY",
+          "label": "경험적 출고일 전환 후 독립 합산",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        }
+      ],
+      "plot": {
+        "type": "line",
+        "title": "7일 예상 재고 · 정상 입고 · MAX 수요",
+        "x_label": "분석 대상일",
+        "y_label": "kg",
+        "series": [
+          {
+            "key": "physical_stock_kg",
+            "label": "물리 재고"
+          },
+          {
+            "key": "net_stock_kg",
+            "label": "순재고"
+          },
+          {
+            "key": "safety_stock_kg",
+            "label": "안전재고"
+          }
+        ],
+        "points": [
+          {
+            "x": "2026-11-22",
+            "values": {
+              "physical_stock_kg": "3063.1",
+              "net_stock_kg": "3063.1",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-23",
+            "values": {
+              "physical_stock_kg": "2718.0743167112432",
+              "net_stock_kg": "2718.0743167112432",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-24",
+            "values": {
+              "physical_stock_kg": "2233.45034330055",
+              "net_stock_kg": "2233.45034330055",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-25",
+            "values": {
+              "physical_stock_kg": "1600.0805452782338",
+              "net_stock_kg": "1600.0805452782338",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-26",
+            "values": {
+              "physical_stock_kg": "1071.5958025725074",
+              "net_stock_kg": "1071.5958025725074",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-27",
+            "values": {
+              "physical_stock_kg": "322.81281517699165",
+              "net_stock_kg": "322.81281517699165",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-28",
+            "values": {
+              "physical_stock_kg": "322.81281517699165",
+              "net_stock_kg": "322.81281517699165",
+              "safety_stock_kg": "579.89"
+            }
+          }
+        ]
+      },
+      "forecast_link": "/#M07",
+      "new_analysis_executed": false
+    }
+  },
+  {
+    "menu": "M18",
+    "query": "&business_id=1&product_id=1&scenario=NO_FUTURE_RECEIPTS",
+    "view": {
+      "spec": {
+        "menu_id": "M18",
+        "datasets": [
+          "inventory54_08",
+          "inventory54_28",
+          "inventory54_36",
+          "inventory54_37"
+        ],
+        "documents": [
+          "inventory54_38",
+          "inventory54_39"
+        ],
+        "graphs": [
+          "inventory54_29"
+        ],
+        "checklist_ids": [
+          "A031"
+        ],
+        "roles": [
+          "risk_scenarios",
+          "inventory_daily",
+          "risk_product"
+        ],
+        "purpose": "동일 예측·자료·기준일에서 정상 입고와 입고 미확보 등7개 가정의 차이를 비교합니다.",
+        "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+        "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+        "term_ids": [
+          "LOT",
+          "FEFO",
+          "expiry",
+          "book-stock",
+          "available-stock",
+          "unavailable-stock",
+          "physical-stock",
+          "net-stock",
+          "safety-stock",
+          "shortage",
+          "unmet-demand",
+          "backlog",
+          "receipts",
+          "pending-shipment",
+          "fulfillment",
+          "projection",
+          "risk",
+          "partial",
+          "supplier",
+          "lead-time",
+          "MOQ",
+          "order-multiple",
+          "order-timing",
+          "protection-period",
+          "review-period",
+          "reference-policy",
+          "supply-status",
+          "counterfactual",
+          "assumption",
+          "scenario",
+          "BASE",
+          "MAX",
+          "SUM",
+          "delay"
+        ]
+      },
+      "metadata": {
+        "run_id": "20261127T160036_1cf964b2",
+        "forecast_base_date": "2026-11-21",
+        "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+        "data_version": "V4",
+        "scope": {
+          "is_partial": false,
+          "scenarios": [
+            "BASE",
+            "RECEIPT_DELAY_1D",
+            "NO_FUTURE_RECEIPTS",
+            "OVERDUE_RECEIPTS_NEXT_DAY",
+            "OVERDUE_SHIPMENTS_UNSCHEDULED",
+            "SUM_INDEPENDENT",
+            "SUM_EMPIRICAL_DELIVERY"
+          ]
+        },
+        "state": "COMPLETED",
+        "analysis_status": "PARTIAL",
+        "elapsed_seconds": "72.968",
+        "forecast_dependency": {
+          "source": "verified_saved_39_1",
+          "source_run_id": "forecast_20261127T150809_457c7484",
+          "prediction_executed": false
+        },
+        "analysis_warnings": [
+          "과거 저장 연구 결과. 현재 입력 변경 여부는 신규 실행 탭에서 확인하세요."
+        ]
+      },
+      "query_scope": {
+        "business_id": "1",
+        "product_id": "1",
+        "scenario": "NO_FUTURE_RECEIPTS",
+        "is_partial": true,
+        "product_count": 1
+      },
+      "scenarios": {
+        "BASE": "정상 입고 · MAX 수요",
+        "RECEIPT_DELAY_1D": "정상 예정 입고1일 지연",
+        "NO_FUTURE_RECEIPTS": "향후 입고 미확보",
+        "OVERDUE_RECEIPTS_NEXT_DAY": "기한 경과 미입고 다음 날 회수 가정",
+        "OVERDUE_SHIPMENTS_UNSCHEDULED": "기한 경과 미출고 일정 미확정",
+        "SUM_INDEPENDENT": "신규 예측과 기존 미출고 독립 합산",
+        "SUM_EMPIRICAL_DELIVERY": "경험적 출고일 전환 후 독립 합산"
+      },
+      "tables": [
+        {
+          "id": "inventory54_08",
+          "title": "시나리오별7일 예상 재고",
+          "path": "{inventory_run}/inventory_all_scenario_projection_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "assumption",
+            "backlog",
+            "receipts",
+            "partial",
+            "net-stock",
+            "base-date",
+            "physical-stock",
+            "fulfillment",
+            "feeding-stage",
+            "pending-shipment",
+            "identifier",
+            "unmet-demand",
+            "safety-stock",
+            "MAX",
+            "scenario"
+          ],
+          "columns": [
+            "analysis_date",
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "below_safety",
+            "business_id",
+            "product_id",
+            "product_name",
+            "product_code",
+            "feed_type",
+            "feeding_stage",
+            "forecast_base_date",
+            "model_version",
+            "scenario",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "previous_physical_kg",
+            "previous_backlog_kg",
+            "previous_net_kg",
+            "incoming_kg",
+            "recommended_incoming_kg",
+            "expired_remaining_kg",
+            "planned_demand_kg",
+            "fulfilled_kg",
+            "new_unmet_kg",
+            "carry_unmet_kg",
+            "physical_stock_kg",
+            "net_stock_kg",
+            "safety_stock_kg",
+            "forecast_planned_kg",
+            "confirmed_pending_kg",
+            "scheduled_receipt_kg",
+            "delayed_receipt_assumed_kg",
+            "future_order_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "inventory_daily",
+          "filter_aliases": {},
+          "column_terms": {
+            "analysis_date": "base-date",
+            "previous_physical_kg": "physical-stock",
+            "previous_backlog_kg": "backlog",
+            "previous_net_kg": "net-stock",
+            "incoming_kg": "receipts",
+            "recommended_incoming_kg": "partial",
+            "expired_remaining_kg": "expiry",
+            "planned_demand_kg": "MAX",
+            "fulfilled_kg": "fulfillment",
+            "new_unmet_kg": "unmet-demand",
+            "carry_unmet_kg": "unmet-demand",
+            "physical_stock_kg": "physical-stock",
+            "net_stock_kg": "net-stock",
+            "safety_stock_kg": "safety-stock",
+            "below_safety": "safety-stock",
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "product_name": "assumption",
+            "product_code": "assumption",
+            "feed_type": "assumption",
+            "feeding_stage": "feeding-stage",
+            "forecast_base_date": "base-date",
+            "model_version": "assumption",
+            "scenario": "scenario",
+            "forecast_planned_kg": "MAX",
+            "confirmed_pending_kg": "pending-shipment",
+            "scheduled_receipt_kg": "receipts",
+            "delayed_receipt_assumed_kg": "receipts",
+            "future_order_kg": "assumption"
+          },
+          "column_labels": {
+            "analysis_date": "분석 대상일",
+            "previous_physical_kg": "전일 물리 재고 (kg)",
+            "previous_backlog_kg": "전일 미충족 잔량 (kg)",
+            "previous_net_kg": "전일 순재고 (kg)",
+            "incoming_kg": "반영 입고량 (kg)",
+            "recommended_incoming_kg": "가상 권장 입고량 (kg)",
+            "expired_remaining_kg": "만료 제외 잔량 (kg)",
+            "planned_demand_kg": "정책상 계획 수요 (kg)",
+            "fulfilled_kg": "충족 수요 (kg)",
+            "new_unmet_kg": "당일 신규 미충족 (kg)",
+            "carry_unmet_kg": "이월 미충족 (kg)",
+            "physical_stock_kg": "물리 재고 (kg)",
+            "net_stock_kg": "순재고 (kg)",
+            "below_safety": "안전재고 미달",
+            "scenario": "시나리오",
+            "forecast_planned_kg": "예측 수요 (kg)",
+            "confirmed_pending_kg": "기존 확정 미출고 (kg)",
+            "scheduled_receipt_kg": "정상 예정 입고 (kg)",
+            "delayed_receipt_assumed_kg": "지연 입고 가정량 (kg)",
+            "future_order_kg": "향후 주문 수요 (kg)"
+          },
+          "date_column": "analysis_date"
+        },
+        {
+          "id": "inventory54_28",
+          "title": "시나리오 비교",
+          "path": "{inventory_run}/inventory_scenario_comparison_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "expiry",
+            "backlog",
+            "unmet-demand",
+            "safety-stock",
+            "scenario",
+            "shortage"
+          ],
+          "columns": [
+            "scenario",
+            "shortage_products",
+            "safety_breach_products",
+            "first_shortage_date",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg"
+          ],
+          "filter_support": [],
+          "numeric_columns": [
+            "shortage_products",
+            "safety_breach_products",
+            "unmet_at_due_kg",
+            "ending_backlog_kg",
+            "expiry_loss_kg"
+          ],
+          "scenario_support": true,
+          "inventory_role": "risk_scenarios",
+          "filter_aliases": {},
+          "column_terms": {
+            "scenario": "scenario",
+            "shortage_products": "shortage",
+            "safety_breach_products": "safety-stock",
+            "first_shortage_date": "shortage",
+            "unmet_at_due_kg": "unmet-demand",
+            "ending_backlog_kg": "backlog",
+            "expiry_loss_kg": "expiry"
+          },
+          "column_labels": {
+            "scenario": "시나리오",
+            "ending_backlog_kg": "종료 미충족 잔량 (kg)",
+            "expiry_loss_kg": "만료 손실 (kg)"
+          }
+        },
+        {
+          "id": "inventory54_36",
+          "title": "forecast_shipping_date_conversion_v4",
+          "path": "{inventory_run}/forecast_shipping_date_conversion_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "lead-time",
+            "assumption",
+            "base-date",
+            "feeding-stage",
+            "identifier",
+            "order-timing"
+          ],
+          "columns": [
+            "business_id",
+            "farm_id",
+            "product_id",
+            "product_code",
+            "product_name",
+            "feeding_stage",
+            "forecast_base_date",
+            "forecast_date",
+            "horizon_day",
+            "last_order_date",
+            "mean_order_interval_days",
+            "recent_5_mean_order_kg",
+            "recent_7_mean_consumption_kg",
+            "recent_30_mean_consumption_kg",
+            "order_probability",
+            "predicted_order_occurs",
+            "conditional_quantity_kg",
+            "predicted_kg",
+            "model",
+            "model_version",
+            "model_training_to",
+            "is_confirmed_order",
+            "empirical_lead_days",
+            "analysis_date",
+            "outside_horizon"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id",
+            "farm_id"
+          ],
+          "numeric_columns": [
+            "mean_order_interval_days",
+            "recent_5_mean_order_kg",
+            "recent_7_mean_consumption_kg",
+            "recent_30_mean_consumption_kg",
+            "conditional_quantity_kg",
+            "predicted_kg",
+            "empirical_lead_days"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "business_id": "identifier",
+            "farm_id": "identifier",
+            "product_id": "identifier",
+            "product_code": "assumption",
+            "product_name": "assumption",
+            "feeding_stage": "feeding-stage",
+            "forecast_base_date": "base-date",
+            "forecast_date": "base-date",
+            "horizon_day": "assumption",
+            "last_order_date": "order-timing",
+            "mean_order_interval_days": "assumption",
+            "recent_5_mean_order_kg": "assumption",
+            "recent_7_mean_consumption_kg": "assumption",
+            "recent_30_mean_consumption_kg": "assumption",
+            "order_probability": "assumption",
+            "predicted_order_occurs": "assumption",
+            "conditional_quantity_kg": "assumption",
+            "predicted_kg": "assumption",
+            "model": "assumption",
+            "model_version": "assumption",
+            "model_training_to": "assumption",
+            "is_confirmed_order": "assumption",
+            "empirical_lead_days": "lead-time",
+            "analysis_date": "base-date",
+            "outside_horizon": "assumption"
+          },
+          "column_labels": {
+            "analysis_date": "분석 대상일"
+          },
+          "date_column": "analysis_date"
+        },
+        {
+          "id": "inventory54_37",
+          "title": "shipment_history_analysis_v4",
+          "path": "{inventory_run}/shipment_history_analysis_v4.csv",
+          "kind": "csv",
+          "data_version": "V4 · 40단계 저장",
+          "inventory54": true,
+          "unit": "kg",
+          "term_ids": [
+            "assumption",
+            "identifier"
+          ],
+          "columns": [
+            "business_id",
+            "product_id",
+            "detail_rows",
+            "mean_order_to_shipment_days",
+            "max_order_to_shipment_days",
+            "late_details",
+            "note"
+          ],
+          "filter_support": [
+            "business_id",
+            "product_id"
+          ],
+          "numeric_columns": [
+            "mean_order_to_shipment_days",
+            "max_order_to_shipment_days",
+            "late_details"
+          ],
+          "scenario_support": false,
+          "filter_aliases": {},
+          "column_terms": {
+            "business_id": "identifier",
+            "product_id": "identifier",
+            "detail_rows": "assumption",
+            "mean_order_to_shipment_days": "assumption",
+            "max_order_to_shipment_days": "assumption",
+            "late_details": "assumption",
+            "note": "assumption"
+          },
+          "column_labels": {}
+        }
+      ],
+      "metrics": {
+        "available_stock_kg": "3063.1",
+        "book_stock_kg": "3063.1",
+        "unavailable_stock_kg": "0.0",
+        "scheduled_receipts_kg": "0",
+        "overdue_receipts_kg": "0",
+        "safety_breach_products": 1,
+        "shortage_products": 0,
+        "unmet_demand_kg": "0.0",
+        "first_shortage_date": null,
+        "partial_purchase_kg": "257.07718482300834",
+        "final_recommended_qty_kg": null,
+        "scenario_incoming_kg": "0.0"
+      },
+      "comparison": [
+        {
+          "scenario": "BASE",
+          "label": "정상 입고 · MAX 수요",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "RECEIPT_DELAY_1D",
+          "label": "정상 예정 입고1일 지연",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "NO_FUTURE_RECEIPTS",
+          "label": "향후 입고 미확보",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "OVERDUE_RECEIPTS_NEXT_DAY",
+          "label": "기한 경과 미입고 다음 날 회수 가정",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "OVERDUE_SHIPMENTS_UNSCHEDULED",
+          "label": "기한 경과 미출고 일정 미확정",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "SUM_INDEPENDENT",
+          "label": "신규 예측과 기존 미출고 독립 합산",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        },
+        {
+          "scenario": "SUM_EMPIRICAL_DELIVERY",
+          "label": "경험적 출고일 전환 후 독립 합산",
+          "unmet_demand_kg": "0.0",
+          "shortage_products": 0,
+          "first_shortage_date": null
+        }
+      ],
+      "plot": {
+        "type": "line",
+        "title": "7일 예상 재고 · 향후 입고 미확보",
+        "x_label": "분석 대상일",
+        "y_label": "kg",
+        "series": [
+          {
+            "key": "physical_stock_kg",
+            "label": "물리 재고"
+          },
+          {
+            "key": "net_stock_kg",
+            "label": "순재고"
+          },
+          {
+            "key": "safety_stock_kg",
+            "label": "안전재고"
+          }
+        ],
+        "points": [
+          {
+            "x": "2026-11-22",
+            "values": {
+              "physical_stock_kg": "3063.1",
+              "net_stock_kg": "3063.1",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-23",
+            "values": {
+              "physical_stock_kg": "2718.0743167112432",
+              "net_stock_kg": "2718.0743167112432",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-24",
+            "values": {
+              "physical_stock_kg": "2233.45034330055",
+              "net_stock_kg": "2233.45034330055",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-25",
+            "values": {
+              "physical_stock_kg": "1600.0805452782338",
+              "net_stock_kg": "1600.0805452782338",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-26",
+            "values": {
+              "physical_stock_kg": "1071.5958025725074",
+              "net_stock_kg": "1071.5958025725074",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-27",
+            "values": {
+              "physical_stock_kg": "322.81281517699165",
+              "net_stock_kg": "322.81281517699165",
+              "safety_stock_kg": "579.89"
+            }
+          },
+          {
+            "x": "2026-11-28",
+            "values": {
+              "physical_stock_kg": "322.81281517699165",
+              "net_stock_kg": "322.81281517699165",
+              "safety_stock_kg": "579.89"
+            }
+          }
+        ]
+      },
+      "forecast_link": "/#M07",
+      "new_analysis_executed": false
+    }
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "server": "http://127.0.0.1:8167",
+  "cases": {
+    "M01": {
+      "past": "2021-12-20..2022-01-05",
+      "past_rows": 2,
+      "future": "2026-11-22..2026-11-28",
+      "unchanged_forecast_kg": "282379.0894902978267"
+    },
+    "M02": {
+      "V2": [
+        "B001",
+        "P001",
+        "F001"
+      ],
+      "V2_period": "2018-01-01..2018-01-09",
+      "V3_products": 9,
+      "V3_business_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "V4_restore_products": 27,
+      "V2_V3_import_to_V4_blocked": true
+    },
+    "M03": {
+      "partial_month_observed_days": [
+        12,
+        5
+      ],
+      "partial_month_kg": [
+        "4371.46",
+        "722.31"
+      ],
+      "unapplied_product_draft": "2",
+      "sort_and_csv_applied_product": "1"
+    },
+    "M04": {
+      "days": 7,
+      "total_kg": "2225.88",
+      "cv_percent_display": "115.41",
+      "graph_unit": "%"
+    },
+    "M05": {
+      "paired_days": 7,
+      "pearson_r": "0.8985135435664033",
+      "date_filter_enabled": true,
+      "same_csv_dates": true
+    },
+    "M06": {
+      "period_days": 21,
+      "order_events": 3,
+      "interval_mean_days": 9,
+      "consumption_days": 21,
+      "consumption_total_kg": "564.63",
+      "consumption_plot_kind_consistent": true,
+      "one_day_null_interval_preserved": true,
+      "one_day_ready_state_fix": "verified by new isolated JS regression after browser observation"
+    },
+    "M09": {
+      "model": "RF-A",
+      "business_id": "1",
+      "product_id": "1",
+      "features": 17,
+      "graph_expansion": true,
+      "matching_csv_scope": true
+    }
+  },
+  "console_errors_warns_final": 0,
+  "server_stopped": true,
+  "analysis_training_submit_guarded": true,
+  "not_verified": [
+    "different computer",
+    "all physical mobile devices",
+    "every possible filter combination"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "business_filter_csv_exact": true,
+  "business_2_rf_c_rmse": "124.91919692888908",
+  "hard_rf_b_mae_ci": [
+    {
+      "new_model": "TWO_STAGE_RF_HARD",
+      "reference_model": "RF-B",
+      "metric": "MAE",
+      "scope": "product_macro_equal_weight",
+      "difference_new_minus_reference": "-0.21893006405575705",
+      "CI95_low": "-0.4679248506028295",
+      "CI95_high": "0.021341289545579196",
+      "includes_zero": "True",
+      "reused_existing": "True",
+      "resamples": "1000",
+      "block_origins": "7",
+      "seed": "42",
+      "paired_same_origins_products": "True",
+      "source": "additional_models_paired_block_bootstrap_v4.csv"
+    }
+  ],
+  "rf_original_importance": [
+    {
+      "feature": "day_of_week",
+      "mean_percent": 23.68507610127291
+    },
+    {
+      "feature": "horizon_day",
+      "mean_percent": 16.988727024391327
+    },
+    {
+      "feature": "lag_14",
+      "mean_percent": 8.252617653187382
+    },
+    {
+      "feature": "lag_30",
+      "mean_percent": 7.654684698598252
+    },
+    {
+      "feature": "lag_3",
+      "mean_percent": 6.944920527517841
+    },
+    {
+      "feature": "lag_7",
+      "mean_percent": 6.292334759151292
+    },
+    {
+      "feature": "ma7",
+      "mean_percent": 6.176566646191009
+    },
+    {
+      "feature": "lag_1",
+      "mean_percent": 6.048053343562909
+    },
+    {
+      "feature": "std7",
+      "mean_percent": 5.868147487595384
+    },
+    {
+      "feature": "std30",
+      "mean_percent": 4.603529268269025
+    },
+    {
+      "feature": "ma14",
+      "mean_percent": 4.275492056186663
+    },
+    {
+      "feature": "ma30",
+      "mean_percent": 3.2098504340760106
+    }
+  ],
+  "browser": {
+    "M08_default_rows": 16,
+    "model_options_including_all": 17,
+    "HARD_micro_RMSE": "134.877414",
+    "RF_C_importance_summary_rows": 26,
+    "importance_dynamic_plot_unavailable": true,
+    "original_rf_importance_png_loaded": true,
+    "console_errors": 0
+  }
+}

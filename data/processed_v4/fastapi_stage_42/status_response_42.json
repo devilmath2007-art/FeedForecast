@@ -1,0 +1,32 @@
+{
+  "status": "OK",
+  "operation": "service_status",
+  "run_id": "96e8329365634fa4baa7a6f49538f051",
+  "data": {
+    "ready": true,
+    "data_available": true,
+    "model_available": true,
+    "data_type": "SIMULATED",
+    "latest_completed_date": "2026-11-21",
+    "active_model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+    "missing": []
+  },
+  "warnings": [
+    "현재 자료는 모의 데이터이며 인증된 CSV 스냅샷입니다."
+  ],
+  "error": null,
+  "api_version": "v1",
+  "data_version": "V4",
+  "data_type": "SIMULATED",
+  "data_id": null,
+  "forecast_base_date": "2026-11-21",
+  "forecast_start": null,
+  "forecast_end": null,
+  "model_name": "TWO_STAGE_RF_HARD",
+  "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "training_to": "2026-11-20",
+  "unit": "metadata",
+  "policies": {},
+  "missing": [],
+  "elapsed_seconds": 0.0
+}

@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "name": "legacy_elapsed_positive",
+      "status": "PASS"
+    },
+    {
+      "name": "csv_and_dataframe_identity",
+      "status": "PASS"
+    },
+    {
+      "name": "relative_table_references",
+      "status": "PASS"
+    },
+    {
+      "name": "original_output_absent",
+      "status": "PASS"
+    },
+    {
+      "name": "portable_roundtrip_farm",
+      "status": "PASS"
+    },
+    {
+      "name": "portable_roundtrip_product",
+      "status": "PASS"
+    },
+    {
+      "name": "portable_roundtrip_weekly",
+      "status": "PASS"
+    },
+    {
+      "name": "portable_elapsed_positive",
+      "status": "PASS"
+    },
+    {
+      "name": "new_input_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "both_saved_formats_full_partial",
+      "status": "PASS"
+    },
+    {
+      "name": "all_saved_format_output_tables_equal",
+      "status": "PASS"
+    },
+    {
+      "name": "tampered_csv_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "escape_rejected_../outside.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "escape_rejected_C:/original/outside.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown_format_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "original_access_attempts_zero",
+      "status": "PASS"
+    }
+  ],
+  "original_access_denied": [],
+  "compared_tables": 17,
+  "training": false,
+  "prediction": false
+}

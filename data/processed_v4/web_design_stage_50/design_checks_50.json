@@ -1,0 +1,39 @@
+{
+  "menu_count": 21,
+  "checklist_items": 34,
+  "all_source_paths_exist": true,
+  "function_AST_checked": true,
+  "existing_API_contract_checked": true,
+  "large_CSV_full_scan": false,
+  "analysis_imported": false,
+  "analysis_executed": false,
+  "model_training": false,
+  "web_implementation": false,
+  "stage51_performed": false,
+  "baseline_files": 2602,
+  "unexpected_stat_changes": [],
+  "missing": [],
+  "focused_hash_checked_files": 236,
+  "unexpected_focused_hash_changes": [],
+  "AGENTS_sections_1_to_7_preserved": true,
+  "graph_visual_render_test": false,
+  "offline_runtime_test": false,
+  "source_counts": {
+    "menus": 21,
+    "checklist_items": 34,
+    "unique_connected_source_files": 219,
+    "source_types": {
+      ".txt": 13,
+      ".md": 16,
+      ".csv": 171,
+      ".json": 19
+    },
+    "processed_v4_CSV_files": 162,
+    "unique_connected_graphs": 153,
+    "canonical_graphs": 103,
+    "archived_graphs": 50,
+    "all_existing_png_in_data": 153,
+    "analysis_executed": false,
+    "web_implemented": false
+  }
+}

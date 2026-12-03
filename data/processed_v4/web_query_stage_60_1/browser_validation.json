@@ -1,0 +1,34 @@
+{
+  "method": "actual in-app browser on 127.0.0.1:8160; read-only analysis guards",
+  "passed": {
+    "U01_M03_draft_sort_kept_all": 49302,
+    "U01_M03_apply_product_rows": 1826,
+    "U01_search_last_product_1_rows": 21,
+    "U01_search_next_page_rows": 1,
+    "U01_M07_draft_farm_1_kept_farm_4_kg": "234.48",
+    "U01_M15_draft_b2p10_kept_all_daily_rows": 189,
+    "U01_M08_draft_RF_C_kept_HARD": true,
+    "U02_M03_reverse_range_cleared_plot_export_expand": true,
+    "U02_M07_partial_outside_scope_cleared_all": true,
+    "U02_M15_missing_scenario_cleared_metadata_table_export": true,
+    "U02_M08_missing_required_model_cleared_previous_graph": true,
+    "U07_comparison_late_response_ignored": true,
+    "U07_refresh_empty_selectors_no_cached_rows_or_export": true,
+    "normal_identical_comparison_rows": 1323,
+    "normal_export_rows": 20,
+    "normal_export_deltas_zero": true,
+    "U12_valid_empty_month_state": "EMPTY",
+    "U12_reverse_range_state": "FAILED",
+    "empty_to_normal_month_rows": 1,
+    "dashboard_7d_kg": "282379.0894902978267",
+    "dashboard_stock_kg": "261997.7299999999987",
+    "final_console_errors": 0,
+    "U01_draft_table_search_did_not_change_page_or_CSV": "input=2025; applied query=2026-11; page2/2, total21"
+  },
+  "not_performed": [
+    "model research rerun",
+    "model training",
+    "new analysis POST",
+    "all device/OS combinations"
+  ]
+}

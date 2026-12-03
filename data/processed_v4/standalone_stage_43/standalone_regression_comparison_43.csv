@@ -1,0 +1,16 @@
+﻿dataset,rows,columns,maximum_absolute_difference,tolerance,status
+forecast_farm,1890,22,1.1368683772161603e-12,1e-07,PASS
+forecast_product,189,15,1.8189894035458565e-12,1e-07,PASS
+forecast_weekly,27,13,3.637978807091713e-12,1e-07,PASS
+lot,8475,28,0.0,1e-07,PASS
+available,27,21,0.0,1e-07,PASS
+pending_receipts,18,15,0.0,1e-07,PASS
+pending_orders,33,15,0.0,1e-07,PASS
+projection,1323,29,7.275957614183426e-12,1e-07,PASS
+risk_product,189,26,7.275957614183426e-12,1e-07,PASS
+risk_business,21,9,1.4551915228366852e-11,1e-07,PASS
+risk_scenario,7,5,0.0,1e-07,PASS
+recommendation,189,30,5.4569682106375694e-12,1e-07,PASS
+suppliers,54,26,0.0,1e-07,PASS
+purchase_projection,1323,30,7.275957614183426e-12,1e-07,PASS
+purchase_before_after,189,50,7.275957614183426e-12,1e-07,PASS

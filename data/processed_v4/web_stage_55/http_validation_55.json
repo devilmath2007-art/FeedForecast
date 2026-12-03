@@ -1,0 +1,2012 @@
+{
+  "checks": [
+    {
+      "path": "/web-api/research/page/M07",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.2666793999960646
+    },
+    {
+      "path": "/web-api/research/page/M08",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.4217174000805244
+    },
+    {
+      "path": "/web-api/research/page/M09",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1239210000494495
+    },
+    {
+      "path": "/web-api/research/page/M10",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.10521569999400526
+    },
+    {
+      "path": "/web-api/research/page/M11",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.06482620001770556
+    },
+    {
+      "path": "/web-api/research/page/M12",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1298408000729978
+    },
+    {
+      "path": "/web-api/research/page/M13",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1216646000975743
+    },
+    {
+      "path": "/web-api/research/page/M14",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.14896130003035069
+    },
+    {
+      "path": "/web-api/research/page/M19",
+      "status": 200,
+      "expected": 200,
+      "seconds": 1.724401600076817
+    },
+    {
+      "path": "/web-api/research/page/M21",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.011980699957348406
+    },
+    {
+      "path": "/web-api/table/research55_022?scope=product_macro_mean&page_size=100",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02885089989285916
+    },
+    {
+      "path": "/web-api/table/research55_001?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031870000064373016
+    },
+    {
+      "path": "/web-api/table/research55_003?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.028317600023001432
+    },
+    {
+      "path": "/web-api/table/research55_015?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02695950004272163
+    },
+    {
+      "path": "/web-api/table/research55_016?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.037477900041267276
+    },
+    {
+      "path": "/web-api/table/research55_017?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0331347999162972
+    },
+    {
+      "path": "/web-api/table/research55_018?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04575509997084737
+    },
+    {
+      "path": "/web-api/table/research55_019?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03654829994775355
+    },
+    {
+      "path": "/web-api/table/research55_020?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0262168999761343
+    },
+    {
+      "path": "/web-api/table/research55_021?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027009999961592257
+    },
+    {
+      "path": "/web-api/table/research55_022?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0304869000101462
+    },
+    {
+      "path": "/web-api/document/research55_023",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.029266500030644238
+    },
+    {
+      "path": "/web-api/table/research55_040?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02536810003221035
+    },
+    {
+      "path": "/web-api/document/research55_041",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03438379999715835
+    },
+    {
+      "path": "/web-api/table/research55_042?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03203820006456226
+    },
+    {
+      "path": "/web-api/table/research55_043?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027579499990679324
+    },
+    {
+      "path": "/web-api/table/research55_044?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030905300052836537
+    },
+    {
+      "path": "/web-api/document/research55_045",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02479920000769198
+    },
+    {
+      "path": "/web-api/table/research55_046?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03418660000897944
+    },
+    {
+      "path": "/web-api/table/research55_047?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031385699985548854
+    },
+    {
+      "path": "/web-api/table/research55_053?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.06295270007103682
+    },
+    {
+      "path": "/web-api/table/research55_054?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027041299967095256
+    },
+    {
+      "path": "/web-api/table/research55_055?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02976840001065284
+    },
+    {
+      "path": "/web-api/table/research55_056?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.036178600043058395
+    },
+    {
+      "path": "/web-api/table/research55_057?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03146670002024621
+    },
+    {
+      "path": "/web-api/table/research55_058?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04550900007598102
+    },
+    {
+      "path": "/web-api/document/research55_064",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03120259998831898
+    },
+    {
+      "path": "/web-api/table/research55_065?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.023976300028152764
+    },
+    {
+      "path": "/web-api/table/research55_066?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02477519994135946
+    },
+    {
+      "path": "/web-api/table/research55_067?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03472529991995543
+    },
+    {
+      "path": "/web-api/document/research55_068",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030172600061632693
+    },
+    {
+      "path": "/web-api/table/research55_070?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03374819993041456
+    },
+    {
+      "path": "/web-api/table/research55_071?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.028365000034682453
+    },
+    {
+      "path": "/web-api/table/research55_072?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.025998099939897656
+    },
+    {
+      "path": "/web-api/document/research55_074",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027955400058999658
+    },
+    {
+      "path": "/web-api/document/research55_075",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.024125800002366304
+    },
+    {
+      "path": "/web-api/table/research55_076?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03309699997771531
+    },
+    {
+      "path": "/web-api/table/research55_077?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02679449995048344
+    },
+    {
+      "path": "/web-api/table/research55_078?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.035127999959513545
+    },
+    {
+      "path": "/web-api/document/research55_085",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03231839998625219
+    },
+    {
+      "path": "/web-api/document/research55_086",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03295999998226762
+    },
+    {
+      "path": "/web-api/table/research55_087?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.09657599998172373
+    },
+    {
+      "path": "/web-api/table/research55_088?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03079350001644343
+    },
+    {
+      "path": "/web-api/table/research55_089?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02771530009340495
+    },
+    {
+      "path": "/web-api/table/research55_097?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04947359999641776
+    },
+    {
+      "path": "/web-api/table/research55_098?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02866619999986142
+    },
+    {
+      "path": "/web-api/table/research55_099?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.026974600041285157
+    },
+    {
+      "path": "/web-api/table/research55_100?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.041776400059461594
+    },
+    {
+      "path": "/web-api/table/research55_101?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03363820002414286
+    },
+    {
+      "path": "/web-api/document/research55_102",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.026933499961160123
+    },
+    {
+      "path": "/web-api/table/research55_118?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0309936999110505
+    },
+    {
+      "path": "/web-api/table/research55_119?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.033705900073982775
+    },
+    {
+      "path": "/web-api/document/research55_120",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.025411299895495176
+    },
+    {
+      "path": "/web-api/table/research55_121?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04048480000346899
+    },
+    {
+      "path": "/web-api/table/research55_123?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0323670000070706
+    },
+    {
+      "path": "/web-api/table/research55_124?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.05201490002218634
+    },
+    {
+      "path": "/web-api/document/research55_126",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.024133000057190657
+    },
+    {
+      "path": "/web-api/document/research55_127",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027909299940802157
+    },
+    {
+      "path": "/web-api/table/research55_128?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.028378899907693267
+    },
+    {
+      "path": "/web-api/table/research55_129?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02478549990337342
+    },
+    {
+      "path": "/web-api/table/research55_130?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0323318000882864
+    },
+    {
+      "path": "/web-api/table/research55_131?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03832649998366833
+    },
+    {
+      "path": "/web-api/table/research55_132?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03122340003028512
+    },
+    {
+      "path": "/web-api/document/research55_133",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04175720002967864
+    },
+    {
+      "path": "/web-api/table/research55_134?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03163790004327893
+    },
+    {
+      "path": "/web-api/table/research55_135?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.10822229995392263
+    },
+    {
+      "path": "/web-api/document/research55_136",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03210080007556826
+    },
+    {
+      "path": "/web-api/table/research55_137?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03644060005899519
+    },
+    {
+      "path": "/web-api/table/research55_138?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03286309994291514
+    },
+    {
+      "path": "/web-api/table/research55_139?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03946579992771149
+    },
+    {
+      "path": "/web-api/table/research55_140?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.07513959996867925
+    },
+    {
+      "path": "/web-api/table/research55_141?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.050639300025068223
+    },
+    {
+      "path": "/web-api/table/research55_142?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.032244900008663535
+    },
+    {
+      "path": "/web-api/table/research55_143?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027693900046870112
+    },
+    {
+      "path": "/web-api/document/research55_144",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.034837399958632886
+    },
+    {
+      "path": "/web-api/table/research55_145?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.046874399995431304
+    },
+    {
+      "path": "/web-api/table/research55_146?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.11182150000240654
+    },
+    {
+      "path": "/web-api/document/research55_147",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031141199986450374
+    },
+    {
+      "path": "/web-api/table/research55_148?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03970259998459369
+    },
+    {
+      "path": "/web-api/table/research55_149?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.025167800020426512
+    },
+    {
+      "path": "/web-api/document/research55_150",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02909870003350079
+    },
+    {
+      "path": "/web-api/document/research55_151",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.049046300002373755
+    },
+    {
+      "path": "/web-api/table/research55_152?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.11171149997971952
+    },
+    {
+      "path": "/web-api/table/research55_153?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027138999896124005
+    },
+    {
+      "path": "/web-api/table/research55_154?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.12002840009517968
+    },
+    {
+      "path": "/web-api/table/research55_155?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.028901400044560432
+    },
+    {
+      "path": "/web-api/table/research55_156?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03963759995531291
+    },
+    {
+      "path": "/web-api/table/research55_157?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03444150008726865
+    },
+    {
+      "path": "/web-api/table/research55_158?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03206540003884584
+    },
+    {
+      "path": "/web-api/table/research55_159?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03149699990171939
+    },
+    {
+      "path": "/web-api/table/research55_160?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.43278290005400777
+    },
+    {
+      "path": "/web-api/table/research55_161?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03203519992530346
+    },
+    {
+      "path": "/web-api/table/research55_162?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03261320001911372
+    },
+    {
+      "path": "/web-api/table/research55_163?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03248729999177158
+    },
+    {
+      "path": "/web-api/table/research55_164?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03389869991224259
+    },
+    {
+      "path": "/web-api/table/research55_165?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030894799972884357
+    },
+    {
+      "path": "/web-api/table/research55_166?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.041729999938979745
+    },
+    {
+      "path": "/web-api/table/research55_167?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03442529996391386
+    },
+    {
+      "path": "/web-api/table/research55_168?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.033160299994051456
+    },
+    {
+      "path": "/web-api/table/research55_169?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04908369993790984
+    },
+    {
+      "path": "/web-api/table/research55_170?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.10716469993349165
+    },
+    {
+      "path": "/web-api/table/research55_171?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03561000002082437
+    },
+    {
+      "path": "/web-api/table/research55_172?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03398189996369183
+    },
+    {
+      "path": "/web-api/table/research55_173?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0333557000849396
+    },
+    {
+      "path": "/web-api/table/research55_174?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031511600012890995
+    },
+    {
+      "path": "/web-api/document/research55_175",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030529100098647177
+    },
+    {
+      "path": "/web-api/document/research55_176",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030153300031088293
+    },
+    {
+      "path": "/web-api/table/research55_177?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1292687999084592
+    },
+    {
+      "path": "/web-api/table/research55_178?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030700600007548928
+    },
+    {
+      "path": "/web-api/table/research55_179?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1231589000672102
+    },
+    {
+      "path": "/web-api/table/research55_180?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0321763000683859
+    },
+    {
+      "path": "/web-api/table/research55_181?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03657749993726611
+    },
+    {
+      "path": "/web-api/table/research55_182?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.029355599894188344
+    },
+    {
+      "path": "/web-api/table/research55_183?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.033077599946409464
+    },
+    {
+      "path": "/web-api/table/research55_184?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.029331899946555495
+    },
+    {
+      "path": "/web-api/table/research55_185?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.4192602999974042
+    },
+    {
+      "path": "/web-api/table/research55_186?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.027300799963995814
+    },
+    {
+      "path": "/web-api/table/research55_187?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.049434399930760264
+    },
+    {
+      "path": "/web-api/table/research55_188?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03560129995457828
+    },
+    {
+      "path": "/web-api/table/research55_189?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.029841999989002943
+    },
+    {
+      "path": "/web-api/table/research55_190?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0302069999743253
+    },
+    {
+      "path": "/web-api/table/research55_191?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.041504999971948564
+    },
+    {
+      "path": "/web-api/table/research55_192?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.039596399990841746
+    },
+    {
+      "path": "/web-api/table/research55_193?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03270100010558963
+    },
+    {
+      "path": "/web-api/table/research55_194?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.04476650001015514
+    },
+    {
+      "path": "/web-api/table/research55_195?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.1041197000304237
+    },
+    {
+      "path": "/web-api/table/research55_196?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.053067600005306304
+    },
+    {
+      "path": "/web-api/table/research55_197?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.030370199936442077
+    },
+    {
+      "path": "/web-api/table/research55_198?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.029994599986821413
+    },
+    {
+      "path": "/web-api/table/research55_199?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.032720399904064834
+    },
+    {
+      "path": "/web-api/document/research55_200",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.029034700011834502
+    },
+    {
+      "path": "/web-api/document/research55_201",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.031485999934375286
+    },
+    {
+      "path": "/web-api/table/research55_202?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03014029993209988
+    },
+    {
+      "path": "/web-api/table/research55_203?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03912460000719875
+    },
+    {
+      "path": "/web-api/table/research55_204?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03308239998295903
+    },
+    {
+      "path": "/web-api/table/research55_205?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03181339998263866
+    },
+    {
+      "path": "/web-api/document/research55_206",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03024089999962598
+    },
+    {
+      "path": "/web-api/document/research55_245",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03481500002089888
+    },
+    {
+      "path": "/web-api/document/research55_246",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02935069997329265
+    },
+    {
+      "path": "/web-api/document/research55_247",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.024114100029692054
+    },
+    {
+      "path": "/web-api/document/research55_248",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03440780006349087
+    },
+    {
+      "path": "/web-api/table/research55_249?page_size=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.02765990002080798
+    },
+    {
+      "path": "/web-api/document/research55_250",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.028824200038798153
+    },
+    {
+      "path": "/web-api/graph/basic_graph_01?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.10644430003594607
+    },
+    {
+      "path": "/web-api/graph/basic_graph_02?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04699199995957315
+    },
+    {
+      "path": "/web-api/graph/basic_graph_03?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.6291240999707952
+    },
+    {
+      "path": "/web-api/graph/basic_graph_04?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.09675769996829331
+    },
+    {
+      "path": "/web-api/graph/basic_graph_05?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.21182049997150898
+    },
+    {
+      "path": "/web-api/graph/basic_graph_06?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.08680750010535121
+    },
+    {
+      "path": "/web-api/graph/basic_graph_07?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04139009991195053
+    },
+    {
+      "path": "/web-api/graph/basic_graph_08?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04230610001832247
+    },
+    {
+      "path": "/web-api/graph/basic_graph_09?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.0722464999416843
+    },
+    {
+      "path": "/web-api/graph/basic_graph_10?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04307030001655221
+    },
+    {
+      "path": "/web-api/graph/basic_graph_11?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03972630004864186
+    },
+    {
+      "path": "/web-api/graph/basic_graph_12?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03802850004285574
+    },
+    {
+      "path": "/web-api/graph/basic_graph_13?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03698800003621727
+    },
+    {
+      "path": "/web-api/graph/basic_graph_14?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04827390005812049
+    },
+    {
+      "path": "/web-api/graph/basic_graph_15?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04384350008331239
+    },
+    {
+      "path": "/web-api/graph/basic_graph_16?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035711900098249316
+    },
+    {
+      "path": "/web-api/graph/basic_graph_17?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035802299971692264
+    },
+    {
+      "path": "/web-api/graph/basic_graph_18?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035775399999693036
+    },
+    {
+      "path": "/web-api/graph/basic_graph_19?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.05288129998371005
+    },
+    {
+      "path": "/web-api/graph/basic_graph_20?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.13201369997113943
+    },
+    {
+      "path": "/web-api/graph/basic_graph_21?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03099380002822727
+    },
+    {
+      "path": "/web-api/graph/basic_graph_22?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.02695929992478341
+    },
+    {
+      "path": "/web-api/graph/basic_graph_23?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.038889899966306984
+    },
+    {
+      "path": "/web-api/graph/basic_graph_24?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04303149995394051
+    },
+    {
+      "path": "/web-api/graph/basic_graph_25?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04521239991299808
+    },
+    {
+      "path": "/web-api/graph/basic_graph_26?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03634109999984503
+    },
+    {
+      "path": "/web-api/graph/basic_graph_27?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03499090007971972
+    },
+    {
+      "path": "/web-api/graph/research55_005?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.06605520006269217
+    },
+    {
+      "path": "/web-api/graph/research55_006?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.036725200014188886
+    },
+    {
+      "path": "/web-api/graph/research55_007?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03430049994494766
+    },
+    {
+      "path": "/web-api/graph/research55_059?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.032908600056543946
+    },
+    {
+      "path": "/web-api/graph/research55_060?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03683570004068315
+    },
+    {
+      "path": "/web-api/graph/research55_061?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.031041700043715537
+    },
+    {
+      "path": "/web-api/graph/research55_062?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.055541499983519316
+    },
+    {
+      "path": "/web-api/graph/research55_048?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035334000014699996
+    },
+    {
+      "path": "/web-api/graph/research55_049?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.037333000102080405
+    },
+    {
+      "path": "/web-api/graph/research55_050?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035304400022141635
+    },
+    {
+      "path": "/web-api/graph/research55_051?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.040724099962972105
+    },
+    {
+      "path": "/web-api/graph/research55_052?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03632169996853918
+    },
+    {
+      "path": "/web-api/graph/research55_122?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.031502499943599105
+    },
+    {
+      "path": "/web-api/graph/research55_125?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03193569998256862
+    },
+    {
+      "path": "/web-api/graph/basic_graph_28?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03322620003018528
+    },
+    {
+      "path": "/web-api/graph/research55_008?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03920459991786629
+    },
+    {
+      "path": "/web-api/graph/research55_009?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04166860005352646
+    },
+    {
+      "path": "/web-api/graph/research55_010?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03309150005225092
+    },
+    {
+      "path": "/web-api/graph/research55_026?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03338679997250438
+    },
+    {
+      "path": "/web-api/graph/research55_027?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030229900032281876
+    },
+    {
+      "path": "/web-api/graph/research55_028?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03589609998743981
+    },
+    {
+      "path": "/web-api/graph/research55_029?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03195449989289045
+    },
+    {
+      "path": "/web-api/graph/research55_030?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03247720003128052
+    },
+    {
+      "path": "/web-api/graph/research55_031?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.0327877999516204
+    },
+    {
+      "path": "/web-api/graph/research55_032?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.053011099924333394
+    },
+    {
+      "path": "/web-api/graph/research55_033?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.036728199920617044
+    },
+    {
+      "path": "/web-api/graph/research55_034?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03513029997702688
+    },
+    {
+      "path": "/web-api/graph/research55_035?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03396859997883439
+    },
+    {
+      "path": "/web-api/graph/research55_036?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.032327900058589876
+    },
+    {
+      "path": "/web-api/graph/research55_037?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.031674499972723424
+    },
+    {
+      "path": "/web-api/graph/research55_038?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.032796100014820695
+    },
+    {
+      "path": "/web-api/graph/research55_039?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030683499993756413
+    },
+    {
+      "path": "/web-api/graph/research55_090?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.046127700014039874
+    },
+    {
+      "path": "/web-api/graph/research55_091?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03472709993366152
+    },
+    {
+      "path": "/web-api/graph/research55_092?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.032963200006634
+    },
+    {
+      "path": "/web-api/graph/research55_093?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.05356899998150766
+    },
+    {
+      "path": "/web-api/graph/research55_094?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03502069995738566
+    },
+    {
+      "path": "/web-api/graph/research55_095?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03565049997996539
+    },
+    {
+      "path": "/web-api/graph/research55_096?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.10319870000239462
+    },
+    {
+      "path": "/web-api/graph/research55_251?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03435000008903444
+    },
+    {
+      "path": "/web-api/graph/business_forecast_png?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.029412099975161254
+    },
+    {
+      "path": "/web-api/graph/research55_079?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030613699927926064
+    },
+    {
+      "path": "/web-api/graph/research55_080?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03563519997987896
+    },
+    {
+      "path": "/web-api/graph/research55_081?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03459219995420426
+    },
+    {
+      "path": "/web-api/graph/research55_082?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03242289996705949
+    },
+    {
+      "path": "/web-api/graph/research55_083?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.05452699994202703
+    },
+    {
+      "path": "/web-api/graph/research55_084?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.0348857999779284
+    },
+    {
+      "path": "/web-api/graph/research55_207?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035174200078472495
+    },
+    {
+      "path": "/web-api/graph/research55_208?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035880599985830486
+    },
+    {
+      "path": "/web-api/graph/research55_209?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03578199993353337
+    },
+    {
+      "path": "/web-api/graph/research55_210?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.034966700011864305
+    },
+    {
+      "path": "/web-api/graph/research55_211?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03202939999755472
+    },
+    {
+      "path": "/web-api/graph/research55_212?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03414080000948161
+    },
+    {
+      "path": "/web-api/graph/research55_213?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03375279996544123
+    },
+    {
+      "path": "/web-api/graph/research55_214?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03766440006438643
+    },
+    {
+      "path": "/web-api/graph/research55_215?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03537749999668449
+    },
+    {
+      "path": "/web-api/graph/research55_216?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03428869997151196
+    },
+    {
+      "path": "/web-api/graph/research55_217?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03363359998911619
+    },
+    {
+      "path": "/web-api/graph/research55_218?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03399729996453971
+    },
+    {
+      "path": "/web-api/graph/research55_219?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030022900085896254
+    },
+    {
+      "path": "/web-api/graph/research55_220?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.029550099978223443
+    },
+    {
+      "path": "/web-api/graph/research55_252?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03215849993284792
+    },
+    {
+      "path": "/web-api/graph/research55_253?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.054199100006371737
+    },
+    {
+      "path": "/web-api/graph/research55_254?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.036042299936525524
+    },
+    {
+      "path": "/web-api/graph/research55_255?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.033460100064985454
+    },
+    {
+      "path": "/web-api/graph/research55_256?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.028135100030340254
+    },
+    {
+      "path": "/web-api/graph/research55_257?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.05837860004976392
+    },
+    {
+      "path": "/web-api/graph/research55_258?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.02873719995841384
+    },
+    {
+      "path": "/web-api/graph/research55_259?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03431220003403723
+    },
+    {
+      "path": "/web-api/graph/research55_260?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03347559995017946
+    },
+    {
+      "path": "/web-api/graph/research55_261?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.02910340006928891
+    },
+    {
+      "path": "/web-api/graph/research55_262?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030198900029063225
+    },
+    {
+      "path": "/web-api/graph/research55_263?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03475230000913143
+    },
+    {
+      "path": "/web-api/graph/research55_221?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03449680004268885
+    },
+    {
+      "path": "/web-api/graph/research55_222?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03428909997455776
+    },
+    {
+      "path": "/web-api/graph/research55_223?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03712009999435395
+    },
+    {
+      "path": "/web-api/graph/research55_224?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03215380001347512
+    },
+    {
+      "path": "/web-api/graph/research55_225?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03586499998345971
+    },
+    {
+      "path": "/web-api/graph/research55_226?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.06336319993715733
+    },
+    {
+      "path": "/web-api/graph/research55_227?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.039411499979905784
+    },
+    {
+      "path": "/web-api/graph/research55_228?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.034507500007748604
+    },
+    {
+      "path": "/web-api/graph/research55_229?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03740440006367862
+    },
+    {
+      "path": "/web-api/graph/research55_230?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03730800002813339
+    },
+    {
+      "path": "/web-api/graph/research55_231?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03229060000739992
+    },
+    {
+      "path": "/web-api/graph/research55_232?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.032531100092455745
+    },
+    {
+      "path": "/web-api/graph/research55_233?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03596909996122122
+    },
+    {
+      "path": "/web-api/graph/research55_234?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030843400047160685
+    },
+    {
+      "path": "/web-api/graph/research55_235?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.02987980004400015
+    },
+    {
+      "path": "/web-api/graph/research55_236?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.029330699937418103
+    },
+    {
+      "path": "/web-api/graph/research55_237?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.035360599984414876
+    },
+    {
+      "path": "/web-api/graph/research55_238?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03068239998538047
+    },
+    {
+      "path": "/web-api/graph/research55_239?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03487410000525415
+    },
+    {
+      "path": "/web-api/graph/research55_240?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03575280006043613
+    },
+    {
+      "path": "/web-api/graph/research55_241?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03626229998189956
+    },
+    {
+      "path": "/web-api/graph/research55_242?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.033163600019179285
+    },
+    {
+      "path": "/web-api/graph/research55_243?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.02913439995609224
+    },
+    {
+      "path": "/web-api/graph/research55_244?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03377449989784509
+    },
+    {
+      "path": "/web-api/graph/inventory54_05?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03499150008428842
+    },
+    {
+      "path": "/web-api/graph/inventory54_06?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03805930004455149
+    },
+    {
+      "path": "/web-api/graph/inventory54_10?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03435089997947216
+    },
+    {
+      "path": "/web-api/graph/inventory54_11?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03467679989989847
+    },
+    {
+      "path": "/web-api/graph/inventory54_12?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.0327377999201417
+    },
+    {
+      "path": "/web-api/graph/inventory54_13?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.028494700090959668
+    },
+    {
+      "path": "/web-api/graph/inventory54_17?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.033225600025616586
+    },
+    {
+      "path": "/web-api/graph/inventory54_07?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03166480001527816
+    },
+    {
+      "path": "/web-api/graph/inventory54_29?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03578089992515743
+    },
+    {
+      "path": "/web-api/graph/inventory54_23?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04207419999875128
+    },
+    {
+      "path": "/web-api/graph/inventory54_27?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.038846899988129735
+    },
+    {
+      "path": "/web-api/graph/inventory54_24?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03075519995763898
+    },
+    {
+      "path": "/web-api/graph/research55_069?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.029299100046046078
+    },
+    {
+      "path": "/web-api/graph/research55_103?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03037749999202788
+    },
+    {
+      "path": "/web-api/graph/research55_104?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03526659996714443
+    },
+    {
+      "path": "/web-api/graph/research55_105?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.047090800013393164
+    },
+    {
+      "path": "/web-api/graph/research55_106?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.033358000102452934
+    },
+    {
+      "path": "/web-api/graph/research55_107?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.026253300020471215
+    },
+    {
+      "path": "/web-api/graph/research55_108?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.027856800006702542
+    },
+    {
+      "path": "/web-api/graph/research55_109?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.029576800065115094
+    },
+    {
+      "path": "/web-api/graph/research55_110?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.04015260003507137
+    },
+    {
+      "path": "/web-api/graph/research55_111?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.037991999997757375
+    },
+    {
+      "path": "/web-api/graph/research55_112?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03208509995602071
+    },
+    {
+      "path": "/web-api/graph/research55_113?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03360990004148334
+    },
+    {
+      "path": "/web-api/graph/research55_114?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.03386790002696216
+    },
+    {
+      "path": "/web-api/graph/research55_063?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.034372600028291345
+    },
+    {
+      "path": "/web-api/graph/research55_073?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.029304099967703223
+    },
+    {
+      "path": "/web-api/graph/research55_115?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.031696600024588406
+    },
+    {
+      "path": "/web-api/graph/research55_116?download=true",
+      "status": 206,
+      "expected": 206,
+      "seconds": 0.030197400017641485
+    },
+    {
+      "path": "/web-api/gallery",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.011480299988761544
+    },
+    {
+      "path": "/web-api/research/evaluation/options",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.006625099922530353
+    },
+    {
+      "path": "/web-api/table/research55_025",
+      "status": 413,
+      "expected": 413,
+      "seconds": 0.030582900042645633
+    },
+    {
+      "path": "/web-api/table/research55_025?model=TWO_STAGE_RF_HARD&origin_date=2025-11-20&page_size=100",
+      "status": 200,
+      "expected": 200,
+      "seconds": 3.4674017000943422
+    },
+    {
+      "path": "/web-api/research/plot/research55_025?model=TWO_STAGE_RF_HARD&origin_date=2025-11-20&product_id=1",
+      "status": 200,
+      "expected": 200,
+      "seconds": 3.4330124999396503
+    },
+    {
+      "path": "/web-api/history",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.11738249997142702
+    },
+    {
+      "path": "/web-api/history/detail/60c127b2e514426785523ad78e8cfa80",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.06069710000883788
+    },
+    {
+      "path": "/web-api/history/detail/737573912aff4d9ab804d31b959db9cd",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.06917389994487166
+    },
+    {
+      "path": "/web-api/history/plot/737573912aff4d9ab804d31b959db9cd?table_id=job_737573912aff4d9ab804d31b959db9cd_inventory_daily",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.18190610001329333
+    },
+    {
+      "path": "/web-api/history/compare?left=737573912aff4d9ab804d31b959db9cd&right=737573912aff4d9ab804d31b959db9cd&left_table=job_737573912aff4d9ab804d31b959db9cd_inventory_daily&right_table=job_737573912aff4d9ab804d31b959db9cd_inventory_daily",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.364973499905318
+    },
+    {
+      "path": "/web-api/history/compare?left=archive_1&right=archive_2",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.7463617000030354
+    },
+    {
+      "path": "/web-api/execution/runs",
+      "status": 202,
+      "expected": 202,
+      "seconds": 0.029663899913430214
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.015669300104491413
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.015651299967430532
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.008689599926583469
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.013002200052142143
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.018517800024710596
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.010538200032897294
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.03908320004120469
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.01627230003941804
+    },
+    {
+      "path": "/web-api/execution/runs/34862469df764aee9342d76f03d9e2bb",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.013908299966715276
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.008317500003613532
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.004725400009192526
+    },
+    {
+      "path": "/redoc",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.0035987000446766615
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.12406699999701232
+    },
+    {
+      "path": "/web-api/dashboard",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.34125709999352694
+    },
+    {
+      "path": "/web-api/inventory/view",
+      "status": 200,
+      "expected": 200,
+      "seconds": 0.35948950005695224
+    }
+  ],
+  "all_expected_statuses_passed": true,
+  "model_count": 16,
+  "all_png_headers": 153,
+  "gallery_page_size": 12,
+  "large_selected_rows": 189,
+  "research_evaluation_run_id": "60c127b2e514426785523ad78e8cfa80",
+  "research_evaluation_seconds": 8.104767500073649,
+  "failure_run_id": "34862469df764aee9342d76f03d9e2bb",
+  "previous_result_preserved": true,
+  "research_or_training_repeated": false
+}

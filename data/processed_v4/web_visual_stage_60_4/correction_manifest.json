@@ -1,0 +1,156 @@
+{
+  "source": "data/processed_v4/model_stability_40_4/model_stability_monthly_metrics_40_4.csv",
+  "source_sha256": "9ba35f67e90104fb960cfab294ff9781808d20e9373d1e9d0ff15cd715c91d23",
+  "figures": [
+    {
+      "metric": "MAE",
+      "scope": "product_macro_mean",
+      "months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "values": {
+        "A": [
+          "62.019957635534894",
+          "61.898614201823456",
+          "69.49248054278858"
+        ],
+        "B": [
+          "58.92362128992232",
+          "61.4828930253023",
+          "57.84561681503431"
+        ]
+      },
+      "legend": {
+        "A": "#1f77b4",
+        "B": "#ff7f0e",
+        "zero_line": "excluded"
+      },
+      "original": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
+      "original_sha256": "36c08b03ec5822117e10d0bebf3d7ce10a42cb3184163351c790a9ec178f84d3",
+      "corrected": "data/processed_v4/web_visual_stage_60_4/figures/40_4_02_MAE.png",
+      "corrected_sha256": "7a7869be09b7c8f11c72a03a35f7b6406f93b09d7d34e22367dbe32c94ebed47"
+    },
+    {
+      "metric": "RMSE",
+      "scope": "product_macro_mean",
+      "months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "values": {
+        "A": [
+          "101.04165666348",
+          "106.68181474165479",
+          "118.53099112388009"
+        ],
+        "B": [
+          "96.84677325398344",
+          "106.88275289584463",
+          "102.83847828221086"
+        ]
+      },
+      "legend": {
+        "A": "#1f77b4",
+        "B": "#ff7f0e",
+        "zero_line": "excluded"
+      },
+      "original": "data/processed_v4/model_stability_40_4/figures/40_4_03_RMSE.png",
+      "original_sha256": "4a6b7e6f69c7f06a82687b118d10a7079939b2d13c56bc5ee4c27d7e9abd90a0",
+      "corrected": "data/processed_v4/web_visual_stage_60_4/figures/40_4_03_RMSE.png",
+      "corrected_sha256": "cf34f815d928500b2699eebfb73e7287ed67ece67e96e90eb3f21c17413af201"
+    },
+    {
+      "metric": "MAE_7days",
+      "scope": "product_macro_mean",
+      "months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "values": {
+        "A": [
+          "219.0342987763818",
+          "248.0885228768335",
+          "281.8992953210669"
+        ],
+        "B": [
+          "216.9570163556967",
+          "259.9187748571368",
+          "242.18281178270135"
+        ]
+      },
+      "legend": {
+        "A": "#1f77b4",
+        "B": "#ff7f0e",
+        "zero_line": "excluded"
+      },
+      "original": "data/processed_v4/model_stability_40_4/figures/40_4_04_MAE_7days.png",
+      "original_sha256": "5e0e7285f761fa91832c3be05b2b1d90e81373aad3ab053ad91a79cf2060a727",
+      "corrected": "data/processed_v4/web_visual_stage_60_4/figures/40_4_04_MAE_7days.png",
+      "corrected_sha256": "2d25a87da8fd105c6d8cc2c71b46e46c073a0dfccdbef44e650527f1d19afeda"
+    },
+    {
+      "metric": "Bias",
+      "scope": "product_macro_mean",
+      "months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "values": {
+        "A": [
+          "-7.967499275831647",
+          "-16.75319391217891",
+          "-0.7553717751441594"
+        ],
+        "B": [
+          "-1.3189120593889578",
+          "-14.953134119573978",
+          "-4.485383517017809"
+        ]
+      },
+      "legend": {
+        "A": "#1f77b4",
+        "B": "#ff7f0e",
+        "zero_line": "excluded"
+      },
+      "original": "data/processed_v4/model_stability_40_4/figures/40_4_05_Bias.png",
+      "original_sha256": "f5b33cfbc78f56ffd1a8b5ce1b27c2f01a35b699adae601adefe0d1bfcb3d232",
+      "corrected": "data/processed_v4/web_visual_stage_60_4/figures/40_4_05_Bias.png",
+      "corrected_sha256": "811f4cdf2f9aa67749a0ebd543881642e42bfd8d35bc1dcb5c7e24e55c23f478"
+    },
+    {
+      "metric": "WAPE",
+      "scope": "all_product_cases_micro",
+      "months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "values": {
+        "A": [
+          "4.460017625667449",
+          "4.42480791380024",
+          "4.923699786931655"
+        ],
+        "B": [
+          "4.23735196766135",
+          "4.395090183031545",
+          "4.098493088208959"
+        ]
+      },
+      "legend": {
+        "A": "#1f77b4",
+        "B": "#ff7f0e",
+        "zero_line": "excluded"
+      },
+      "original": "data/processed_v4/model_stability_40_4/figures/40_4_06_WAPE.png",
+      "original_sha256": "bde0241a969c2a8fbcc912d523f679babb32ba3f2373d7bffeed85594b1e4e3c",
+      "corrected": "data/processed_v4/web_visual_stage_60_4/figures/40_4_06_WAPE.png",
+      "corrected_sha256": "68e42a3c33a2dd4a3cfc99c1339d8c96990376fbce79919628afa4e9302cccf3"
+    }
+  ]
+}

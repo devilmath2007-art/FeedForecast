@@ -1,0 +1,37 @@
+test_19_digit_identifier (test_web.BoundaryTests.test_19_digit_identifier) ... ok
+test_cache_refreshes_changed_file (test_web.BoundaryTests.test_cache_refreshes_changed_file) ... ok
+test_no_original_fallback (test_web.BoundaryTests.test_no_original_fallback) ... ok
+test_null_zero (test_web.BoundaryTests.test_null_zero) ... ok
+test_path_traversal (test_web.BoundaryTests.test_path_traversal) ... ok
+test_safe_missing_source (test_web.BoundaryTests.test_safe_missing_source) ... ok
+test_size_limit (test_web.BoundaryTests.test_size_limit) ... ok
+test_business_graph_totals (test_web.WebTests.test_business_graph_totals) ... ok
+test_calendar_meaning (test_web.WebTests.test_calendar_meaning) ... ok
+test_config_menus_terms (test_web.WebTests.test_config_menus_terms) ... ok
+test_csv_download_same_scope (test_web.WebTests.test_csv_download_same_scope) ... ok
+test_dashboard_saved_values (test_web.WebTests.test_dashboard_saved_values) ... ok
+test_date_filter (test_web.WebTests.test_date_filter) ... ok
+test_farm_filter (test_web.WebTests.test_farm_filter) ... ok
+test_graph (test_web.WebTests.test_graph) ... ok
+test_home (test_web.WebTests.test_home) ... ok
+test_invalid_query (test_web.WebTests.test_invalid_query) ... ok
+test_invalid_ranges (test_web.WebTests.test_invalid_ranges) ... ok
+test_new_execution_absent (test_web.WebTests.test_new_execution_absent) ... ok
+test_no_analysis (test_web.WebTests.test_no_analysis) ... ok
+test_no_path_leak (test_web.WebTests.test_no_path_leak) ... ok
+test_numeric_id_sort (test_web.WebTests.test_numeric_id_sort) ... ok
+test_offline_assets (test_web.WebTests.test_offline_assets) ... ok
+test_old_contract_unchanged (test_web.WebTests.test_old_contract_unchanged) ... ok
+test_pagination (test_web.WebTests.test_pagination) ... ok
+test_product_filter (test_web.WebTests.test_product_filter) ... ok
+test_scope (test_web.WebTests.test_scope) ... ok
+test_search (test_web.WebTests.test_search) ... ok
+test_static (test_web.WebTests.test_static) ... ok
+test_string_originals (test_web.WebTests.test_string_originals) ... ok
+test_unregistered (test_web.WebTests.test_unregistered) ... ok
+test_weekly_period_overlap (test_web.WebTests.test_weekly_period_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 8.453s
+
+OK

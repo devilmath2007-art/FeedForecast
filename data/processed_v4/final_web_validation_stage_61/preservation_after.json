@@ -1,0 +1,18 @@
+{
+  "baseline_files": 3214,
+  "application_code_changes": [],
+  "protected_file_changes": [],
+  "missing": [],
+  "runtime_changed": [
+    ".feedforecast_runtime/server.log",
+    ".feedforecast_runtime/state.json"
+  ],
+  "runtime_added": [
+    ".feedforecast_runtime/537060d11b2d475fa8ebb8c593cc1d8e.stop.json"
+  ],
+  "server_state": "STOPPED",
+  "port_8000_released": true,
+  "new_http_500_log_count": 0,
+  "new_analysis_submission_count": 0,
+  "method": "全 기존 파일 크기·수정시각 + 60-1~8 최신50파일 SHA256 + 원본22CSV 인증 SHA256 + 운영모델54파일 해시"
+}

@@ -1,0 +1,8 @@
+{
+  "prior_stage_manifest_files": 50,
+  "hash_mismatches": [],
+  "original_oracle_csv_sha256_match": 22,
+  "original_model_files_verified": 54,
+  "corrected_graph_links_verified": 5,
+  "production_approved_active_pointer_exists": false
+}

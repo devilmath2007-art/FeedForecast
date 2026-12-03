@@ -1,0 +1,17 @@
+test_control_lock_exclusion (tests.stage57.test_control.ControlTests.test_control_lock_exclusion) ... ok
+test_existing_config_and_entry_preserved (tests.stage57.test_control.ControlTests.test_existing_config_and_entry_preserved) ... ok
+test_invalid_token_rejected (tests.stage57.test_control.ControlTests.test_invalid_token_rejected) ... ok
+test_kernel_identity_and_creation_reuse (tests.stage57.test_control.ControlTests.test_kernel_identity_and_creation_reuse) ... ok
+test_missing_pid_rejected (tests.stage57.test_control.ControlTests.test_missing_pid_rejected) ... ok
+test_other_project_rejected (tests.stage57.test_control.ControlTests.test_other_project_rejected) ... ok
+test_request_for_unowned_server_does_not_write (tests.stage57.test_control.ControlTests.test_request_for_unowned_server_does_not_write) ... ok
+test_stop_without_record_is_safe (tests.stage57.test_control.ControlTests.test_stop_without_record_is_safe) ... ok
+BAT로 실행한 FeedForecast 서버 기록이 없습니다. IntelliJ 직접 실행은 해당 콘솔에서 Ctrl+C로 종료하세요.
+FeedForecast에 정상 종료를 요청했습니다. 진행 중인 요청·분석·결과 저장이 끝날 때까지 기다립니다.
+test_wait_timeout_leaves_work_running (tests.stage57.test_control.ControlTests.test_wait_timeout_leaves_work_running) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.073s
+
+OK
+분석/저장 또는 서버 종료가 계속 진행 중입니다. 강제 종료하지 않았습니다. 잠시 후 종료 BAT를 다시 실행해 확인하세요.

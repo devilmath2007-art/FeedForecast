@@ -1,0 +1,147 @@
+{
+  "models": [
+    "Farm Cycle A",
+    "Farm Cycle B",
+    "Farm Cycle C",
+    "HYBRID_FARM_CYCLE_RF",
+    "Historical Mean",
+    "MA14",
+    "MA30",
+    "MA7",
+    "RELATIVE_STOCK_THRESHOLD_PROXY",
+    "RF-0",
+    "RF-A",
+    "RF-B",
+    "RF-C",
+    "Random Forest",
+    "TWO_STAGE_RF_EXPECTED",
+    "TWO_STAGE_RF_HARD"
+  ],
+  "summary_rows": 48,
+  "csv_cells_5metrics": 240,
+  "graph_checks": [
+    {
+      "scope": "all_product_cases_micro",
+      "metric": "MAE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "all_product_cases_micro",
+      "metric": "RMSE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "all_product_cases_micro",
+      "metric": "MAE_7days",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "all_product_cases_micro",
+      "metric": "Bias",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "all_product_cases_micro",
+      "metric": "WAPE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "national_sum_products_first",
+      "metric": "MAE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "national_sum_products_first",
+      "metric": "RMSE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "national_sum_products_first",
+      "metric": "MAE_7days",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "national_sum_products_first",
+      "metric": "Bias",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "national_sum_products_first",
+      "metric": "WAPE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "product_macro_mean",
+      "metric": "MAE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "product_macro_mean",
+      "metric": "RMSE",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "product_macro_mean",
+      "metric": "MAE_7days",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "product_macro_mean",
+      "metric": "Bias",
+      "models": 16,
+      "match": true
+    },
+    {
+      "scope": "product_macro_mean",
+      "metric": "WAPE",
+      "models": 16,
+      "match": true
+    }
+  ],
+  "importance_tables": [
+    {
+      "id": "research55_053",
+      "rows": 2052,
+      "csv_match": true
+    },
+    {
+      "id": "research55_054",
+      "rows": 76,
+      "csv_match": true
+    },
+    {
+      "id": "research55_055",
+      "rows": 621,
+      "csv_match": true
+    },
+    {
+      "id": "research55_056",
+      "rows": 252,
+      "csv_match": true
+    },
+    {
+      "id": "research55_057",
+      "rows": 324,
+      "csv_match": true
+    },
+    {
+      "id": "research55_058",
+      "rows": 1134,
+      "csv_match": true
+    }
+  ],
+  "png_original_matches": 5
+}

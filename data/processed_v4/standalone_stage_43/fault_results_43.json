@@ -1,0 +1,51 @@
+[
+  {
+    "name": "data_missing",
+    "health_200": true,
+    "http": 503,
+    "expected": 503,
+    "passed": true
+  },
+  {
+    "name": "wrong_project_root",
+    "health_200": true,
+    "http": 503,
+    "expected": 503,
+    "passed": true
+  },
+  {
+    "name": "metadata_missing",
+    "health_200": true,
+    "http": 503,
+    "expected": 503,
+    "passed": true
+  },
+  {
+    "name": "model_file_missing",
+    "health_200": true,
+    "http": 503,
+    "expected": 503,
+    "passed": true
+  },
+  {
+    "name": "wrong_model_version",
+    "health_200": true,
+    "http": 503,
+    "expected": 503,
+    "passed": true
+  },
+  {
+    "name": "wrong_request_date",
+    "health_200": true,
+    "http": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "name": "unsupported_product",
+    "health_200": true,
+    "http": 404,
+    "expected": 404,
+    "passed": true
+  }
+]

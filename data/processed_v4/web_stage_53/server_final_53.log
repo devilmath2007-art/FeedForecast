@@ -1,0 +1,141 @@
+INFO:     Started server process [40768]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:5613 - "GET /web-api/forecast/view?horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1832 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1833 - "GET /web-api/forecast/view?run_id=275afd58646a4b4f91f589b496843d37 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5807 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5807 - "GET /static/css/app.css?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:5567 - "GET /static/js/app.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5807 - "GET /static/js/basic.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:5567 - "GET /static/js/execution.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11431 - "GET /static/js/components/common.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /static/js/components/table.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1952 - "GET /static/js/components/graph.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:9973 - "GET /static/js/components/glossary.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:9324 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/forecast/view?run_id=legacy&horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/table/forecast_farm?date_from=2026-11-22&date_to=2026-11-28&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9324 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13548 - "GET /web-api/forecast/view?run_id=legacy&horizon=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13548 - "GET /web-api/table/forecast_farm?date_from=2026-11-22&date_to=2026-11-22&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1834 - "POST /api/v1/forecast/demand HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13552 - "GET /web-api/execution/check HTTP/1.1" 200 OK
+analysis failure run=e8b03bb174d94f68afcd451bbfb51034 operation=http_request error={'code': 'REQUESTED_DATE_NOT_COMPLETE', 'message': '요청 기준일은 공통 완료 구간에 있어야 합니다.', 'details': {}}
+INFO:     127.0.0.1:13553 - "GET /web-api/execution/check?forecast_base_date=2026-11-22 HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:14345 - "GET /web-api/forecast/view?run_id=275afd58646a4b4f91f589b496843d37&horizon=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14345 - "GET /web-api/table/job_275afd58646a4b4f91f589b496843d37_farm?date_from=2026-11-22&date_to=2026-11-22&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+analysis failure run=1446537b2dc54e3a85c5c1b4fd23c068 operation=http_request error={'code': 'MODEL_DATE_RULE_VIOLATION', 'message': 'training_from <= training_to < forecast_base_date 필요', 'details': {}}
+INFO:     127.0.0.1:14347 - "GET /web-api/execution/check?forecast_base_date=2026-11-20 HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:14354 - "POST /web-api/execution/runs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:14355 - "POST /web-api/execution/runs HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:14356 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14357 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14358 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14359 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14362 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14345 - "GET /web-api/forecast/view?business_id=1&product_id=1&farm_id=1&run_id=275afd58646a4b4f91f589b496843d37&horizon=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14345 - "GET /web-api/table/job_275afd58646a4b4f91f589b496843d37_farm?business_id=1&product_id=1&farm_id=1&date_from=2026-11-22&date_to=2026-11-22&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14363 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14364 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14365 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14367 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14370 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14371 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14372 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14373 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14374 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14375 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14376 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14377 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14378 - "GET /web-api/execution/runs/8621ec839e3c4ffc88ecd2d1610a627c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "POST /web-api/execution/runs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8332 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3440 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3440 - "GET /static/css/app.css?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:13880 - "GET /static/js/app.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:3440 - "GET /static/js/basic.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:13880 - "GET /static/js/execution.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12893 - "GET /static/js/components/common.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:2140 - "GET /static/js/components/table.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:8081 - "GET /static/js/components/graph.js?v=53 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2336 - "GET /static/js/components/glossary.js?v=53 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:8081 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/execution/options HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/forecast/view?run_id=legacy&horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/table/forecast_farm?date_from=2026-11-22&date_to=2026-11-28&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/execution/runs/7cb18694d4a04b1d9cbf891acd96cee8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8081 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/basic/screen/M04 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/table/basic_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "POST /web-api/execution/runs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5930 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5930 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5930 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5930 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5930 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5930 - "GET /web-api/table/job_0ae249ddd2cf4cd08d153e85c1ec5c3b_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8827 - "GET /web-api/execution/check?forecast_base_date=2026-11-21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "POST /web-api/execution/runs HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/d1ab4e5ba5f54b90b332d7ce3883be5c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/d1ab4e5ba5f54b90b332d7ce3883be5c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/d1ab4e5ba5f54b90b332d7ce3883be5c HTTP/1.1" 200 OK
+web job failed d1ab4e5ba5f54b90b332d7ce3883be5c
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 67, in _run
+    r=self.resources;scope=info['scope'];evidence=self.check(scope['forecast_base_date']);info.update({k:v for k,v in evidence.items() if k not in ['message']})
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 47, in check
+    before=self.signatures();b=r.bundle();resolved=r.require(r.service.resolve_forecast_base_date(b,as_of=base));m=r.require(r.service.get_model_info()).data['metadata']
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\api\dependencies.py", line 38, in require
+    raise AnalysisError((result.error or {})['code'],(result.error or {}).get('message','분석 실패'),result.status)
+feedforecast.exceptions.AnalysisError: 요청 기준일은 공통 완료 구간에 있어야 합니다.
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/d1ab4e5ba5f54b90b332d7ce3883be5c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/d1ab4e5ba5f54b90b332d7ce3883be5c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/d1ab4e5ba5f54b90b332d7ce3883be5c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs/0ae249ddd2cf4cd08d153e85c1ec5c3b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/table/job_0ae249ddd2cf4cd08d153e85c1ec5c3b_statistics?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/execution/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/forecast/view?run_id=legacy&horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/table/forecast_farm?date_from=2026-11-22&date_to=2026-11-28&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8&horizon=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?date_from=2026-11-22&date_to=2026-11-28&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/forecast/view?run_id=7cb18694d4a04b1d9cbf891acd96cee8&horizon=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12239 - "GET /web-api/table/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?date_from=2026-11-22&date_to=2026-11-22&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12252 - "GET /web-api/download/job_7cb18694d4a04b1d9cbf891acd96cee8_farm?date_from=2026-11-22&date_to=2026-11-22&q=&direction=asc HTTP/1.1" 200 OK

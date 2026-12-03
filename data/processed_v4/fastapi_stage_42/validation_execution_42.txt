@@ -1,0 +1,17 @@
+/health 200 0.02
+/openapi.json 200 0.038
+/docs 200 0.023
+/redoc 200 0.015
+/api/v1/models/current 200 0.164
+/api/v1/data/status 200 4.532
+/api/v1/status 200 3.494
+first_demand 200 15.898
+warm_demand 200 9.937
+first_full 200 22.865
+subsequent_full 200 22.321
+inventory/projection_saved_reuse 200 12.005
+inventory/risk_saved_reuse 200 11.634
+purchase/recommendation_saved_reuse 200 15.998
+evaluation 200 0.091
+evaluation_zero_actual 200 0.091
+{"unit_tests": {"stage41": 74, "stage42": 35}, "http_checks": 391, "passed": 391, "port": 8000, "port_8000_occupied": false, "actual_uvicorn_HTTP": true, "server_shutdown": true, "preservation": {"files": 2431, "changed": [], "missing": [], "status": "PASS"}}

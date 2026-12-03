@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "required_outputs": 10,
+  "csv_utf8_bom": true,
+  "png_count": 7,
+  "png_integrity": "PASS",
+  "latest_csv_archive_match": true,
+  "protected_files": 565
+}

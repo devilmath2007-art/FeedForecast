@@ -1,0 +1,144 @@
+{
+  "runs": [
+    {
+      "id": "archive_1",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 3,
+      "metadata_matches": true
+    },
+    {
+      "id": "archive_2",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 9,
+      "metadata_matches": true
+    },
+    {
+      "id": "archive_3",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 9,
+      "metadata_matches": true
+    },
+    {
+      "id": "archive_4",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 23,
+      "metadata_matches": true
+    },
+    {
+      "id": "archive_5",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 23,
+      "metadata_matches": true
+    },
+    {
+      "id": "archive_6",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 27,
+      "metadata_matches": true
+    },
+    {
+      "id": "34862469df764aee9342d76f03d9e2bb",
+      "state": "FAILED",
+      "partial": true,
+      "tables": 0,
+      "metadata_matches": true
+    },
+    {
+      "id": "60c127b2e514426785523ad78e8cfa80",
+      "state": "COMPLETED",
+      "partial": true,
+      "tables": 4,
+      "metadata_matches": true
+    },
+    {
+      "id": "6eeb6260b1644c488f34e36e8a8d5f0b",
+      "state": "FAILED",
+      "partial": false,
+      "tables": 0,
+      "metadata_matches": true
+    },
+    {
+      "id": "3ed6d5bcc6104eb2a6ae66ea047b7600",
+      "state": "COMPLETED",
+      "partial": true,
+      "tables": 10,
+      "metadata_matches": true
+    },
+    {
+      "id": "737573912aff4d9ab804d31b959db9cd",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 14,
+      "metadata_matches": true
+    },
+    {
+      "id": "d1ab4e5ba5f54b90b332d7ce3883be5c",
+      "state": "FAILED",
+      "partial": true,
+      "tables": 0,
+      "metadata_matches": true
+    },
+    {
+      "id": "0ae249ddd2cf4cd08d153e85c1ec5c3b",
+      "state": "COMPLETED",
+      "partial": true,
+      "tables": 3,
+      "metadata_matches": true
+    },
+    {
+      "id": "7cb18694d4a04b1d9cbf891acd96cee8",
+      "state": "COMPLETED",
+      "partial": true,
+      "tables": 3,
+      "metadata_matches": true
+    },
+    {
+      "id": "8621ec839e3c4ffc88ecd2d1610a627c",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 9,
+      "metadata_matches": true
+    },
+    {
+      "id": "b5b94d757b374290b79496aa83733dd6",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 9,
+      "metadata_matches": true
+    },
+    {
+      "id": "275afd58646a4b4f91f589b496843d37",
+      "state": "COMPLETED",
+      "partial": false,
+      "tables": 3,
+      "metadata_matches": true
+    }
+  ],
+  "states": {
+    "COMPLETED": 14,
+    "FAILED": 3
+  },
+  "partial_forecast": {
+    "rows": 7,
+    "plot_points": 7,
+    "csv_and_plot_match": true
+  },
+  "full_partial_comparison": {
+    "same_conditions": false,
+    "total": 1890,
+    "export_rows": 20,
+    "csv_exact": true,
+    "decimal_differences_match": true
+  },
+  "new_findings": {
+    "inflight_comparison_response_overwrote_changed_selection": true,
+    "refresh_reset_selectors_but_kept_old_comparison": true,
+    "observed_old_total": 8475
+  }
+}

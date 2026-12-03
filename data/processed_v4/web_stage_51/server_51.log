@@ -1,0 +1,76 @@
+INFO:     Started server process [27104]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+FeedForecast API: http://127.0.0.1:8000
+Swagger UI: http://127.0.0.1:8000/docs
+종료: Ctrl+C
+INFO:     127.0.0.1:14434 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14434 - "GET /static/css/app.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10125 - "GET /static/js/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14434 - "GET /static/js/components/graph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10125 - "GET /static/js/components/common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12443 - "GET /static/js/components/glossary.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9392 - "GET /static/js/components/table.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14434 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14434 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:10125 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10125 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6349 - "GET /web-api/table/forecast_weekly?page=2&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6349 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=%EB%B0%B0%ED%95%A9%EC%82%AC%EB%A3%8C&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10236 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10236 - "GET /static/css/app.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14467 - "GET /static/js/app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:10236 - "GET /static/js/components/common.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:14467 - "GET /static/js/components/graph.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:13801 - "GET /static/js/components/table.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2219 - "GET /static/js/components/glossary.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2219 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2219 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2219 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2118 - "GET /web-api/dashboard?business_id=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2118 - "GET /web-api/table/forecast_weekly?business_id=2&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2118 - "GET /web-api/download/forecast_weekly?business_id=2&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2118 - "GET /web-api/table/forecast_farm?business_id=2&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2118 - "GET /web-api/dashboard?business_id=2&product_id=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2118 - "GET /web-api/table/forecast_farm?business_id=2&product_id=10&farm_id=11&date_from=2026-11-23&date_to=2026-11-23&page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14669 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8071 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8071 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8071 - "GET /web-api/graph/business_forecast_png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5134 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5135 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5136 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5138 - "GET /web-api/table/forecast_weekly?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5139 - "GET /web-api/download/forecast_weekly?business_id=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5140 - "GET /web-api/graph/business_forecast_png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5141 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5142 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5148 - "GET /api/v1/data/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5149 - "GET /api/v1/models/current HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5150 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5151 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5152 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5153 - "POST /api/v1/forecast/demand HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:5154 - "POST /api/v1/inventory/projection HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:5155 - "POST /api/v1/inventory/risk HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:5156 - "POST /api/v1/purchase/recommendation HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:5157 - "POST /api/v1/analysis/run HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:5158 - "POST /api/v1/evaluation/forecast HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:5159 - "GET /web-api/table/unknown HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:5160 - "GET /web-api/graph/unknown HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:5161 - "GET /static/../../AGENTS.md HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:14796 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14796 - "GET /static/css/app.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1657 - "GET /static/js/app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:1657 - "GET /static/js/components/graph.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:14796 - "GET /static/js/components/common.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:11693 - "GET /static/js/components/table.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:4027 - "GET /static/js/components/glossary.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:4027 - "GET /web-api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4027 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4027 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11653 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11653 - "GET /web-api/table/forecast_weekly?date_from=2026-11-28&date_to=2026-11-22&page=1&page_size=20&q=&direction=asc HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:11653 - "GET /web-api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11653 - "GET /web-api/table/forecast_weekly?page=1&page_size=20&q=&direction=asc HTTP/1.1" 200 OK

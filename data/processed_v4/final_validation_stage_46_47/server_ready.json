@@ -1,0 +1,18 @@
+{
+  "project_root": "C:\\FeedForecast_Final_Test_46_47_ff6d8f42\\Portable Project",
+  "data_dir": "C:\\FeedForecast_Final_Test_46_47_ff6d8f42\\Portable Project\\data\\oracle_v4",
+  "model_dir": "C:\\FeedForecast_Final_Test_46_47_ff6d8f42\\Portable Project\\data\\operational_models_v4_39_1",
+  "cwd": "C:\\FeedForecast_Final_Test_46_47_ff6d8f42\\External CWD",
+  "python": "C:\\Users\\User\\.conda\\envs\\condamin\\python.exe",
+  "cached_models_before_first_analysis": 0,
+  "data_loaded_before_first_analysis": false,
+  "operational_loaded_before_first_analysis": false,
+  "import_paths": [
+    "C:\\FeedForecast_Final_Test_46_47_ff6d8f42\\Portable Project",
+    "C:\\Users\\User\\.conda\\envs\\condamin\\python312.zip",
+    "C:\\Users\\User\\.conda\\envs\\condamin\\DLLs",
+    "C:\\Users\\User\\.conda\\envs\\condamin\\Lib",
+    "C:\\Users\\User\\.conda\\envs\\condamin",
+    "C:\\Users\\User\\.conda\\envs\\condamin\\Lib\\site-packages"
+  ]
+}

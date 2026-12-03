@@ -1,0 +1,46 @@
+{
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "dashboard_business_2_kg": "96324.88",
+  "common_axis_max_display": "99798",
+  "partial_month_rows": [
+    {
+      "date": "2021-12-01",
+      "kg": "4371.46",
+      "observed_days": 12
+    },
+    {
+      "date": "2022-01-01",
+      "kg": "722.31",
+      "observed_days": 5
+    }
+  ],
+  "download_path": "C:\\Users\\User\\Downloads\\period67_monthly.csv",
+  "draft_product_2_sort_kept_product_1_csv": true,
+  "moving_legend_ma7_hidden_others_visible": true,
+  "seven_date_ticks_visible": true,
+  "period_correlation_points": 7,
+  "partial_inventory_scenarios": [
+    "BASE",
+    "NO_FUTURE_RECEIPTS"
+  ],
+  "partial_inventory_freshness": "SAME; PARTIAL/PARTIAL;30/30",
+  "scope_import": {
+    "business_id": "1",
+    "product_id": "1",
+    "farm_id": "4",
+    "base": "2026-11-21",
+    "execution_state": "아직 실행하지 않았습니다."
+  },
+  "console_errors_warnings": 0,
+  "unsupported_purchase_history": "부분 inventory-only 실행을 M17에서 유지하면 해당 단계 결과 없음 안내; 이전 결과를 현재 성공으로 표시하지 않음",
+  "actual_browser": true,
+  "history_comparison_enabled_then_condition_change_disabled_csv": true,
+  "importance_model": "RF-A",
+  "importance_rows": 17,
+  "importance_business_id": "1",
+  "importance_product_id": "1",
+  "final_console_errors_warnings": 0
+}

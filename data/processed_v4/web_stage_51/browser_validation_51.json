@@ -1,0 +1,105 @@
+{
+  "method": "실제 in-app browser, CUA/Playwright UI 조작과DOM/스크린샷 관찰",
+  "checks": [
+    {
+      "name": "initial_dashboard",
+      "observation": "실제 run_api.py 서버에서 카드·소수점/천 단위·기준일/모델·출처 표시",
+      "status": "PASS"
+    },
+    {
+      "name": "pagination",
+      "observation": "27행의 2페이지에서7행 표시 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "search",
+      "observation": "배합사료 검색9행 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "graph_zoom",
+      "observation": "실제 사업자별 SVG 모달과125% 확대 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "registered_png",
+      "observation": "기존 PNG 원본 모달과등록된 로컬PNG 요청 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "term_click",
+      "observation": "수요 예측 클릭으로 단어별 의미·정의·수식·활용·한계 표시",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard_tooltip",
+      "observation": "키보드 포커스에서 툴팁, Enter로 용어 모달 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "screen_terms",
+      "observation": "화면 하단 details 펼침에서 같은 단일 사전 설명 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "dictionary",
+      "observation": "전체 사전에서 MAE 검색1개 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "navigation",
+      "observation": "21개 메뉴 존재, M07 이동 시 준비 중 안내 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "menu_collapse",
+      "observation": "영역별 메뉴 접기/펼치기 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "business_filter",
+      "observation": "사업자2 필터9행과그래프1개 막대 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "combined_filters",
+      "observation": "사업자2·농가11·상품10·2026-11-23 조건의1행 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "download",
+      "observation": "브라우저에서 forecast_weekly.csv 실제 다운로드 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "new_run_unconnected",
+      "observation": "신규 분석 안내 표시, 일괄 실행 버튼 disabled 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive",
+      "observation": "390×844 viewport에서 실제 clientWidth375, pageWidth375, 메뉴 열기/사전 이동 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "failure_recovery",
+      "observation": "역순 기간의 서버 오류 안내·조회 실패·요약 수치 제거, 초기화 후 복구 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "local_assets",
+      "observation": "실제 문서 script/CSS가127.0.0.1 자원임을 확인",
+      "status": "PASS"
+    },
+    {
+      "name": "console",
+      "observation": "성공 동작 및 의도한 오류/복구 후 브라우저 error 로그0 확인",
+      "status": "PASS"
+    }
+  ],
+  "OS_internet_disconnected": false,
+  "physical_touch_device_test": false,
+  "mouse_hover_exercised": false,
+  "tooltip_focus_and_click_exercised": true,
+  "viewport_override_reset": true
+}
