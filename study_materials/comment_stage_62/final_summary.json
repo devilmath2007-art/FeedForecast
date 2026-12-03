@@ -1,0 +1,38 @@
+{
+  "completed_at": "2026-12-02T21:36:14.441693+09:00",
+  "total_requested_including_sample": 61,
+  "protected_sample_sources": 1,
+  "newly_commented_files": 60,
+  "passed": 60,
+  "failed": 0,
+  "pending": 0,
+  "added_korean_comment_lines": 557,
+  "group_counts": {
+    "62-1": 23,
+    "62-2": 9,
+    "62-3": 19,
+    "62-4": 9
+  },
+  "indexed_rows": 363,
+  "indexed_named_functions": 303,
+  "final_static_validation": "PASS",
+  "preservation": {
+    "method": "작업 전후 기존 파일 크기·mtime_ns 비교; 허용 대상 원본/복원 SHA256 및 샘플4개 SHA256 별도 확인",
+    "existing_files": 3229,
+    "changed_existing_files": 60,
+    "allowed_changed_files": 60,
+    "outside_scope_changes": [],
+    "deleted_existing_files": [],
+    "new_outside_artifact_files": [],
+    "protected_samples": 4,
+    "sample_hashes_match": true,
+    "excluded": [
+      "study_materials/comment_stage_62",
+      "__pycache__",
+      ".pytest_cache"
+    ]
+  },
+  "research_execution": 0,
+  "model_training": 0,
+  "server_execution": 0
+}

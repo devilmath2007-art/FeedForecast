@@ -1,0 +1,422 @@
+[
+  {
+    "group": "62-1",
+    "path": "analysis/01_monthly_analysis.py",
+    "lines": 63,
+    "bytes": 1734,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis/02_correlation_analysis.py",
+    "lines": 80,
+    "bytes": 2292,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis/03_time_series_analysis.py",
+    "lines": 0,
+    "bytes": 0,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/04_daily_demand_analysis.py",
+    "lines": 300,
+    "bytes": 8263,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/06_farm_order_analysis.py",
+    "lines": 140,
+    "bytes": 3843,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/07_order_interval_quantity.py",
+    "lines": 136,
+    "bytes": 3531,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/08_farm_herd_analysis.py",
+    "lines": 148,
+    "bytes": 4000,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/09_herd_order_relationship.py",
+    "lines": 241,
+    "bytes": 6151,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/10_order_consumption_analysis.py",
+    "lines": 253,
+    "bytes": 6561,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/11_order_pattern_analysis.py",
+    "lines": 296,
+    "bytes": 7482,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/12_demand_time_series.py",
+    "lines": 176,
+    "bytes": 4274,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/13_train_test_split.py",
+    "lines": 166,
+    "bytes": 4391,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/14_moving_average_forecast.py",
+    "lines": 347,
+    "bytes": 9268,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/15_random_forest_forecast.py",
+    "lines": 540,
+    "bytes": 13913,
+    "functions": 1
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/16_farm_cycle_forecast.py",
+    "lines": 337,
+    "bytes": 30544,
+    "functions": 11
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/16_1_extended_rf_forecast.py",
+    "lines": 241,
+    "bytes": 18725,
+    "functions": 15
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/16_2_farm_herd_forecast.py",
+    "lines": 194,
+    "bytes": 18631,
+    "functions": 4
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/16_3_two_stage_rf_forecast.py",
+    "lines": 51,
+    "bytes": 5755,
+    "functions": 2
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/16_4_hybrid_forecast.py",
+    "lines": 42,
+    "bytes": 4902,
+    "functions": 2
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/16_5_farm_stock_depletion_analysis.py",
+    "lines": 304,
+    "bytes": 35530,
+    "functions": 9
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/17_model_comparison.py",
+    "lines": 482,
+    "bytes": 58182,
+    "functions": 21
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/18_future_demand_forecast.py",
+    "lines": 6,
+    "bytes": 195,
+    "functions": 0
+  },
+  {
+    "group": "62-1",
+    "path": "analysis_v4/22_model_stability_validation.py",
+    "lines": 34,
+    "bytes": 3859,
+    "functions": 1
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/16_additional_common.py",
+    "lines": 190,
+    "bytes": 13117,
+    "functions": 18
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/operational_forecast_v4.py",
+    "lines": 263,
+    "bytes": 29930,
+    "functions": 23
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/date_rule_revision_v4.py",
+    "lines": 158,
+    "bytes": 16319,
+    "functions": 12
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/19_inventory_projection.py",
+    "lines": 3,
+    "bytes": 163,
+    "functions": 0
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/20_inventory_risk_analysis.py",
+    "lines": 3,
+    "bytes": 163,
+    "functions": 0
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/21_purchase_recommendation.py",
+    "lines": 3,
+    "bytes": 156,
+    "functions": 0
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/inventory_analysis_v4.py",
+    "lines": 230,
+    "bytes": 29881,
+    "functions": 18
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/model_stability_core_40_4.py",
+    "lines": 123,
+    "bytes": 16441,
+    "functions": 11
+  },
+  {
+    "group": "62-2",
+    "path": "analysis_v4/model_stability_stats_40_4.py",
+    "lines": 127,
+    "bytes": 14866,
+    "functions": 9
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/analysis_service.py",
+    "lines": 80,
+    "bytes": 6544,
+    "functions": 19
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/data_loader.py",
+    "lines": 111,
+    "bytes": 9628,
+    "functions": 8
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/data_validation.py",
+    "lines": 41,
+    "bytes": 3069,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/data_versions.py",
+    "lines": 213,
+    "bytes": 15496,
+    "functions": 13
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/date_manager.py",
+    "lines": 14,
+    "bytes": 945,
+    "functions": 4
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/demand_forecast.py",
+    "lines": 19,
+    "bytes": 2047,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/inventory_projection.py",
+    "lines": 27,
+    "bytes": 2878,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/inventory_risk.py",
+    "lines": 14,
+    "bytes": 1752,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/purchase_recommendation.py",
+    "lines": 12,
+    "bytes": 1253,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/model_evaluation.py",
+    "lines": 51,
+    "bytes": 5250,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/model_manager.py",
+    "lines": 52,
+    "bytes": 4169,
+    "functions": 6
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/saved_forecast.py",
+    "lines": 67,
+    "bytes": 4237,
+    "functions": 5
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/basic_web_analysis.py",
+    "lines": 86,
+    "bytes": 8621,
+    "functions": 6
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/web_period.py",
+    "lines": 189,
+    "bytes": 20784,
+    "functions": 13
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/web_inventory_execution.py",
+    "lines": 69,
+    "bytes": 5191,
+    "functions": 3
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/web_jobs.py",
+    "lines": 179,
+    "bytes": 15580,
+    "functions": 15
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/web_reanalysis.py",
+    "lines": 68,
+    "bytes": 6158,
+    "functions": 1
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/web_freshness.py",
+    "lines": 54,
+    "bytes": 5239,
+    "functions": 5
+  },
+  {
+    "group": "62-3",
+    "path": "feedforecast/web_research_evaluation.py",
+    "lines": 35,
+    "bytes": 3493,
+    "functions": 1
+  },
+  {
+    "group": "62-4",
+    "path": "etl/01_business_transform.py",
+    "lines": 47,
+    "bytes": 1296,
+    "functions": 0
+  },
+  {
+    "group": "62-4",
+    "path": "etl/build_oracle_v3.py",
+    "lines": 214,
+    "bytes": 20152,
+    "functions": 5
+  },
+  {
+    "group": "62-4",
+    "path": "etl/build_oracle_v4.py",
+    "lines": 132,
+    "bytes": 10615,
+    "functions": 3
+  },
+  {
+    "group": "62-4",
+    "path": "etl/prepare_analysis_v4.py",
+    "lines": 49,
+    "bytes": 4326,
+    "functions": 1
+  },
+  {
+    "group": "62-4",
+    "path": "etl/v3_common.py",
+    "lines": 30,
+    "bytes": 1342,
+    "functions": 6
+  },
+  {
+    "group": "62-4",
+    "path": "etl/v4_common.py",
+    "lines": 41,
+    "bytes": 2401,
+    "functions": 8
+  },
+  {
+    "group": "62-4",
+    "path": "etl/validate_oracle_v3.py",
+    "lines": 211,
+    "bytes": 29580,
+    "functions": 8
+  },
+  {
+    "group": "62-4",
+    "path": "etl/validate_oracle_v4.py",
+    "lines": 184,
+    "bytes": 22828,
+    "functions": 7
+  },
+  {
+    "group": "62-4",
+    "path": "etl/validate_analysis_v4.py",
+    "lines": 78,
+    "bytes": 8969,
+    "functions": 3
+  }
+]

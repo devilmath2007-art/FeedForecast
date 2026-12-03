@@ -1,0 +1,16 @@
+{
+  "signature": "cf0cd7264f3bfda6bdcaea88efb21f6eb9cd7931e15e67a98ae42ee7bc4e9d4c",
+  "business_id": 3,
+  "product_id": 22,
+  "role": "classifier",
+  "rows": 121590,
+  "features": 21,
+  "elapsed_seconds": 2.312,
+  "sha256": "e392ff8c83db864790cd6ff74f64507b6f7d4e3e4a879a38d91be01bef13a5c2",
+  "file": "b3_p22_classifier.joblib",
+  "n_estimators": 100,
+  "max_depth": 12,
+  "min_samples_leaf": 5,
+  "random_state": 42,
+  "n_jobs": -1
+}

@@ -1,0 +1,5 @@
+﻿path,line,kind,note
+C:\PythonStudy\FeedForecast\analysis\03_time_series_analysis.py,1,기존 구현 상태,작업 전 0바이트 빈 파일이었다. 구현되지 않은 분석을 추정하지 않고 한글 설명 한 줄만 추가했다. 마지막 개행 없음과 빈 실행 AST를 보존했다.
+C:\PythonStudy\FeedForecast\analysis_v4\16_additional_common.py,42,주석 변경의 바이트 해시 영향,source_signature는 연구 소스 바이트를 포함한다. 주석 변경 뒤 기존 특징/모델 캐시 서명 검사가 달라질 수 있다. 기존 캐시·모델·서명 기록을 수정하거나 연구를 실행하지 않았다.
+C:\PythonStudy\FeedForecast\etl\v4_common.py,46,과거 보존 기준 영향,과거 보호 목록의 분석·ETL 소스 해시는 주석 추가에도 달라진다. 기존 연구 보존 검사 재실행 시 불일치 가능성이 있다. 과거 보호 기록은 그대로 두고 이번 원본 백업·복원 바이트/AST/토큰 근거를 별도 보관한다.
+C:\PythonStudy\FeedForecast\etl\prepare_analysis_v4.py,9,기존 생성기 실행 주의,과거 준비 함수는 analysis_v4 파일을 생성/덮어쓰는 문자열 치환 도구다. 이번에 실행하지 않았으며 함수 실행 시 추가 주석도 덮어써질 수 있다.

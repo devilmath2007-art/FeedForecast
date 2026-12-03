@@ -1,0 +1,119 @@
+{
+  "businesses": {
+    "business_id": "integrated.businesses.business_id Bnnn→n",
+    "business_number": "기존 사업자 ETL의 n:010d 테스트 번호",
+    "business_name": "integrated.businesses.business_name"
+  },
+  "products": {
+    "product_id": "(business_id, integrated.products.product_id)→1..9",
+    "business_id": "integrated.inventory_policy.business_id→숫자",
+    "product_code": "integrated.products.product_id",
+    "product_name": "integrated.products.product_name",
+    "livestock_type": "original.generate.py 및 참고자료: 한우",
+    "feeding_stage": "사용자 승인 ALL",
+    "package_weight_kg": "사용자 승인 P001:20/P002:25/P003:500",
+    "safety_stock_kg": "integrated.inventory_policy.safety_stock_kg (사업자,상품) 조회",
+    "supply_status": "원본 무차단 시뮬레이션 AVAILABLE",
+    "supply_status_changed_at": "이동한 업무 시작일"
+  },
+  "farms": {
+    "farm_id": "integrated.farms.farm_id→숫자",
+    "business_id": "integrated.farms.business_id→숫자",
+    "farm_name": "가상 농가 + 원 farm_id",
+    "delivery_lead_days": "Oracle DEFAULT 0 (컬럼 생략)"
+  },
+  "suppliers": {
+    "supplier_id": "integrated.suppliers.supplier_id→숫자",
+    "business_id": "사용자 승인 S001/S002:B001,S003/S004:B002,S005/S006:B003",
+    "supplier_name": "integrated.suppliers.supplier_name"
+  },
+  "supplier_products": {
+    "supplier_product_id": "승인된 업체×3종 순서 1..18",
+    "supplier_id": "승인된 6개 업체 숫자 ID",
+    "product_id": "해당 업체 사업자 + 원 상품 ID 대응",
+    "lead_time_days": "integrated.supplier_products.lead_time_days (원상품,1차/2차) 유지"
+  },
+  "farm_daily_consumptions": {
+    "consumption_id": "original.farm_daily_consumption 행 번호 (헤더 제외 1부터)",
+    "farm_id": "original.farm_daily_consumption.farm_id→숫자",
+    "product_id": "농가 소속 사업자 + original.farm_daily_consumption.product_id",
+    "usage_date": "original.farm_daily_consumption.date +1421일",
+    "consumed_kg": "original.farm_daily_consumption.consumption_kg, 사업자/상품 합계 보존 2자리 배분",
+    "data_source": "SIMULATED"
+  },
+  "orders": {
+    "order_id": "integrated.customer_orders.order_id→숫자",
+    "farm_id": "integrated.customer_orders.farm_id→숫자",
+    "ordered_at": "integrated.customer_orders.order_date +1421일",
+    "expected_delivery_date": "integrated.customer_orders.requested_delivery_date +1421일",
+    "order_status": "실제 발생한 모의 주문 CONFIRMED (이행 상태 아님)",
+    "data_source": "SIMULATED"
+  },
+  "order_items": {
+    "order_item_id": "원 주문과 1:1, 주문 숫자 ID",
+    "order_id": "integrated.customer_orders.order_id→숫자",
+    "product_id": "원 주문 (business_id,product_id)→숫자",
+    "ordered_qty_kg": "배분된 원 주문 출고 합계 + 원본 remaining_kg HALF_UP"
+  },
+  "purchase_orders": {
+    "purchase_order_id": "integrated.purchase_orders.purchase_order_id→숫자",
+    "ordered_at": "integrated.purchase_orders.purchase_date +1421일",
+    "purchase_order_status": "발생한 모의 발주 CONFIRMED (이행 상태 별도 계산)"
+  },
+  "purchase_order_items": {
+    "purchase_order_item_id": "원 발주와 1:1, 발주 숫자 ID",
+    "purchase_order_id": "integrated.purchase_orders.purchase_order_id→숫자",
+    "supplier_product_id": "원 상품/업체 1차·2차 → 동일 사업자의 해당 1차·2차 공급상품 ID",
+    "ordered_qty_kg": "integrated.purchase_orders.ordered_kg HALF_UP",
+    "expected_receipt_date": "integrated.purchase_orders.expected_receipt_date +1421일"
+  },
+  "receipts": {
+    "receipt_id": "integrated.receipts.receipt_id→숫자",
+    "receipt_status": "발생한 모의 입고 CONFIRMED",
+    "received_at": "integrated.receipts.receipt_date +1421일"
+  },
+  "receipt_items": {
+    "receipt_item_id": "원 입고와 1:1, 입고 숫자 ID",
+    "receipt_id": "integrated.receipts.receipt_id→숫자",
+    "purchase_order_item_id": "integrated.receipts.purchase_order_id→발주 상세 숫자 ID",
+    "lot_id": "integrated.receipts.lot_id→숫자",
+    "received_qty_kg": "integrated.receipts.receipt_kg HALF_UP",
+    "movement_id": "원 stock_movements의 RECEIPT 및 source_ref=원 receipt_id 행 숫자 ID"
+  },
+  "lots": {
+    "lot_id": "integrated.lots.lot_id→숫자",
+    "product_id": "integrated.lots (business_id,product_id)→숫자",
+    "lot_number": "integrated.lots.lot_id 문자열 유지",
+    "manufactured_on": "자료 없음 NULL (제조일 임의 생성 없음)",
+    "expires_on": "integrated.lots.received_date +1421일 + 모의 365/180/365일",
+    "quality_status": "원본 정상 품질/무차단 모의 가정 AVAILABLE",
+    "quality_status_changed_at": "integrated.lots.received_date +1421일"
+  },
+  "stock_movements": {
+    "movement_id": "integrated.stock_movements 행 번호, 헤더 제외 1부터",
+    "lot_id": "integrated.stock_movements.lot_id→숫자",
+    "quantity_delta_kg": "원 초기/입고 quantity_change_kg HALF_UP, 원 출고는 배분 상세 수량의 음수",
+    "idempotency_key": "V3:{원 movement_type}:{원 lot_id}:{원 source_ref}",
+    "reason": "INITIAL은 모의 초기재고, 입출고 연결 행은 NULL",
+    "occurred_at": "integrated.stock_movements.movement_date +1421일"
+  },
+  "shipments": {
+    "shipment_id": "integrated.shipments.shipment_id→숫자 (원행별 헤더)",
+    "shipment_status": "발생한 모의 출고 CONFIRMED",
+    "shipped_at": "integrated.shipments.shipment_date +1421일"
+  },
+  "shipment_items": {
+    "shipment_item_id": "원 출고와 1:1, 출고 숫자 ID",
+    "shipment_id": "integrated.shipments.shipment_id→숫자",
+    "order_item_id": "integrated.shipments.order_id→주문 상세 숫자 ID",
+    "lot_id": "integrated.shipments.lot_id→숫자",
+    "shipped_qty_kg": "integrated.shipments.shipment_kg 절사/올림 사이 정수 센트 흐름 배분",
+    "movement_id": "원 stock_movements의 SHIPMENT 및 source_ref=원 shipment_id 행 숫자 ID"
+  },
+  "forecast_configs": {
+    "config_id": "상품 1..9 × BASELINE/RANDOM_FOREST 순서 1..18",
+    "product_id": "사업자별 상품 숫자 ID 1..9",
+    "model_code": "BASELINE,RANDOM_FOREST",
+    "horizon_days": "설계 1차 서비스 7일"
+  }
+}

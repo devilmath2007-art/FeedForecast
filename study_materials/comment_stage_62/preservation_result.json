@@ -1,0 +1,16 @@
+{
+  "method": "작업 전후 기존 파일 크기·mtime_ns 비교; 허용 대상 원본/복원 SHA256 및 샘플4개 SHA256 별도 확인",
+  "existing_files": 3229,
+  "changed_existing_files": 60,
+  "allowed_changed_files": 60,
+  "outside_scope_changes": [],
+  "deleted_existing_files": [],
+  "new_outside_artifact_files": [],
+  "protected_samples": 4,
+  "sample_hashes_match": true,
+  "excluded": [
+    "study_materials/comment_stage_62",
+    "__pycache__",
+    ".pytest_cache"
+  ]
+}

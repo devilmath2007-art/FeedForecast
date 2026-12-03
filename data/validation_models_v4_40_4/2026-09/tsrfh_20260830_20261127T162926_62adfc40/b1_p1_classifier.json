@@ -1,0 +1,16 @@
+{
+  "signature": "2a523550e1de2b183b463ef6662abf05bae298e054309d64bb1853c8ca2213f3",
+  "business_id": 1,
+  "product_id": 1,
+  "role": "classifier",
+  "rows": 119490,
+  "features": 21,
+  "elapsed_seconds": 2.016,
+  "sha256": "5529d7eb07eb2e6689ddc6f55d6fca735d46daf2efb7c2542216ed24269158af",
+  "file": "b1_p1_classifier.joblib",
+  "n_estimators": 100,
+  "max_depth": 12,
+  "min_samples_leaf": 5,
+  "random_state": 42,
+  "n_jobs": -1
+}

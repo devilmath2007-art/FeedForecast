@@ -1,0 +1,26 @@
+{
+  "valid_insertion": "PASS",
+  "negative_controls": [
+    {
+      "test": "code",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "test": "space",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "test": "string",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "test": "newline",
+      "result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "test": "original_comment",
+      "result": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "targets_modified": false
+}

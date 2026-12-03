@@ -1,0 +1,2 @@
+from pathlib import Path
+R=Path(__file__).resolve().parents[2];p=R/'web/static/js/app.js';s=p.read_text(encoding='utf-8');s=s.replace("if(['M15','M16','M17','M18'].includes(currentMenu))return inventory.open", "if(currentMenu==='M01')return refresh();if(['M15','M16','M17','M18'].includes(currentMenu))return inventory.open");s=s.replace('});await refresh();}catch(error)','});}catch(error)');p.write_text(s,encoding='utf-8')
