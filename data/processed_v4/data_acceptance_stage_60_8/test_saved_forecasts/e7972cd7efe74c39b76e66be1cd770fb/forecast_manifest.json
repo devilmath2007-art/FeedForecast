@@ -1,0 +1,25 @@
+{
+  "format_version": 2,
+  "reference_base": "MANIFEST_DIRECTORY",
+  "result": {
+    "path": "result.json",
+    "sha256": "561ebcf48cae891dc0eb7f129227c9319751d36b884ad0a5b1bbdcd5da8afb2f"
+  },
+  "tables": {
+    "farm": {
+      "path": "farm.csv",
+      "sha256": "a469fd30fcdd427f93dd0a8f9f2e7d6fddc8fa89a24bc4e168ed591f70eb69e1"
+    },
+    "product": {
+      "path": "product.csv",
+      "sha256": "5bebeafd9dcf68703c47cb5bef3e60687ef8168506fc949d02e5e873c77ec9a1"
+    },
+    "weekly": {
+      "path": "weekly.csv",
+      "sha256": "f2613deb05e0bc860dbe49a0ad54e79dccdb8ad2f26f7c9d769ce29f1118cbe9"
+    }
+  },
+  "audit": {
+    "absolute_directory": "C:\\PythonStudy\\FeedForecast\\t68 test mr9ckyy9\\data\\processed_v4\\web_runs_stage_53\\e7972cd7efe74c39b76e66be1cd770fb\\exports\\794436c5466e41af96ac254a49001d6a"
+  }
+}

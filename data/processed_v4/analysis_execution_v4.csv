@@ -1,0 +1,13 @@
+﻿script,returncode,elapsed_seconds,status
+04_daily_demand_analysis.py,0,1.01,PASS
+05_demand_statistics.py,0,0.74,PASS
+06_farm_order_analysis.py,0,0.86,PASS
+07_order_interval_quantity.py,0,2.81,PASS
+08_farm_herd_analysis.py,0,1.88,PASS
+09_herd_order_relationship.py,0,3.91,PASS
+10_order_consumption_analysis.py,0,3.17,PASS
+11_order_pattern_analysis.py,0,2.70,PASS
+12_demand_time_series.py,0,1.72,PASS
+13_train_test_split.py,0,1.06,PASS
+14_moving_average_forecast.py,0,8.09,PASS
+15_random_forest_forecast.py,0,85.16,PASS

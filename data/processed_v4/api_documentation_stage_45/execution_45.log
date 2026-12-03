@@ -1,0 +1,3 @@
+analysis failure run=9b6b7ad212504c0dab06d4133746e209 operation=http_request error={'code': 'BUSINESS_NOT_FOUND', 'message': '사업자 없음', 'details': {}}
+analysis failure run=216cec281b374c9aa330892849518b57 operation=http_request error={'code': 'BUSINESS_PRODUCT_MISMATCH', 'message': '상품 소속 불일치', 'details': {}}
+{"checks": 64, "passed": 64, "API_count": 10, "issue_count": 16, "stage43_items_double_counted": false, "analyses_executed": 0, "models_loaded": 0, "model_training": false, "Oracle_access": false, "existing_code_modified": false, "preservation": {"files": 2548, "changed": [], "missing": [], "status": "PASS"}}

@@ -1,0 +1,148 @@
+{
+  "run_id": "e7972cd7efe74c39b76e66be1cd770fb",
+  "state": "COMPLETED",
+  "operations": [
+    "forecast"
+  ],
+  "scope": {
+    "business_id": null,
+    "product_id": null,
+    "farm_id": null,
+    "forecast_base_date": "2026-11-23",
+    "date_from": null,
+    "date_to": null,
+    "is_partial": false
+  },
+  "data_version": "V4",
+  "created_at": "2026-12-02T14:51:59.314213+09:00",
+  "started_at": "2026-12-02T14:51:59.323240+09:00",
+  "completed_at": "2026-12-02T14:52:13.444160+09:00",
+  "elapsed_seconds": 14.128202600055374,
+  "error": null,
+  "tables": [
+    {
+      "id": "job_e7972cd7efe74c39b76e66be1cd770fb_farm",
+      "title": "farm",
+      "path": "data/processed_v4/web_runs_stage_53/e7972cd7efe74c39b76e66be1cd770fb/exports/794436c5466e41af96ac254a49001d6a/farm.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": "forecast_date",
+      "numeric_columns": [
+        "horizon_day",
+        "mean_order_interval_days",
+        "recent_5_mean_order_kg",
+        "recent_7_mean_consumption_kg",
+        "recent_30_mean_consumption_kg",
+        "order_probability",
+        "predicted_order_occurs",
+        "conditional_quantity_kg",
+        "predicted_kg",
+        "is_confirmed_order"
+      ],
+      "filter_support": [
+        "business_id",
+        "product_id",
+        "farm_id"
+      ],
+      "column_terms": {
+        "business_id": "identifier",
+        "farm_id": "identifier",
+        "product_id": "identifier"
+      },
+      "sha256": "a469fd30fcdd427f93dd0a8f9f2e7d6fddc8fa89a24bc4e168ed591f70eb69e1"
+    },
+    {
+      "id": "job_e7972cd7efe74c39b76e66be1cd770fb_product",
+      "title": "product",
+      "path": "data/processed_v4/web_runs_stage_53/e7972cd7efe74c39b76e66be1cd770fb/exports/794436c5466e41af96ac254a49001d6a/product.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": "forecast_date",
+      "numeric_columns": [
+        "predicted_kg",
+        "horizon_day",
+        "is_confirmed_order"
+      ],
+      "filter_support": [
+        "business_id",
+        "product_id"
+      ],
+      "column_terms": {
+        "business_id": "identifier",
+        "product_id": "identifier"
+      },
+      "sha256": "5bebeafd9dcf68703c47cb5bef3e60687ef8168506fc949d02e5e873c77ec9a1"
+    },
+    {
+      "id": "job_e7972cd7efe74c39b76e66be1cd770fb_weekly",
+      "title": "weekly",
+      "path": "data/processed_v4/web_runs_stage_53/e7972cd7efe74c39b76e66be1cd770fb/exports/794436c5466e41af96ac254a49001d6a/weekly.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": null,
+      "numeric_columns": [
+        "predicted_weekly_kg"
+      ],
+      "filter_support": [
+        "business_id",
+        "product_id"
+      ],
+      "column_terms": {
+        "business_id": "identifier",
+        "product_id": "identifier"
+      },
+      "sha256": "f2613deb05e0bc860dbe49a0ad54e79dccdb8ad2f26f7c9d769ce29f1118cbe9"
+    }
+  ],
+  "automatic_training": false,
+  "data_id": "9f28f1d2c26ba72fcb59d5c6e9dee79e4d8a00dd2b9c4952d605152c5888204d",
+  "input_version": "trial_v4_next",
+  "data_type": "SIMULATED",
+  "forecast_base_date": "2026-11-23",
+  "forecast_from": "2026-11-24",
+  "forecast_to": "2026-11-30",
+  "training_to": "2026-11-20",
+  "supported_base_from": "2026-11-21",
+  "supported_base_to": "2026-11-23",
+  "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "source_hashes": {
+    "data/oracle_v4/businesses.csv": "2f6331b6aee55485a4a7da17c690aa1d02b8c5d854236e3b490dffec55c5c533",
+    "data/oracle_v4/accounts.csv": "b0b72fa99095d067bdfbe674cfdd6c21a91858dfeff84b391ae33715ea648ac9",
+    "data/oracle_v4/products.csv": "aab1f71093a5fd900502bb77c4a95b39e6a125685d02709bb8f93d927138e604",
+    "data/oracle_v4/product_substitutes.csv": "36f28e8dddbbcbd1aadc4e9d375b19bcbc5127afcdaa58d9bf46f6487b7b6ca8",
+    "data/oracle_v4/farms.csv": "276f748c2b172502efacd4230dc44953c9e871f0bcbbaad7fc254340b296a7f1",
+    "data/oracle_v4/farm_feed_profiles.csv": "75e595fc0116a7b0af7f2467f633f29587e41b8a12feba7576c707acd3318d47",
+    "data/oracle_v4/farm_daily_consumptions.csv": "7fa2fd233b67593cd622adb43cfffa554c110d6c5ad1a275bda8d42e761cee4b",
+    "data/oracle_v4/suppliers.csv": "4fa2a18524d59e2fddeeb8824fe19b7541c2eee8ced81930ea0c93846348386f",
+    "data/oracle_v4/supplier_products.csv": "d0619a8094296ab66c62c1a3fc8a2e56a567070254fac44db675051f71b5c581",
+    "data/oracle_v4/purchase_orders.csv": "9d363dedfd911b3f13e278d5fde1548f0fa5afaa73c632328d63b2de0f4dc757",
+    "data/oracle_v4/purchase_order_items.csv": "ecc7ca55890403958a205f33fb67ef7966b1cec96228a3b9d88c8c62016518fc",
+    "data/oracle_v4/receipts.csv": "a53073fe21f37cc8240c7922183851f1f7a6a089aa587e0e7dbf7659c7742f6b",
+    "data/oracle_v4/receipt_items.csv": "4bdd7e4ce9d200e2d642395426d0608596434f1d85f6efab386f6a967d2db50f",
+    "data/oracle_v4/lots.csv": "63bade5e0cb2c51713db8245450ed90f1fd463e442739bf9ac38a15c50369485",
+    "data/oracle_v4/stock_movements.csv": "f750c8af84a2c80e63200e932da45d49bc57f5d4667eaf3e1ee593b1a3bc4649",
+    "data/oracle_v4/orders.csv": "0780009ca81ab75f2726ca9bd3ddba8ee2cba4792daff9a6585def5c843cecb6",
+    "data/oracle_v4/order_items.csv": "cef79bcc85248e6452643f45e1b5535fb787c4998929a7dedc84da581fb6ccd1",
+    "data/oracle_v4/shipments.csv": "6951193c0a07a82bc293a15a30f38cb6f2072d8e32380c374c0ee54da69b2fe8",
+    "data/oracle_v4/shipment_items.csv": "1bf9aaa6cbbb44b2fe3e1ea777c257ee1f6306800ad99ca6fc1dae6986d2d26c",
+    "data/oracle_v4/forecast_configs.csv": "7ef87f36a10cec0c943b6184cacee3d2980a008da9b04034c8a084bc907dba40",
+    "data/oracle_v4/forecast_runs.csv": "26df1bfb53136300655009ad450ddd9e3328ef7b01ac039853b0d82f91d11963",
+    "data/oracle_v4/forecast_results.csv": "39735a36f0c93d2e7ce76e9768fd1fa71b858323b447015ff6e94980046abd59",
+    "data/approved_versions/active.json": "d26e9bb2fc58c5bd820be874154224b2bdacd4fb1a73ee332896623cbede5968",
+    "data/approved_versions/approval.json": "d451d99f4eb71fd88cbe0153cdaef6c9af3fd4550826751370d35882f99a1a11",
+    "etl/oracle_v3_schema.json": "5c19a0326151f1b23a4a381e28f27f189e843e72e2ac34324c6de80a8266e822",
+    "data/oracle_v4/reports/reproducibility.json": "7de064af715514180e4dc9a002bb3659ae30ee1495e54c707f2a569f8dd3490c",
+    "data/oracle_v3/reports/date_checks.csv": "44e0dce147d5ee00eab92e718cb551758a764c299d24f544e257cfaa08c446e8",
+    "data/original/farm_monthly_herd.csv": "64dda2156226a618a918f004ab5cdf6f81e6c5953c155562191ee6ad610dc58c",
+    "data/oracle_v4/reports/reference/farm_monthly_herd.csv": "64dda2156226a618a918f004ab5cdf6f81e6c5953c155562191ee6ad610dc58c",
+    "data/oracle_v4/reports/reference/stage_profiles.csv": "90944f8fc27f8d18c61bcae1706fd45af453223611ffcb94af7a2f7ca8a03194",
+    "data/oracle_v4/reports/reference/v2_inventory_policy.csv": "988dab3c35d2e1b9b9fafddc5dc2fa7fa1a7517f4454035403119c8b2e1b7d29",
+    "data/oracle_v4/reports/reference/v3_supplier_product_policy.csv": "e201dd0ea70371becf18dcd2726c7251d6bdfc7369394abd006b745aaa21f685"
+  },
+  "checked_at": "2026-12-02T14:52:02.816336+09:00",
+  "changed_since_last_full": null,
+  "reference_run_id": null
+}

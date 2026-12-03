@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "operational_models": 54,
+  "validation_models": 432,
+  "source_backups": 4,
+  "required_run_outputs": 5,
+  "utf8_replacement_characters": 0,
+  "preserved_files": 758,
+  "validation_checks": 54,
+  "actual_oracle_insert": false
+}

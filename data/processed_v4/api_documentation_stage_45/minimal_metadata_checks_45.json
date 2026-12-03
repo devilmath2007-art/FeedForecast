@@ -1,0 +1,58 @@
+{
+  "kind": "TestClient ASGI; Uvicorn 재실행 아님",
+  "responses": {
+    "/health": {
+      "status": "OK",
+      "application": "FeedForecast AI Analysis API",
+      "api_version": "v1"
+    },
+    "/api/v1/data/status": {
+      "status": "OK",
+      "operation": "data_status",
+      "run_id": "3d6e021fc70245ae8a95e663025c56e5",
+      "data": {
+        "data_version": "V4",
+        "data_type": "SIMULATED",
+        "data_available": true,
+        "confirmed": true,
+        "coverage": {
+          "orders": {
+            "complete_from": "2021-11-22",
+            "complete_through": "2026-11-21",
+            "incomplete_dates": []
+          },
+          "consumption": {
+            "complete_from": "2021-11-22",
+            "complete_through": "2026-11-21",
+            "incomplete_dates": []
+          }
+        },
+        "history_from": "2021-11-22",
+        "latest_completed_date": "2026-11-21",
+        "base_date_selectable": true,
+        "business_count": 3,
+        "product_count": 27
+      },
+      "warnings": [
+        "현재 자료는 모의 데이터이며 인증된 CSV 스냅샷입니다."
+      ],
+      "error": null,
+      "api_version": "v1",
+      "data_version": "V4",
+      "data_type": "SIMULATED",
+      "data_id": "733e7fa21ae2b92d646aa317f61c04886a0188f9237ec1630595231f4255bea1",
+      "forecast_base_date": "2026-11-21",
+      "forecast_start": "2026-11-22",
+      "forecast_end": "2026-11-28",
+      "model_name": null,
+      "model_version": null,
+      "training_to": null,
+      "unit": "date",
+      "policies": {},
+      "missing": [],
+      "elapsed_seconds": 0.0
+    }
+  },
+  "analysis_calls": 0,
+  "model_weight_loads": 0
+}

@@ -1,0 +1,55 @@
+test_changed_uncertified_input_rejected (tests.stage53.test_execution.ContractTests.test_changed_uncertified_input_rejected) ... ok
+test_future_observations_do_not_change_model_inputs (tests.stage53.test_execution.ContractTests.test_future_observations_do_not_change_model_inputs) ... ok
+test_get_no_execution (tests.stage53.test_execution.ContractTests.test_get_no_execution) ... ok
+test_openapi_unchanged (tests.stage53.test_execution.ContractTests.test_openapi_unchanged) ... ok
+test_origin_protection (tests.stage53.test_execution.ContractTests.test_origin_protection) ... ok
+test_schema (tests.stage53.test_execution.ContractTests.test_schema) ... ok
+test_scope_and_horizon (tests.stage53.test_execution.ContractTests.test_scope_and_horizon) ... ok
+test_submission_http_accepted (tests.stage53.test_execution.ContractTests.test_submission_http_accepted) ... ok
+test_duplicate_and_live_elapsed (tests.stage53.test_execution.JobTests.test_duplicate_and_live_elapsed) ... ok
+test_error_preserves_previous (tests.stage53.test_execution.JobTests.test_error_preserves_previous) ... web job failed f079edcc7a6748568527ea0ba9f03744
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 114, in _run
+    result=r.require(r.service.forecast_demand(bundle,as_of=scope['forecast_base_date']))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage53\test_execution.py", line 105, in <lambda>
+    self.resources.service.forecast_demand=lambda *a,**kw:(_ for _ in ()).throw(ValueError('���� ����'))
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PythonStudy\FeedForecast\tests\stage53\test_execution.py", line 105, in <genexpr>
+    self.resources.service.forecast_demand=lambda *a,**kw:(_ for _ in ()).throw(ValueError('���� ����'))
+ValueError: ���� ����
+ok
+test_inrun_data_change (tests.stage53.test_execution.JobTests.test_inrun_data_change) ... web job failed 149b5c09a9604a2e91fc7e248f272491
+Traceback (most recent call last):
+  File "C:\PythonStudy\FeedForecast\feedforecast\web_jobs.py", line 120, in _run
+    if self.signatures()!=evidence['source_hashes']:raise WebDataError('���� �� �ڷ� ���� ����. ����� �Ϸ�� ������� �ʾҽ��ϴ�.',409)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+feedforecast.web_result_store.WebDataError: ���� �� �ڷ� ���� ����. ����� �Ϸ�� ������� �ʾҽ��ϴ�.
+ok
+test_integrity (tests.stage53.test_execution.JobTests.test_integrity) ... ok
+test_interrupted_recovery (tests.stage53.test_execution.JobTests.test_interrupted_recovery) ... ok
+test_partial_sums_and_immutable (tests.stage53.test_execution.JobTests.test_partial_sums_and_immutable) ... ok
+test_path_rejected (tests.stage53.test_execution.JobTests.test_path_rejected) ... ok
+test_project_move_blocks_original_path (tests.stage53.test_execution.JobTests.test_project_move_blocks_original_path) ... ok
+test_reopen_and_moved_root (tests.stage53.test_execution.JobTests.test_reopen_and_moved_root) ... ok
+test_changed_data_or_model (tests.stage60_6.test_freshness.FreshnessTests.test_changed_data_or_model) ... ok
+test_legacy_missing_proof_remains_unknown_and_invalid_source_rejected (tests.stage60_6.test_freshness.FreshnessTests.test_legacy_missing_proof_remains_unknown_and_invalid_source_rejected) ... ok
+test_missing_partial_invalid_hashes_and_data_id_are_not_proof (tests.stage60_6.test_freshness.FreshnessTests.test_missing_partial_invalid_hashes_and_data_id_are_not_proof) ... ok
+test_read_only_http_selected_result_is_reference_not_last_full (tests.stage60_6.test_freshness.FreshnessTests.test_read_only_http_selected_result_is_reference_not_last_full) ... ok
+test_same_full_and_partial_separate_without_mutation (tests.stage60_6.test_freshness.FreshnessTests.test_same_full_and_partial_separate_without_mutation) ... ok
+test_unknown_model_or_current_data (tests.stage60_6.test_freshness.FreshnessTests.test_unknown_model_or_current_data) ... ok
+test_01_common_window_null_and_sample_variance (tests.stage60_7.test_period.PeriodTests.test_01_common_window_null_and_sample_variance) ... ok
+test_02_dashboard_past_and_future_are_separate (tests.stage60_7.test_period.PeriodTests.test_02_dashboard_past_and_future_are_separate) ... ok
+test_03_versions_and_filtered_overview (tests.stage60_7.test_period.PeriodTests.test_03_versions_and_filtered_overview) ... ok
+test_04_partial_month_year_table_plot_csv_equal (tests.stage60_7.test_period.PeriodTests.test_04_partial_month_year_table_plot_csv_equal) ... ok
+test_05_selected_statistics_match_daily_and_metric_units (tests.stage60_7.test_period.PeriodTests.test_05_selected_statistics_match_daily_and_metric_units) ... ok
+test_06_period_correlation_and_prior_ma (tests.stage60_7.test_period.PeriodTests.test_06_period_correlation_and_prior_ma) ... ok
+test_07_farm_period_isolated_events_consumption (tests.stage60_7.test_period.PeriodTests.test_07_farm_period_isolated_events_consumption) ... ok
+test_08_importance_graph_uses_same_filtered_saved_rows (tests.stage60_7.test_period.PeriodTests.test_08_importance_graph_uses_same_filtered_saved_rows) ... ok
+test_09_names_preserve_original_identifiers (tests.stage60_7.test_period.PeriodTests.test_09_names_preserve_original_identifiers) ... ok
+test_10_zero_cv_null_consumption_and_same_day_events (tests.stage60_7.test_period.PeriodTests.test_10_zero_cv_null_consumption_and_same_day_events) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 85.063s
+
+OK

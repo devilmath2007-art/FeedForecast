@@ -1,0 +1,62 @@
+[
+  {
+    "file": "04_daily_demand_analysis.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\04_daily_demand_analysis.py"
+  },
+  {
+    "file": "05_demand_statistics.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\05_demand_statistics.py"
+  },
+  {
+    "file": "06_farm_order_analysis.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\06_farm_order_analysis.py"
+  },
+  {
+    "file": "07_order_interval_quantity.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\07_order_interval_quantity.py"
+  },
+  {
+    "file": "08_farm_herd_analysis.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\08_farm_herd_analysis.py"
+  },
+  {
+    "file": "09_herd_order_relationship.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\09_herd_order_relationship.py"
+  },
+  {
+    "file": "10_order_consumption_analysis.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\10_order_consumption_analysis.py"
+  },
+  {
+    "file": "11_order_pattern_analysis.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\11_order_pattern_analysis.py"
+  },
+  {
+    "file": "12_demand_time_series.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\12_demand_time_series.py"
+  },
+  {
+    "file": "13_train_test_split.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\13_train_test_split.py"
+  },
+  {
+    "file": "14_moving_average_forecast.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\14_moving_average_forecast.py"
+  },
+  {
+    "file": "15_random_forest_forecast.py",
+    "action": "V4 전용 복사/경로 변경/그림 저장/상품수·선택 동적화",
+    "source": "analysis\\15_random_forest_forecast.py"
+  }
+]

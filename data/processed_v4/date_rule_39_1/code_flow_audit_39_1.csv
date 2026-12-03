@@ -1,0 +1,22 @@
+﻿path,version,function,line,purpose
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,choose_origin,111,완료 범위/예측 기준일 선택
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,prepare,128,실제 배열 날짜 필터
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,base_features,148,기존 RF-B 학습/예측 특징 생성
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,expand,151,직접7일 특징/대상 달력 확장
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,load_metadata,163,저장 버전 로딩/특징 계약
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,load_pair,172,모델 SHA 확인/재로딩
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,train,180,학습 목표값/모델 저장/실제 학습 날짜 기록
+C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py,before_backup,predict,214,저장 모델 날짜 적합성/최신 특징/예측
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,choose_origin,111,완료 범위/예측 기준일 선택
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,prepare,128,실제 배열 날짜 필터
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,base_features,148,기존 RF-B 학습/예측 특징 생성
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,expand,151,직접7일 특징/대상 달력 확장
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,load_metadata,163,저장 버전 로딩/특징 계약
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,load_pair,172,모델 SHA 확인/재로딩
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,training_window,180,엄격 학습 종료일 선택
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,train,190,학습 목표값/모델 저장/실제 학습 날짜 기록
+C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py,current,predict,230,저장 모델 날짜 적합성/최신 특징/예측
+C:\PythonStudy\FeedForecast\analysis_v4\future_forecast_reporting_v4.py,current,oracle_mapping,48,Oracle 컬럼 대응/날짜 진단 기록
+C:\PythonStudy\FeedForecast\analysis_v4\date_rule_revision_v4.py,current,predict_and_publish,64,39-1 별도 경로 결과 저장
+C:\PythonStudy\FeedForecast\analysis_v4\date_rule_revision_v4.py,current,compare_future,85,수정 전후 미래 예측값 비교
+C:\PythonStudy\FeedForecast\analysis_v4\date_rule_revision_v4.py,current,study,104,사전 선정 과거 A/B 검증

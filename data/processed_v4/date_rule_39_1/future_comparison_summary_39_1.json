@@ -1,0 +1,20 @@
+{
+  "before_total_kg": 282674.0718345081,
+  "after_total_kg": 282379.08949029783,
+  "change_kg": -294.9823442102643,
+  "farm_daily_mean_absolute_difference_kg": 0.9239630844982968,
+  "product_daily_mean_absolute_difference_kg": 6.182479676246523,
+  "occurrence_changed_cases": 0,
+  "largest_product_date_change": {
+    "business_id": 3,
+    "product_id": 26,
+    "product_code": "P003-E",
+    "product_name": "비육 전기용 옥수수 사일리지",
+    "forecast_date": "2026-11-22",
+    "before_kg": 4009.478801276622,
+    "after_kg": 3951.599418590844,
+    "change_kg": -57.87938268577818,
+    "absolute_change_kg": 57.87938268577818
+  },
+  "is_accuracy_measure": false
+}

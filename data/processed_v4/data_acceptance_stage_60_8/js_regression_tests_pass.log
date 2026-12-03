@@ -1,0 +1,80 @@
+PASS U01 table sort/search/page/export keep applied scope and source
+PASS U02 invalidation removes old results/export and prevents implicit draft reload
+PASS U01/U02 obsolete table failure cannot clear a newer successful result
+PASS query generations ignore obsolete completion/failure and label uncommitted inputs
+PASS U12 empty is distinct from error in task state; error metadata is preserved
+PASS U07 late comparison cannot overwrite changed selection or re-enable CSV
+PASS U07 refresh clears previous comparison even when option replacement emits no change
+PASS U07 export validates the current conditions even without a change event
+PASS U02 late history graph cannot be attached to a different run
+PASS U02 obsolete history detail failure is ignored after selection changes
+PASS U01 sorting and paging do not commit draft table search text
+{"passed":11,"tests":["U01 table sort/search/page/export keep applied scope and source","U02 invalidation removes old results/export and prevents implicit draft reload","U01/U02 obsolete table failure cannot clear a newer successful result","query generations ignore obsolete completion/failure and label uncommitted inputs","U12 empty is distinct from error in task state; error metadata is preserved","U07 late comparison cannot overwrite changed selection or re-enable CSV","U07 refresh clears previous comparison even when option replacement emits no change","U07 export validates the current conditions even without a change event","U02 late history graph cannot be attached to a different run","U02 obsolete history detail failure is ignored after selection changes","U01 sorting and paging do not commit draft table search text"]}
+(node:30112) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tests\stage60_1\test_query_state.mjs (241.7159ms)
+PASS U03 entry/reset/plot normalization selects required product and comparison
+PASS U15 all farm tables return to a compatible kind and restore supported filters
+PASS U15 compatible farm plot selection is retained and fixed research stays none
+PASS U14 unsupported scenario normalizes before view and valid scenario is retained
+PASS U14 no BASE falls back to first supported scenario and empty support fails explicitly
+PASS U14 obsolete async metadata cannot replace newer scenario choices
+{"passed":6,"tests":["U03 entry/reset/plot normalization selects required product and comparison","U15 all farm tables return to a compatible kind and restore supported filters","U15 compatible farm plot selection is retained and fixed research stays none","U14 unsupported scenario normalizes before view and valid scenario is retained","U14 no BASE falls back to first supported scenario and empty support fails explicitly","U14 obsolete async metadata cannot replace newer scenario choices"]}
+(node:25180) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tests\stage60_2\test_conditions.mjs (242.6707ms)
+PASS legend toggles one series, preserves values and common axes
+PASS all short range dates and Korean weekday labels appear
+PASS one-day forecast remains visible and 7-day helper shares plotting contract
+PASS business filters retain supplied global kg axis and white background
+PASS long date ranges use distinct sparse ticks; negative values and null gaps retained
+PASS corrected image and download URLs use the same explicit revision
+PASSED 6
+(node:4488) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tests\stage60_4\test_graph.mjs (227.4026ms)
+PASS temporary HTTP failure retries GET and restores actual elapsed/result without submit
+PASS three bounded retries pause and manual reconnect preserves active ID and last real elapsed
+PASS terminal result fetch failure retries restoration before releasing duplicate guard
+PASS server FAILED and INTERRUPTED are terminal states, communication errors are separate
+PASS obsolete response cannot overwrite newly connected run
+PASS hung request times out into bounded retry instead of permanent polling freeze
+PASS reload recovers retained active run without any new execution
+{"passed":7,"tests":["temporary HTTP failure retries GET and restores actual elapsed/result without submit","three bounded retries pause and manual reconnect preserves active ID and last real elapsed","terminal result fetch failure retries restoration before releasing duplicate guard","server FAILED and INTERRUPTED are terminal states, communication errors are separate","obsolete response cannot overwrite newly connected run","hung request times out into bounded retry instead of permanent polling freeze","reload recovers retained active run without any new execution"]}
+(node:6296) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tests\stage60_5\test_monitor.mjs (208.1001ms)
+PASS U13 importing applied compound scope preserves string identifiers and never submits
+PASS U13 invalid ownership and missing applied result cannot overwrite valid execution scope
+PASS U13 importing all scope clears previous partial selection
+PASS U04 duplicate submit while disconnected does not POST
+PASS U13 research import requires a supported model and preserves an explicit origin, without training
+{"passed":5,"tests":["U13 importing applied compound scope preserves string identifiers and never submits","U13 invalid ownership and missing applied result cannot overwrite valid execution scope","U13 importing all scope clears previous partial selection","U04 duplicate submit while disconnected does not POST","U13 research import requires a supported model and preserves an explicit origin, without training"]}
+(node:44860) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tests\stage60_5\test_scope.mjs (200.5169ms)
+PASS selected ID and view scope are requested; full/partial freshness is explicit
+PASS late response from old selected result is ignored
+PASS clear removes old freshness and invalidates pending request
+PASS transport error is unknown rather than changed and manual check can recover
+PASS late execution result metadata cannot select old freshness after a newer run
+(node:37452) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"passed":5,"tests":["selected ID and view scope are requested; full/partial freshness is explicit","late response from old selected result is ignored","clear removes old freshness and invalidates pending request","transport error is unknown rather than changed and manual check can recover","late execution result metadata cannot select old freshness after a newer run"]}
+✔ tests\stage60_6\test_freshness.mjs (253.5018ms)
+PASS version response after navigation cannot replace filters or trigger hidden refresh
+PASS table sorting retains applied version instead of draft version
+PASS period correlation sends both IDs, version and actual date window
+PASS valid period table remains READY when an interval graph lacks enough events
+{"passed":4,"tests":["version response after navigation cannot replace filters or trigger hidden refresh","table sorting retains applied version instead of draft version","period correlation sends both IDs, version and actual date window","valid period table remains READY when an interval graph lacks enough events"]}
+(node:30900) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tests\stage60_7\test_period_state.mjs (227.7457ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 362.2971

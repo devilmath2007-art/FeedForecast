@@ -1,0 +1,8 @@
+{
+  "version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "model_root": "C:\\PythonStudy\\FeedForecast\\data\\operational_models_v4_39_1",
+  "training_from": "2021-11-22",
+  "training_to": "2026-11-20",
+  "forecast_base_date": "2026-11-21",
+  "elapsed_seconds": 266.891
+}

@@ -1,0 +1,158 @@
+{
+  "actual_insert_performed": false,
+  "table_structure_changed": false,
+  "model_code": "RANDOM_FOREST",
+  "implementation": "TWO_STAGE_RF_HARD",
+  "applied_model_version": "TWO_STAGE_RF_HARD@tsrfh_20261120_20261127T150105_ffd792f4",
+  "forecast_base_date": "2026-11-21",
+  "training_from": "2021-11-22",
+  "training_to": "2026-11-20",
+  "horizon": 7,
+  "training_data_source": "SIMULATED",
+  "run_ids": "Oracle identity를 향후 실제 적재 경로에서 부여. 지금 ID 생성 안 함",
+  "evaluation_metrics": "현재 운영 버전 독립 평가 없음: NULL. 기존 평가용 모델 지표를 옮기지 않음",
+  "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED",
+  "product_configs": [
+    {
+      "product_id": 1,
+      "config_id": 4,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 2,
+      "config_id": 5,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 3,
+      "config_id": 6,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 4,
+      "config_id": 10,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 5,
+      "config_id": 11,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 6,
+      "config_id": 12,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 7,
+      "config_id": 16,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 8,
+      "config_id": 17,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 9,
+      "config_id": 18,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 10,
+      "config_id": 22,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 11,
+      "config_id": 23,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 12,
+      "config_id": 24,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 13,
+      "config_id": 28,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 14,
+      "config_id": 29,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 15,
+      "config_id": 30,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 16,
+      "config_id": 34,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 17,
+      "config_id": 35,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 18,
+      "config_id": 36,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 19,
+      "config_id": 40,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 20,
+      "config_id": 41,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 21,
+      "config_id": 42,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 22,
+      "config_id": 46,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 23,
+      "config_id": 47,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 24,
+      "config_id": 48,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 25,
+      "config_id": 52,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 26,
+      "config_id": 53,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    },
+    {
+      "product_id": 27,
+      "config_id": 54,
+      "status": "DATE_RULE_COMPATIBLE_NOT_INSERTED"
+    }
+  ],
+  "result_mapping": "forecast_date=예측 날짜, predicted_demand_kg=사업자상품별 합산 예상량을 최종 HALF_UP 소수2자리. run_id는 실제 run 참조",
+  "precision": "계산은 float64 합산 유지. 저장 경계에서만 Decimal(str(value)).quantize(0.01, HALF_UP)",
+  "stage": "39-1",
+  "date_rule": "training_from <= training_to < forecast_base_date",
+  "date_rule_pass": true,
+  "actual_database_constraint_verified": false
+}

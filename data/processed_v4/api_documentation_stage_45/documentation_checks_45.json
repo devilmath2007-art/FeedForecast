@@ -1,0 +1,340 @@
+{
+  "checks": 64,
+  "passed": 64,
+  "API_count": 10,
+  "issue_count": 16,
+  "stage43_items_double_counted": false,
+  "analyses_executed": 0,
+  "models_loaded": 0,
+  "model_training": false,
+  "Oracle_access": false,
+  "existing_code_modified": false,
+  "preservation": {
+    "files": 2548,
+    "changed": [],
+    "missing": [],
+    "status": "PASS"
+  },
+  "details": [
+    {
+      "name": "10_actual_endpoints",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "detail_paths_match_implementation",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "no_app_start_from_OpenAPI",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "no_trade_train_or_Oracle_endpoints",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "44_gap_count_16",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "44_gap_ids_unique",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "all_gap_classifications",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "metadata_GET_/health",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "metadata_GET_/api/v1/data/status",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_missing_body",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_horizon_unsupported",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_bad_date",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_model_version_not_request_field",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_transaction_input_unsupported",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_unknown_business",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "minimal_negative_wrong_business_product",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "method_405",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "no_analysis_method_calls",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "no_model_load_pair_calls",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/data/status",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/data/status",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/models/current",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/models/current",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/status",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/status",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "health_is_not_AnalysisResult",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/health",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_request_schema_/api/v1/analysis/run",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/analysis/run",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/analysis/run",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_request_schema_/api/v1/evaluation/forecast",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/evaluation/forecast",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/evaluation/forecast",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_request_schema_/api/v1/forecast/demand",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/forecast/demand",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/forecast/demand",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_request_schema_/api/v1/inventory/projection",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/inventory/projection",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/inventory/projection",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_request_schema_/api/v1/inventory/risk",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/inventory/risk",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/inventory/risk",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_request_schema_/api/v1/purchase/recommendation",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_response_base_schema_/api/v1/purchase/recommendation",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "example_original_values_not_changed_/api/v1/purchase/recommendation",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "custom_request_constraint_ID_string",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "custom_request_constraint_horizon_float",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "custom_request_constraint_horizon_bool",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "custom_request_constraint_unknown_option",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "custom_request_constraint_duplicate_scenario",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "empty_object_body_is_valid",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "historical_model_version_still_current",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "source_route_decorators_equal_OpenAPI",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "CSV_endpoint_summary_equal_OpenAPI",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "five_analysis_routes_same_request_schema",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "OpenAPI_fields_AnalysisRequest",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "unknown_fields_forbidden_AnalysisRequest",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "OpenAPI_fields_EvaluationRequest",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "unknown_fields_forbidden_EvaluationRequest",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "response_payloads_json_standard",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "guide_has_all_endpoint_paths",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "guide_analysis_fields_match",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "guide_all_16_issue_ids",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "name": "existing_files_preserved",
+      "status": "PASS",
+      "details": ""
+    }
+  ]
+}

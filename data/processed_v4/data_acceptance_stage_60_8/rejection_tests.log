@@ -1,0 +1,6 @@
+test_01_reject_schema_id_owner_null_duplicate_and_gaps (tests.stage60_8.test_acceptance.AcceptanceTests.test_01_reject_schema_id_owner_null_duplicate_and_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 242.823s
+
+OK

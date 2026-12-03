@@ -1,0 +1,8 @@
+test_valid_and_unknown_duplicate_tenant_dates (tests.stage60_8.test_closure.ClosureTests.test_valid_and_unknown_duplicate_tenant_dates) ... ok
+test_version_path_is_single_identifier (tests.stage60_8.test_closure.ClosureTests.test_version_path_is_single_identifier) ... ok
+test_02_approval_activation_actual_prediction_storage_reload (tests.stage60_8.test_acceptance.AcceptanceTests.test_02_approval_activation_actual_prediction_storage_reload) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 146.792s
+
+OK

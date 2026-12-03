@@ -1,0 +1,70 @@
+--- C:\PythonStudy\FeedForecast\data\processed_v4\date_rule_39_1\backup\analysis_v4\operational_forecast_v4.py
++++ C:\PythonStudy\FeedForecast\analysis_v4\operational_forecast_v4.py
+@@ -11,7 +11,7 @@
+ from sklearn.ensemble import RandomForestClassifier,RandomForestRegressor
+ 
+ ROOT=Path(__file__).resolve().parent.parent
+-DATA=ROOT/'data/processed_v4';MODEL_ROOT=ROOT/'data/operational_models_v4'
++DATA=ROOT/'data/processed_v4';MODEL_ROOT=ROOT/'data/operational_models_v4_39_1'
+ TABLES=['farms','products','orders','order_items','farm_daily_consumptions']
+ MODEL_NAME='TWO_STAGE_RF_HARD';FEATURE_CONTRACT='RF_B_21_float32_v1';THRESHOLD=.5;H=7
+ PARAMS=dict(n_estimators=100,max_depth=12,min_samples_leaf=5,random_state=42,n_jobs=-1)
+@@ -177,13 +177,27 @@
+     return models
+ 
+ 
+-def train(frames,metadata,model_root=MODEL_ROOT,resume_version=None):
+-    started=time.monotonic();normalized=normalize(frames,metadata);base,start,selection=choose_origin(normalized);data=prepare(normalized,base,start)
++def training_window(normalized,as_of=None,inclusive_research=False):
++    """수집 확정 범위에서 실제 학습 가능한 연속 일자를 선택한다. 원본은 삭제하지 않는다."""
++    forecast_base,start,selection=choose_origin(normalized,as_of)
++    # choose_origin이 주문 마감과 모든 소비 관측의 연속 공통 구간을 먼저 검증한다.
++    confirmed_dates=pd.date_range(start,forecast_base)
++    allowed=confirmed_dates if inclusive_research else confirmed_dates[confirmed_dates<forecast_base]
++    require(len(allowed)>=30+H,'INSUFFICIENT_TRAINING_TARGETS','기준일 이전 확정 이력과 7일 학습 정답이 부족합니다.')
++    return forecast_base,allowed[-1],start,selection
++
++
++def train(frames,metadata,model_root=MODEL_ROOT,resume_version=None,as_of=None,_inclusive_research=False):
++    started=time.monotonic();normalized=normalize(frames,metadata)
++    if _inclusive_research:
++        require('validation_models' in Path(model_root).parts,'RESEARCH_ONLY','포함 학습은 별도 검증 모델 경로에서만 허용됩니다.')
++    forecast_base,base,start,selection=training_window(normalized,as_of,_inclusive_research)
++    data=prepare(normalized,base,start)
+     origins=np.arange(29,len(data['dates'])-H);require(len(origins)>0,'INSUFFICIENT_TRAINING_TARGETS','30일 이력 이후 7일 정답 확보 필요')
+     require(origins[-1]+H<len(data['dates']),'FUTURE_TRAINING_LABEL','학습 정답이 기준일을 넘습니다.')
+     root=Path(model_root);root.mkdir(parents=True,exist_ok=True)
+     version=resume_version or token('tsrfh_'+base.strftime('%Y%m%d'));directory=root/version;directory.mkdir(exist_ok=True)
+-    signature=hashlib.sha256((data['fingerprint']+json.dumps(PARAMS,sort_keys=True)+FEATURE_CONTRACT).encode()).hexdigest()
++    signature=hashlib.sha256((data['fingerprint']+json.dumps(PARAMS,sort_keys=True)+FEATURE_CONTRACT+str(forecast_base)+str(_inclusive_research)).encode()).hexdigest()
+     progress_path=directory/'training_progress.json'
+     if progress_path.exists():require(json.loads(progress_path.read_text(encoding='utf-8'))['signature']==signature,'RESUME_INPUT_CHANGED','재개 버전과 자료/설정 불일치')
+     atomic_json(progress_path,dict(status='TRAINING',signature=signature,version=version,training_to=str(base.date())))
+@@ -207,17 +221,25 @@
+             entry[role]=dict(file=path.name,sha256=digest(path),training_rows=len(yy));runs.append(row)
+         entries.append(entry);atomic_json(progress_path,dict(status='TRAINING',signature=signature,version=version,completed_products=len(entries),runs=runs));print(json.dumps(dict(version=version,completed_products=len(entries),product_id=int(product))),flush=True)
+     m=dict(status='COMPLETE',model_name=MODEL_NAME,version=version,created_at=now().isoformat(),training_from=str(start.date()),training_to=str(base.date()),first_training_target_date=str(data['dates'][origins[0]+1].date()),last_training_target_date=str(data['dates'][origins[-1]+H].date()),source_available_range=dict(from_date=str(start.date()),through_date=str(base.date())),training_origins=len(origins),training_data_policy=normalized['policy'],is_simulated=normalized['policy']==dict(order_sources=['SIMULATED'],consumption_sources=['SIMULATED']),data_fingerprint=data['fingerprint'],source_metadata=metadata,completion_selection=selection,features=FEATURES,feature_dtype='float32',feature_contract=FEATURE_CONTRACT,threshold=THRESHOLD,trained_horizon=H,hyperparameters=PARAMS,missing_policy='완료 범위 미확인/소비 내부 결측을 0으로 대체하지 않음. 원 특징 정의의 주기 이력 미확보는 -1. 예측에는 최소30일 연속 자료 필요.',python=sys.version,versions=dict(numpy=np.__version__,pandas=pd.__version__,scikit_learn=sklearn.__version__,joblib=joblib.__version__),model_mapping=entries,model_count=len(runs),runs=runs,reload_checks=reload_checks,elapsed_seconds=round(time.monotonic()-started,3),evaluation_note='전체 확보 자료 재학습 운영 버전. 과거 연구 지표는 이 버전의 독립 평가 지표가 아님.')
++    m.update(stage='39-1',forecast_base_at_training=str(forecast_base.date()),training_date_rule='training_to <= forecast_base_date (RESEARCH A ONLY)' if _inclusive_research else 'training_from <= training_to < forecast_base_date',research_only=bool(_inclusive_research),training_feature_max_date=str(data['dates'][origins[-1]].date()),training_array_last_date=str(data['dates'][-1].date()),actual_training_target_max_date=str(data['dates'][origins[-1]+H].date()),difference_from_stage39='기준일 자료는 운영 학습 입력/목표에서 제외. 예측 특징에는 유지.',code_sha256=digest(Path(__file__)))
++    require(pd.Timestamp(m['training_from'])<=pd.Timestamp(m['training_to']) and (pd.Timestamp(m['training_to'])<=forecast_base if _inclusive_research else pd.Timestamp(m['training_to'])<forecast_base),'TRAINING_DATE_RULE_INVALID','실제 학습 날짜 조건 위반')
+     atomic_json(directory/'metadata.json',m);atomic_json(progress_path,dict(status='COMPLETE',signature=signature,version=version,model_count=len(runs)));atomic_json(root/'latest.json',dict(version=version,status='COMPLETE'))
+     return m
+ 
+ 
+-def predict(frames,metadata,version=None,model_root=MODEL_ROOT,as_of=None,horizon=H):
++def predict(frames,metadata,version=None,model_root=MODEL_ROOT,as_of=None,horizon=H,_inclusive_research=False):
+     """읽기 전용 예측. fit/train을 호출하지 않으며 모든 미래 actual은 입력에서 잘라낸다."""
+     started=time.monotonic();m,directory=load_metadata(version,model_root);n=normalize(frames,metadata)
+     mapping={(r['business_id'],r['product_id']):r for r in m['model_mapping']};missing=sorted(scope_pairs(n)-set(mapping))
+     require(not missing,'MODEL_RETRAIN_REQUIRED','신규 사업자/상품 모델이 없습니다. 다른 상품 모델을 대용하지 않습니다.',dict(missing_pairs=missing))
+     require(n['policy']==m['training_data_policy'],'SOURCE_POLICY_REVIEW_REQUIRED','모델 학습 출처와 입력 출처 정책이 다릅니다.')
+-    base,start,selection=choose_origin(n,as_of);require(pd.Timestamp(m['training_to'])<=base,'MODEL_TRAINED_AFTER_BASE','모델 학습 종료일 이후가 아닌 요청 기준일에는 이 모델을 사용할 수 없습니다.',dict(training_to=m['training_to'],forecast_base_date=str(base.date())))
++    base,start,selection=choose_origin(n,as_of)
++    research_allowed=_inclusive_research and m.get('research_only',False) and 'validation_models' in Path(model_root).parts
++    require(not _inclusive_research or research_allowed,'RESEARCH_ONLY','포함 학습 검증 모델은 검증 경로에서만 호출 가능합니다.')
++    require(pd.Timestamp(m['training_from'])<=pd.Timestamp(m['training_to']),'TRAINING_DATE_RULE_INVALID','학습 시작/종료일 역전')
++    date_ok=pd.Timestamp(m['training_to'])<=base if research_allowed else pd.Timestamp(m['training_to'])<base
++    require(date_ok,'MODEL_DATE_RULE_VIOLATION','운영 모델은 training_to < forecast_base_date를 만족해야 합니다.',dict(training_to=m['training_to'],forecast_base_date=str(base.date())))
++    require(not m.get('research_only',False) or research_allowed,'RESEARCH_ONLY','검증용 모델은 운영 예측에 사용하지 않습니다.')
+     require(1<=int(horizon)<=m['trained_horizon'],'HORIZON_UNSUPPORTED','저장 모델은 1~7일 직접 예측 계약입니다.')
+     data=prepare(n,base,start);origin=len(data['dates'])-1;bases=base_features(data,[origin]);rows=[]
+     for (business,product),g in data['combos'].groupby(['business_id','product_id']):

@@ -1,0 +1,18 @@
+{
+  "previous_base": "2026-11-21",
+  "extended_base": "2026-11-23",
+  "forecast_from": "2026-11-24",
+  "forecast_to": "2026-11-30",
+  "model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "training_to": "2026-11-20",
+  "product_rows": 189,
+  "farm_rows": 1890,
+  "job_elapsed_seconds": 14.128202600055374,
+  "test_elapsed_seconds": 29.40467550000176,
+  "run_id": "e7972cd7efe74c39b76e66be1cd770fb",
+  "approval_without_activation": "SAME",
+  "after_activation": "CHANGED",
+  "saved_after_activation": "SAME",
+  "automatic_training_calls": 0,
+  "source_root_access_for_data": false
+}

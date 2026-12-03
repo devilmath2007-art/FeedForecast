@@ -1,0 +1,127 @@
+file:///C:/PythonStudy/FeedForecast/tests/stage60_1/test_query_state.mjs:28
+ const m=new vm.SourceTextModule(source,{context,identifier:file});modules.set(file,m);
+         ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at module (file:///C:/PythonStudy/FeedForecast/tests/stage60_1/test_query_state.mjs:28:10)
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_1/test_query_state.mjs:31:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_1\test_query_state.mjs (197.6836ms)
+file:///C:/PythonStudy/FeedForecast/tests/stage60_2/test_conditions.mjs:28
+ const m=new vm.SourceTextModule(source,{context,identifier:file});modules.set(file,m);
+         ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at module (file:///C:/PythonStudy/FeedForecast/tests/stage60_2/test_conditions.mjs:28:10)
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_2/test_conditions.mjs:34:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_2\test_conditions.mjs (202.1321ms)
+file:///C:/PythonStudy/FeedForecast/tests/stage60_4/test_graph.mjs:15
+const graph=new vm.SourceTextModule(fs.readFileSync('web/static/js/components/graph.js','utf8'),{context});
+            ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_4/test_graph.mjs:15:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_4\test_graph.mjs (247.2082ms)
+file:///C:/PythonStudy/FeedForecast/tests/stage60_5/test_monitor.mjs:4
+const m=new vm.SourceTextModule(fs.readFileSync('web/static/js/components/run_monitor.js','utf8'));await m.link(()=>{});await m.evaluate();const {RunMonitor}=m.namespace;
+        ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_5/test_monitor.mjs:4:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_5\test_monitor.mjs (232.2887ms)
+file:///C:/PythonStudy/FeedForecast/tests/stage60_5/test_scope.mjs:28
+ const m=new vm.SourceTextModule(source,{context,identifier:file});modules.set(file,m);
+         ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at module (file:///C:/PythonStudy/FeedForecast/tests/stage60_5/test_scope.mjs:28:10)
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_5/test_scope.mjs:32:23
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_5\test_scope.mjs (233.6564ms)
+file:///C:/PythonStudy/FeedForecast/tests/stage60_6/test_freshness.mjs:28
+ const m=new vm.SourceTextModule(source,{context,identifier:file});modules.set(file,m);
+         ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at module (file:///C:/PythonStudy/FeedForecast/tests/stage60_6/test_freshness.mjs:28:10)
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_6/test_freshness.mjs:32:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_6\test_freshness.mjs (230.6333ms)
+file:///C:/PythonStudy/FeedForecast/tests/stage60_7/test_period_state.mjs:28
+ const m=new vm.SourceTextModule(source,{context,identifier:file});modules.set(file,m);
+         ^
+
+TypeError: vm.SourceTextModule is not a constructor
+    at module (file:///C:/PythonStudy/FeedForecast/tests/stage60_7/test_period_state.mjs:28:10)
+    at file:///C:/PythonStudy/FeedForecast/tests/stage60_7/test_period_state.mjs:32:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.2
+✖ tests\stage60_7\test_period_state.mjs (208.3099ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 348.966
+
+✖ failing tests:
+
+test at tests\stage60_1\test_query_state.mjs:1:1
+✖ tests\stage60_1\test_query_state.mjs (197.6836ms)
+  'test failed'
+
+test at tests\stage60_2\test_conditions.mjs:1:1
+✖ tests\stage60_2\test_conditions.mjs (202.1321ms)
+  'test failed'
+
+test at tests\stage60_4\test_graph.mjs:1:1
+✖ tests\stage60_4\test_graph.mjs (247.2082ms)
+  'test failed'
+
+test at tests\stage60_5\test_monitor.mjs:1:1
+✖ tests\stage60_5\test_monitor.mjs (232.2887ms)
+  'test failed'
+
+test at tests\stage60_5\test_scope.mjs:1:1
+✖ tests\stage60_5\test_scope.mjs (233.6564ms)
+  'test failed'
+
+test at tests\stage60_6\test_freshness.mjs:1:1
+✖ tests\stage60_6\test_freshness.mjs (230.6333ms)
+  'test failed'
+
+test at tests\stage60_7\test_period_state.mjs:1:1
+✖ tests\stage60_7\test_period_state.mjs (208.3099ms)
+  'test failed'

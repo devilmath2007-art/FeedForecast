@@ -1,0 +1,27 @@
+{
+  "baseline_files": 3182,
+  "changed": [
+    "api/dependencies.py",
+    "feedforecast/data_loader.py",
+    "feedforecast/demand_forecast.py",
+    "feedforecast/web_freshness.py",
+    "feedforecast/web_jobs.py",
+    "web/static/js/execution.js"
+  ],
+  "new_files": [
+    "feedforecast/data_versions.py",
+    "tests/stage60_8/test_acceptance.py",
+    "tests/stage60_8/test_closure.py"
+  ],
+  "missing": [],
+  "unexpected_changes": [],
+  "unexpected_new_files": [],
+  "oracle_csv_count": 22,
+  "oracle_csv_hashes_match": true,
+  "original_model_files_verified": 54,
+  "original_model_version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "production_active_pointer_created": false,
+  "temporary_trial_directories_remaining": 0,
+  "retained_test_forecast_manifest_verified": true,
+  "method": "전체 보존 목록의 크기/수정시각 비교 + 원본22CSV SHA256 + 운영 모델 기존 해시 검증"
+}
