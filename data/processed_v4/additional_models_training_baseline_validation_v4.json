@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "origin_date": "2021-12-21",
+      "status": "PASS",
+      "maximum_difference_kg": 0.0,
+      "training_target_last_date": "2021-12-28"
+    },
+    {
+      "origin_date": "2023-12-03",
+      "status": "PASS",
+      "maximum_difference_kg": 0.0,
+      "training_target_last_date": "2023-12-10"
+    },
+    {
+      "origin_date": "2025-11-13",
+      "status": "PASS",
+      "maximum_difference_kg": 0.0,
+      "training_target_last_date": "2025-11-20"
+    }
+  ],
+  "definition": "existing Farm Cycle B applied within training at each origin; evaluation residuals excluded"
+}

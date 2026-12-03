@@ -1,0 +1,1 @@
+﻿order_item_id,order_id,product_id,ordered_qty_kg,farm_id,ordered_at,expected_delivery_date,order_status,data_source,created_at,updated_at,shipped_to_base_kg,remaining_kg,overdue,business_id

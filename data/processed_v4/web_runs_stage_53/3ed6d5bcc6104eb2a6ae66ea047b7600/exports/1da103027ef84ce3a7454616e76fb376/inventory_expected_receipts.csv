@@ -1,0 +1,1 @@
+﻿purchase_order_item_id,purchase_order_id,supplier_product_id,ordered_qty_kg,expected_receipt_date,ordered_at,purchase_order_status,created_at,updated_at,supplier_id,product_id,received_to_base_kg,remaining_kg,overdue,business_id

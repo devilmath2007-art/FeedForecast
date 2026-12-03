@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": 25,
+  "failed": 0,
+  "rf_models": 27,
+  "features": [
+    "lag_1",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "lag_30",
+    "ma7",
+    "ma14",
+    "ma30",
+    "std7",
+    "std30",
+    "day_of_week",
+    "horizon_day"
+  ],
+  "ma_rows": 272160,
+  "rf_rows": 68040,
+  "scope": "제공 지침의 36단계 범위: 기존 04~15 분석 사본 및 Random Forest까지. 37단계 이후 미수행"
+}

@@ -1,0 +1,1 @@
+﻿run_id,config_id,forecast_base_date,applied_model_version,applied_horizon_days,training_from,training_to,evaluation_from,evaluation_to,training_data_source,run_status,evaluation_mae_kg,evaluation_rmse_kg,started_at,completed_at,error_message

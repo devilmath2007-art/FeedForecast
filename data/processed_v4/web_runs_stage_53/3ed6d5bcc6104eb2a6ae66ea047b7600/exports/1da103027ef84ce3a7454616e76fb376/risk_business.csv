@@ -1,0 +1,3 @@
+﻿scenario,business_id,shortage_products,safety_breach_products,first_shortage_date,unmet_at_due_kg,ending_backlog_kg,expiry_loss_kg
+BASE,1,0,1,,0.0,0.0,0.0
+NO_FUTURE_RECEIPTS,1,0,1,,0.0,0.0,0.0

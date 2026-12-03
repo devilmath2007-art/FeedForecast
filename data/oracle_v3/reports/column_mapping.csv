@@ -1,0 +1,161 @@
+﻿table,column,oracle_type,not_null,default,source,source_expression,action
+businesses,business_id,NUMBER(19),True,,기존 01_business_transform.py 및 businesses.csv 검증 재사용,integrated.businesses.business_id Bnnn→n,ID 대응표 참조 (헤더/상세 1:1)
+businesses,business_number,VARCHAR2(20 CHAR),True,,기존 01_business_transform.py 및 businesses.csv 검증 재사용,기존 사업자 ETL의 n:010d 테스트 번호,기존 값 또는 생성 기준 문서 참조
+businesses,business_name,VARCHAR2(100 CHAR),True,,기존 01_business_transform.py 및 businesses.csv 검증 재사용,integrated.businesses.business_name,기존 값 또는 생성 기준 문서 참조
+businesses,contact_number,VARCHAR2(30 CHAR),False,,기존 01_business_transform.py 및 businesses.csv 검증 재사용,선택 NULL,기존 값 또는 생성 기준 문서 참조
+businesses,address,VARCHAR2(255 CHAR),False,,기존 01_business_transform.py 및 businesses.csv 검증 재사용,선택 NULL,기존 값 또는 생성 기준 문서 참조
+businesses,is_active,CHAR(1),True,Y,기존 01_business_transform.py 및 businesses.csv 검증 재사용,Oracle DEFAULT Y 또는 명시 Y,기존 값 또는 생성 기준 문서 참조
+businesses,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,기존 01_business_transform.py 및 businesses.csv 검증 재사용,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+businesses,updated_at,TIMESTAMP(6),False,,기존 01_business_transform.py 및 businesses.csv 검증 재사용,선택 NULL,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+accounts,account_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+accounts,business_id,NUMBER(19),False,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+accounts,login_id,VARCHAR2(100 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+accounts,password_hash,VARCHAR2(255 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+accounts,role,VARCHAR2(20 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+accounts,is_active,CHAR(1),True,Y,자료 없음/정책 미확정,Oracle DEFAULT Y 또는 명시 Y,보류 또는 향후 실행 시 생성: 빈 CSV
+accounts,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,자료 없음/정책 미확정,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+accounts,updated_at,TIMESTAMP(6),False,,자료 없음/정책 미확정,선택 NULL,보류 또는 향후 실행 시 생성: 빈 CSV
+products,product_id,NUMBER(19),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID","(business_id, integrated.products.product_id)→1..9",ID 대응표 참조 (헤더/상세 1:1)
+products,business_id,NUMBER(19),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",integrated.inventory_policy.business_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+products,product_code,VARCHAR2(30 CHAR),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",integrated.products.product_id,기존 값 또는 생성 기준 문서 참조
+products,product_name,VARCHAR2(100 CHAR),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",integrated.products.product_name,기존 값 또는 생성 기준 문서 참조
+products,livestock_type,VARCHAR2(30 CHAR),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",original.generate.py 및 참고자료: 한우,기존 값 또는 생성 기준 문서 참조
+products,feeding_stage,VARCHAR2(30 CHAR),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",사용자 승인 ALL,"사용자 승인 모의 설정: ALL; P001=20, P002=25, P003=500kg; 기존 kg 수량 환산 없음"
+products,package_weight_kg,"NUMBER(10,2)",True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",사용자 승인 P001:20/P002:25/P003:500,"사용자 승인 모의 설정: ALL; P001=20, P002=25, P003=500kg; 기존 kg 수량 환산 없음"
+products,safety_stock_kg,"NUMBER(12,2)",True,0,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID","integrated.inventory_policy.safety_stock_kg (사업자,상품) 조회",기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+products,supply_status,VARCHAR2(20 CHAR),True,AVAILABLE,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",원본 무차단 시뮬레이션 AVAILABLE,모의 정상 거래 CONFIRMED; 이행 상태는 잔량으로 계산
+products,supply_block_reason,VARCHAR2(255 CHAR),False,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",선택 NULL,선택 항목 NULL
+products,supply_status_changed_at,TIMESTAMP(6),True,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",이동한 업무 시작일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+products,is_active,CHAR(1),True,Y,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",Oracle DEFAULT Y 또는 명시 Y,기존 값 또는 생성 기준 문서 참조
+products,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+products,updated_at,TIMESTAMP(6),False,,"integrated products + inventory_policy, (사업자,원상품) 숫자 ID",선택 NULL,선택 항목 NULL
+product_substitutes,substitute_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+product_substitutes,product_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+product_substitutes,substitute_product_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+product_substitutes,is_active,CHAR(1),True,Y,자료 없음/정책 미확정,Oracle DEFAULT Y 또는 명시 Y,보류 또는 향후 실행 시 생성: 빈 CSV
+product_substitutes,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,자료 없음/정책 미확정,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+product_substitutes,updated_at,TIMESTAMP(6),False,,자료 없음/정책 미확정,선택 NULL,보류 또는 향후 실행 시 생성: 빈 CSV
+farms,farm_id,NUMBER(19),True,,"integrated farms, 모의 농가명=가상 농가+원 ID",integrated.farms.farm_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+farms,business_id,NUMBER(19),True,,"integrated farms, 모의 농가명=가상 농가+원 ID",integrated.farms.business_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+farms,farm_name,VARCHAR2(100 CHAR),True,,"integrated farms, 모의 농가명=가상 농가+원 ID",가상 농가 + 원 farm_id,기존 값 또는 생성 기준 문서 참조
+farms,contact_number,VARCHAR2(30 CHAR),False,,"integrated farms, 모의 농가명=가상 농가+원 ID",선택 NULL,선택 항목 NULL
+farms,address,VARCHAR2(255 CHAR),False,,"integrated farms, 모의 농가명=가상 농가+원 ID",선택 NULL,선택 항목 NULL
+farms,delivery_lead_days,NUMBER(10),True,0,"integrated farms, 모의 농가명=가상 농가+원 ID",Oracle DEFAULT 0 (컬럼 생략),Oracle 기본값 0: INSERT에서 컬럼 제외; 실제 요청일 간격은 주문에 보존
+farms,is_active,CHAR(1),True,Y,"integrated farms, 모의 농가명=가상 농가+원 ID",Oracle DEFAULT Y 또는 명시 Y,기존 값 또는 생성 기준 문서 참조
+farms,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,"integrated farms, 모의 농가명=가상 농가+원 ID",Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+farms,updated_at,TIMESTAMP(6),False,,"integrated farms, 모의 농가명=가상 농가+원 ID",선택 NULL,선택 항목 NULL
+farm_feed_profiles,profile_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+farm_feed_profiles,farm_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+farm_feed_profiles,product_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+farm_feed_profiles,reported_stock_kg,"NUMBER(12,2)",True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+farm_feed_profiles,reported_at,TIMESTAMP(6),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+farm_feed_profiles,data_source,VARCHAR2(20 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+farm_daily_consumptions,consumption_id,NUMBER(19),True,,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조",original.farm_daily_consumption 행 번호 (헤더 제외 1부터),ID 대응표 참조 (헤더/상세 1:1)
+farm_daily_consumptions,farm_id,NUMBER(19),True,,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조",original.farm_daily_consumption.farm_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+farm_daily_consumptions,product_id,NUMBER(19),True,,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조",농가 소속 사업자 + original.farm_daily_consumption.product_id,ID 대응표 참조 (헤더/상세 1:1)
+farm_daily_consumptions,usage_date,DATE,True,,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조",original.farm_daily_consumption.date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+farm_daily_consumptions,consumed_kg,"NUMBER(12,2)",True,,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조","original.farm_daily_consumption.consumption_kg, 사업자/상품 합계 보존 2자리 배분",기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+farm_daily_consumptions,data_source,VARCHAR2(20 CHAR),True,,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조",SIMULATED,기존 값 또는 생성 기준 문서 참조
+farm_daily_consumptions,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,"original farm_daily_consumption, 농가 소속 사업자 상품으로 참조",Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+suppliers,supplier_id,NUMBER(19),True,,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",integrated.suppliers.supplier_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+suppliers,business_id,NUMBER(19),True,,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003","사용자 승인 S001/S002:B001,S003/S004:B002,S005/S006:B003",ID 대응표 참조 (헤더/상세 1:1)
+suppliers,supplier_name,VARCHAR2(100 CHAR),True,,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",integrated.suppliers.supplier_name,기존 값 또는 생성 기준 문서 참조
+suppliers,contact_number,VARCHAR2(30 CHAR),False,,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",선택 NULL,선택 항목 NULL
+suppliers,address,VARCHAR2(255 CHAR),False,,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",선택 NULL,선택 항목 NULL
+suppliers,is_active,CHAR(1),True,Y,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",Oracle DEFAULT Y 또는 명시 Y,기존 값 또는 생성 기준 문서 참조
+suppliers,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+suppliers,updated_at,TIMESTAMP(6),False,,"integrated suppliers, S001/S002→B001, S003/S004→B002, S005/S006→B003",선택 NULL,선택 항목 NULL
+supplier_products,supplier_product_id,NUMBER(19),True,,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승",승인된 업체×3종 순서 1..18,ID 대응표 참조 (헤더/상세 1:1)
+supplier_products,supplier_id,NUMBER(19),True,,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승",승인된 6개 업체 숫자 ID,ID 대응표 참조 (헤더/상세 1:1)
+supplier_products,product_id,NUMBER(19),True,,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승",해당 업체 사업자 + 원 상품 ID 대응,ID 대응표 참조 (헤더/상세 1:1)
+supplier_products,lead_time_days,NUMBER(10),True,,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승","integrated.supplier_products.lead_time_days (원상품,1차/2차) 유지",기존 값 또는 생성 기준 문서 참조
+supplier_products,is_active,CHAR(1),True,Y,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승",Oracle DEFAULT Y 또는 명시 Y,기존 값 또는 생성 기준 문서 참조
+supplier_products,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승",Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+supplier_products,updated_at,TIMESTAMP(6),False,,"integrated supplier_products, 사용자 승인 18관계; 상품별 1차/2차 납기/발주배수 계승",선택 NULL,선택 항목 NULL
+purchase_orders,purchase_order_id,NUMBER(19),True,,integrated purchase_orders,integrated.purchase_orders.purchase_order_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+purchase_orders,ordered_at,TIMESTAMP(6),False,,integrated purchase_orders,integrated.purchase_orders.purchase_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+purchase_orders,purchase_order_status,VARCHAR2(20 CHAR),True,,integrated purchase_orders,발생한 모의 발주 CONFIRMED (이행 상태 별도 계산),모의 정상 거래 CONFIRMED; 이행 상태는 잔량으로 계산
+purchase_orders,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,integrated purchase_orders,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+purchase_orders,updated_at,TIMESTAMP(6),False,,integrated purchase_orders,선택 NULL,선택 항목 NULL
+purchase_order_items,purchase_order_item_id,NUMBER(19),True,,integrated purchase_orders 1:1 상세; 사용자 승인 소속 공급업체 재배정,"원 발주와 1:1, 발주 숫자 ID",ID 대응표 참조 (헤더/상세 1:1)
+purchase_order_items,purchase_order_id,NUMBER(19),True,,integrated purchase_orders 1:1 상세; 사용자 승인 소속 공급업체 재배정,integrated.purchase_orders.purchase_order_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+purchase_order_items,supplier_product_id,NUMBER(19),True,,integrated purchase_orders 1:1 상세; 사용자 승인 소속 공급업체 재배정,원 상품/업체 1차·2차 → 동일 사업자의 해당 1차·2차 공급상품 ID,ID 대응표 참조 (헤더/상세 1:1)
+purchase_order_items,ordered_qty_kg,"NUMBER(12,2)",True,,integrated purchase_orders 1:1 상세; 사용자 승인 소속 공급업체 재배정,integrated.purchase_orders.ordered_kg HALF_UP,기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+purchase_order_items,expected_receipt_date,DATE,True,,integrated purchase_orders 1:1 상세; 사용자 승인 소속 공급업체 재배정,integrated.purchase_orders.expected_receipt_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+receipts,receipt_id,NUMBER(19),True,,integrated receipts,integrated.receipts.receipt_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+receipts,receipt_status,VARCHAR2(20 CHAR),True,,integrated receipts,발생한 모의 입고 CONFIRMED,모의 정상 거래 CONFIRMED; 이행 상태는 잔량으로 계산
+receipts,received_at,TIMESTAMP(6),False,,integrated receipts,integrated.receipts.receipt_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+receipts,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,integrated receipts,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+receipts,updated_at,TIMESTAMP(6),False,,integrated receipts,선택 NULL,선택 항목 NULL
+receipt_items,receipt_item_id,NUMBER(19),True,,integrated receipts + stock_movements.source_ref,"원 입고와 1:1, 입고 숫자 ID",ID 대응표 참조 (헤더/상세 1:1)
+receipt_items,receipt_id,NUMBER(19),True,,integrated receipts + stock_movements.source_ref,integrated.receipts.receipt_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+receipt_items,purchase_order_item_id,NUMBER(19),True,,integrated receipts + stock_movements.source_ref,integrated.receipts.purchase_order_id→발주 상세 숫자 ID,ID 대응표 참조 (헤더/상세 1:1)
+receipt_items,lot_id,NUMBER(19),True,,integrated receipts + stock_movements.source_ref,integrated.receipts.lot_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+receipt_items,received_qty_kg,"NUMBER(12,2)",True,,integrated receipts + stock_movements.source_ref,integrated.receipts.receipt_kg HALF_UP,기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+receipt_items,movement_id,NUMBER(19),False,,integrated receipts + stock_movements.source_ref,원 stock_movements의 RECEIPT 및 source_ref=원 receipt_id 행 숫자 ID,ID 대응표 참조 (헤더/상세 1:1)
+lots,lot_id,NUMBER(19),True,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,integrated.lots.lot_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+lots,product_id,NUMBER(19),True,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,"integrated.lots (business_id,product_id)→숫자",ID 대응표 참조 (헤더/상세 1:1)
+lots,lot_number,VARCHAR2(50 CHAR),True,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,integrated.lots.lot_id 문자열 유지,기존 값 또는 생성 기준 문서 참조
+lots,manufactured_on,DATE,False,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,자료 없음 NULL (제조일 임의 생성 없음),선택 항목 NULL
+lots,expires_on,DATE,True,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,integrated.lots.received_date +1421일 + 모의 365/180/365일,생성: 원입고일+1421일+상품별 모의 보관기한
+lots,quality_status,VARCHAR2(20 CHAR),True,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,원본 정상 품질/무차단 모의 가정 AVAILABLE,모의 정상 거래 CONFIRMED; 이행 상태는 잔량으로 계산
+lots,block_reason,VARCHAR2(255 CHAR),False,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,선택 NULL,선택 항목 NULL
+lots,quality_status_changed_at,TIMESTAMP(6),True,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,integrated.lots.received_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+lots,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+lots,updated_at,TIMESTAMP(6),False,,integrated lots; 원본 제조 단위가 아닌 입고 단위라는 한계,선택 NULL,선택 항목 NULL
+stock_movements,movement_id,NUMBER(19),True,,integrated stock_movements 원행 순서/참조 유지,"integrated.stock_movements 행 번호, 헤더 제외 1부터",ID 대응표 참조 (헤더/상세 1:1)
+stock_movements,lot_id,NUMBER(19),True,,integrated stock_movements 원행 순서/참조 유지,integrated.stock_movements.lot_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+stock_movements,quantity_delta_kg,"NUMBER(12,2)",True,,integrated stock_movements 원행 순서/참조 유지,"원 초기/입고 quantity_change_kg HALF_UP, 원 출고는 배분 상세 수량의 음수",기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+stock_movements,idempotency_key,VARCHAR2(100 CHAR),True,,integrated stock_movements 원행 순서/참조 유지,V3:{원 movement_type}:{원 lot_id}:{원 source_ref},기존 값 또는 생성 기준 문서 참조
+stock_movements,reason,VARCHAR2(255 CHAR),False,,integrated stock_movements 원행 순서/참조 유지,"INITIAL은 모의 초기재고, 입출고 연결 행은 NULL",기존 값 또는 생성 기준 문서 참조
+stock_movements,occurred_at,TIMESTAMP(6),True,,integrated stock_movements 원행 순서/참조 유지,integrated.stock_movements.movement_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+orders,order_id,NUMBER(19),True,,integrated customer_orders,integrated.customer_orders.order_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+orders,farm_id,NUMBER(19),True,,integrated customer_orders,integrated.customer_orders.farm_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+orders,ordered_at,TIMESTAMP(6),False,,integrated customer_orders,integrated.customer_orders.order_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+orders,expected_delivery_date,DATE,True,,integrated customer_orders,integrated.customer_orders.requested_delivery_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+orders,order_status,VARCHAR2(20 CHAR),True,,integrated customer_orders,실제 발생한 모의 주문 CONFIRMED (이행 상태 아님),모의 정상 거래 CONFIRMED; 이행 상태는 잔량으로 계산
+orders,data_source,VARCHAR2(20 CHAR),True,,integrated customer_orders,SIMULATED,기존 값 또는 생성 기준 문서 참조
+orders,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,integrated customer_orders,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+orders,updated_at,TIMESTAMP(6),False,,integrated customer_orders,선택 NULL,선택 항목 NULL
+order_items,order_item_id,NUMBER(19),True,,integrated customer_orders 1:1 상세,"원 주문과 1:1, 주문 숫자 ID",ID 대응표 참조 (헤더/상세 1:1)
+order_items,order_id,NUMBER(19),True,,integrated customer_orders 1:1 상세,integrated.customer_orders.order_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+order_items,product_id,NUMBER(19),True,,integrated customer_orders 1:1 상세,"원 주문 (business_id,product_id)→숫자",ID 대응표 참조 (헤더/상세 1:1)
+order_items,ordered_qty_kg,"NUMBER(12,2)",True,,integrated customer_orders 1:1 상세,배분된 원 주문 출고 합계 + 원본 remaining_kg HALF_UP,기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+shipments,shipment_id,NUMBER(19),True,,integrated shipments 행별 1개 헤더,integrated.shipments.shipment_id→숫자 (원행별 헤더),ID 대응표 참조 (헤더/상세 1:1)
+shipments,shipment_status,VARCHAR2(20 CHAR),True,,integrated shipments 행별 1개 헤더,발생한 모의 출고 CONFIRMED,모의 정상 거래 CONFIRMED; 이행 상태는 잔량으로 계산
+shipments,shipped_at,TIMESTAMP(6),False,,integrated shipments 행별 1개 헤더,integrated.shipments.shipment_date +1421일,업무일 공통 +1421일; 상태 최초값은 이동된 시작/입고일
+shipments,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,integrated shipments 행별 1개 헤더,Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+shipments,updated_at,TIMESTAMP(6),False,,integrated shipments 행별 1개 헤더,선택 NULL,선택 항목 NULL
+shipment_items,shipment_item_id,NUMBER(19),True,,integrated shipments + stock_movements.source_ref,"원 출고와 1:1, 출고 숫자 ID",ID 대응표 참조 (헤더/상세 1:1)
+shipment_items,shipment_id,NUMBER(19),True,,integrated shipments + stock_movements.source_ref,integrated.shipments.shipment_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+shipment_items,order_item_id,NUMBER(19),True,,integrated shipments + stock_movements.source_ref,integrated.shipments.order_id→주문 상세 숫자 ID,ID 대응표 참조 (헤더/상세 1:1)
+shipment_items,lot_id,NUMBER(19),True,,integrated shipments + stock_movements.source_ref,integrated.shipments.lot_id→숫자,ID 대응표 참조 (헤더/상세 1:1)
+shipment_items,shipped_qty_kg,"NUMBER(12,2)",True,,integrated shipments + stock_movements.source_ref,integrated.shipments.shipment_kg 절사/올림 사이 정수 센트 흐름 배분,기존 값 2자리 변환(출고 상세는 LOT/주문 상한 보존 배분)
+shipment_items,movement_id,NUMBER(19),False,,integrated shipments + stock_movements.source_ref,원 stock_movements의 SHIPMENT 및 source_ref=원 shipment_id 행 숫자 ID,ID 대응표 참조 (헤더/상세 1:1)
+forecast_configs,config_id,NUMBER(19),True,,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7",상품 1..9 × BASELINE/RANDOM_FOREST 순서 1..18,ID 대응표 참조 (헤더/상세 1:1)
+forecast_configs,product_id,NUMBER(19),True,,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7",사업자별 상품 숫자 ID 1..9,ID 대응표 참조 (헤더/상세 1:1)
+forecast_configs,model_code,VARCHAR2(30 CHAR),True,,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7","BASELINE,RANDOM_FOREST",기존 값 또는 생성 기준 문서 참조
+forecast_configs,horizon_days,NUMBER(10),True,7,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7",설계 1차 서비스 7일,기존 값 또는 생성 기준 문서 참조
+forecast_configs,is_active,CHAR(1),True,Y,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7",Oracle DEFAULT Y 또는 명시 Y,기존 값 또는 생성 기준 문서 참조
+forecast_configs,created_at,TIMESTAMP(6),True,LOCALTIMESTAMP,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7",Oracle LOCALTIMESTAMP 기본값(컬럼 생략),Oracle 기본값 사용: INSERT에서 컬럼 제외 (NULL 명시 금지)
+forecast_configs,updated_at,TIMESTAMP(6),False,,"사업자별 9상품 × BASELINE/RANDOM_FOREST, horizon=7",선택 NULL,선택 항목 NULL
+forecast_runs,run_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,config_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,forecast_base_date,DATE,True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,applied_model_version,VARCHAR2(100 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,applied_horizon_days,NUMBER(10),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,training_from,DATE,True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,training_to,DATE,True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,evaluation_from,DATE,False,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,evaluation_to,DATE,False,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,training_data_source,VARCHAR2(20 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,run_status,VARCHAR2(20 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,evaluation_mae_kg,"NUMBER(12,4)",False,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,evaluation_rmse_kg,"NUMBER(12,4)",False,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,started_at,TIMESTAMP(6),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,completed_at,TIMESTAMP(6),False,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_runs,error_message,VARCHAR2(1000 CHAR),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_results,forecast_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_results,run_id,NUMBER(19),True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_results,forecast_date,DATE,True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV
+forecast_results,predicted_demand_kg,"NUMBER(12,2)",True,,자료 없음/정책 미확정,자료 없음: 생성 보류/미래 실행,보류 또는 향후 실행 시 생성: 빈 CSV

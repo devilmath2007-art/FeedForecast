@@ -1,0 +1,30 @@
+{
+  "status": "CSV_CHECKS_PASSED",
+  "protected_files": 40,
+  "supplier_reassigned": 1695,
+  "date_shift_days": 1421,
+  "tables": {
+    "businesses": 3,
+    "accounts": 0,
+    "product_substitutes": 0,
+    "farm_feed_profiles": 0,
+    "forecast_runs": 0,
+    "forecast_results": 0,
+    "products": 9,
+    "farms": 30,
+    "suppliers": 6,
+    "supplier_products": 18,
+    "farm_daily_consumptions": 164340,
+    "orders": 27421,
+    "order_items": 27421,
+    "purchase_orders": 2518,
+    "purchase_order_items": 2518,
+    "receipts": 2816,
+    "shipments": 30220,
+    "stock_movements": 33045,
+    "receipt_items": 2816,
+    "shipment_items": 30220,
+    "lots": 2825,
+    "forecast_configs": 18
+  }
+}

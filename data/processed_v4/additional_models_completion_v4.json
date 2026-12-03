@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "37-2 through 37-4 only",
+  "old_files_preserved": 309,
+  "new_classifier_models": 27,
+  "new_conditional_regressors": 27,
+  "new_residual_regressors": 27,
+  "old_108_rf_retrained": false,
+  "absolute_stock_depletion": "NOT_IDENTIFIABLE",
+  "conditional_stock_forecast": "PROXY_ASSUMPTIONS_ONLY",
+  "final_model_selected": false
+}

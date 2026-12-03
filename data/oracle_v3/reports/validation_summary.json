@@ -1,0 +1,10 @@
+{
+  "status": "CSV_CHECKS_PASSED",
+  "checks": 536,
+  "passed": 536,
+  "failed": 0,
+  "supplier_reassigned": 1695,
+  "inventory_kg": 261997.73,
+  "available_2026_11_26_kg": 261997.73,
+  "available_2026_12_03_kg": 261997.73
+}

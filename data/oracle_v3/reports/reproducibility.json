@@ -1,0 +1,6 @@
+{
+  "csv_files": 22,
+  "identical_hashes": true,
+  "changed_files": [],
+  "verification": "전체 변환 재실행 전후 22개 테이블 CSV SHA-256 비교"
+}

@@ -1,0 +1,566 @@
+﻿table,check,status,detail
+businesses,컬럼명/순서/개수,PASS,"3행, 8열"
+businesses,UTF-8-SIG BOM,PASS,
+businesses,NOT NULL business_id,PASS,빈값 0; 기본값 생략 허용=없음
+businesses,UNIQUE business_id,PASS,
+businesses,자료형/정밀도 business_id,PASS,오류 0
+businesses,NOT NULL business_number,PASS,빈값 0; 기본값 생략 허용=없음
+businesses,UNIQUE business_number,PASS,
+businesses,문자 길이 business_number,PASS,
+businesses,NOT NULL business_name,PASS,빈값 0; 기본값 생략 허용=없음
+businesses,문자 길이 business_name,PASS,
+businesses,문자 길이 contact_number,PASS,
+businesses,문자 길이 address,PASS,
+businesses,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+businesses,문자 길이 is_active,PASS,
+businesses,활성 코드,PASS,
+businesses,NOT NULL created_at,PASS,빈값 3; 기본값 생략 허용=LOCALTIMESTAMP
+businesses,날짜 자료형 created_at,PASS,
+businesses,날짜 자료형 updated_at,PASS,
+accounts,컬럼명/순서/개수,PASS,"0행, 8열"
+accounts,UTF-8-SIG BOM,PASS,
+accounts,NOT NULL account_id,PASS,빈값 0; 기본값 생략 허용=없음
+accounts,UNIQUE account_id,PASS,
+accounts,자료형/정밀도 account_id,PASS,오류 0
+accounts,FK business_id → businesses,PASS,
+accounts,자료형/정밀도 business_id,PASS,오류 0
+accounts,NOT NULL login_id,PASS,빈값 0; 기본값 생략 허용=없음
+accounts,UNIQUE login_id,PASS,
+accounts,문자 길이 login_id,PASS,
+accounts,NOT NULL password_hash,PASS,빈값 0; 기본값 생략 허용=없음
+accounts,문자 길이 password_hash,PASS,
+accounts,NOT NULL role,PASS,빈값 0; 기본값 생략 허용=없음
+accounts,문자 길이 role,PASS,
+accounts,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+accounts,문자 길이 is_active,PASS,
+accounts,활성 코드,PASS,
+accounts,NOT NULL created_at,PASS,빈값 0; 기본값 생략 허용=LOCALTIMESTAMP
+accounts,날짜 자료형 created_at,PASS,
+accounts,날짜 자료형 updated_at,PASS,
+products,컬럼명/순서/개수,PASS,"27행, 14열"
+products,UTF-8-SIG BOM,PASS,
+products,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+products,UNIQUE product_id,PASS,
+products,자료형/정밀도 product_id,PASS,오류 0
+products,NOT NULL business_id,PASS,빈값 0; 기본값 생략 허용=없음
+products,FK business_id → businesses,PASS,
+products,자료형/정밀도 business_id,PASS,오류 0
+products,NOT NULL product_code,PASS,빈값 0; 기본값 생략 허용=없음
+products,문자 길이 product_code,PASS,
+products,NOT NULL product_name,PASS,빈값 0; 기본값 생략 허용=없음
+products,문자 길이 product_name,PASS,
+products,NOT NULL livestock_type,PASS,빈값 0; 기본값 생략 허용=없음
+products,문자 길이 livestock_type,PASS,
+products,NOT NULL feeding_stage,PASS,빈값 0; 기본값 생략 허용=없음
+products,문자 길이 feeding_stage,PASS,
+products,NOT NULL package_weight_kg,PASS,빈값 0; 기본값 생략 허용=없음
+products,자료형/정밀도 package_weight_kg,PASS,오류 0
+products,NOT NULL safety_stock_kg,PASS,빈값 0; 기본값 생략 허용=0
+products,자료형/정밀도 safety_stock_kg,PASS,오류 0
+products,NOT NULL supply_status,PASS,빈값 0; 기본값 생략 허용=AVAILABLE
+products,문자 길이 supply_status,PASS,
+products,문자 길이 supply_block_reason,PASS,
+products,NOT NULL supply_status_changed_at,PASS,빈값 0; 기본값 생략 허용=없음
+products,날짜 자료형 supply_status_changed_at,PASS,
+products,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+products,문자 길이 is_active,PASS,
+products,활성 코드,PASS,
+products,NOT NULL created_at,PASS,빈값 27; 기본값 생략 허용=LOCALTIMESTAMP
+products,날짜 자료형 created_at,PASS,
+products,날짜 자료형 updated_at,PASS,
+products,"복합 UK business_id,product_code",PASS,
+product_substitutes,컬럼명/순서/개수,PASS,"0행, 6열"
+product_substitutes,UTF-8-SIG BOM,PASS,
+product_substitutes,NOT NULL substitute_id,PASS,빈값 0; 기본값 생략 허용=없음
+product_substitutes,UNIQUE substitute_id,PASS,
+product_substitutes,자료형/정밀도 substitute_id,PASS,오류 0
+product_substitutes,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+product_substitutes,FK product_id → products,PASS,
+product_substitutes,자료형/정밀도 product_id,PASS,오류 0
+product_substitutes,NOT NULL substitute_product_id,PASS,빈값 0; 기본값 생략 허용=없음
+product_substitutes,FK substitute_product_id → products,PASS,
+product_substitutes,자료형/정밀도 substitute_product_id,PASS,오류 0
+product_substitutes,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+product_substitutes,문자 길이 is_active,PASS,
+product_substitutes,활성 코드,PASS,
+product_substitutes,NOT NULL created_at,PASS,빈값 0; 기본값 생략 허용=LOCALTIMESTAMP
+product_substitutes,날짜 자료형 created_at,PASS,
+product_substitutes,날짜 자료형 updated_at,PASS,
+product_substitutes,"복합 UK product_id,substitute_product_id",PASS,
+farms,컬럼명/순서/개수,PASS,"30행, 9열"
+farms,UTF-8-SIG BOM,PASS,
+farms,NOT NULL farm_id,PASS,빈값 0; 기본값 생략 허용=없음
+farms,UNIQUE farm_id,PASS,
+farms,자료형/정밀도 farm_id,PASS,오류 0
+farms,NOT NULL business_id,PASS,빈값 0; 기본값 생략 허용=없음
+farms,FK business_id → businesses,PASS,
+farms,자료형/정밀도 business_id,PASS,오류 0
+farms,NOT NULL farm_name,PASS,빈값 0; 기본값 생략 허용=없음
+farms,문자 길이 farm_name,PASS,
+farms,문자 길이 contact_number,PASS,
+farms,문자 길이 address,PASS,
+farms,NOT NULL delivery_lead_days,PASS,빈값 30; 기본값 생략 허용=0
+farms,자료형/정밀도 delivery_lead_days,PASS,오류 0
+farms,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+farms,문자 길이 is_active,PASS,
+farms,활성 코드,PASS,
+farms,NOT NULL created_at,PASS,빈값 30; 기본값 생략 허용=LOCALTIMESTAMP
+farms,날짜 자료형 created_at,PASS,
+farms,날짜 자료형 updated_at,PASS,
+farm_feed_profiles,컬럼명/순서/개수,PASS,"0행, 6열"
+farm_feed_profiles,UTF-8-SIG BOM,PASS,
+farm_feed_profiles,NOT NULL profile_id,PASS,빈값 0; 기본값 생략 허용=없음
+farm_feed_profiles,UNIQUE profile_id,PASS,
+farm_feed_profiles,자료형/정밀도 profile_id,PASS,오류 0
+farm_feed_profiles,NOT NULL farm_id,PASS,빈값 0; 기본값 생략 허용=없음
+farm_feed_profiles,FK farm_id → farms,PASS,
+farm_feed_profiles,자료형/정밀도 farm_id,PASS,오류 0
+farm_feed_profiles,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+farm_feed_profiles,FK product_id → products,PASS,
+farm_feed_profiles,자료형/정밀도 product_id,PASS,오류 0
+farm_feed_profiles,NOT NULL reported_stock_kg,PASS,빈값 0; 기본값 생략 허용=없음
+farm_feed_profiles,자료형/정밀도 reported_stock_kg,PASS,오류 0
+farm_feed_profiles,NOT NULL reported_at,PASS,빈값 0; 기본값 생략 허용=없음
+farm_feed_profiles,날짜 자료형 reported_at,PASS,
+farm_feed_profiles,NOT NULL data_source,PASS,빈값 0; 기본값 생략 허용=없음
+farm_feed_profiles,문자 길이 data_source,PASS,
+farm_feed_profiles,"복합 UK farm_id,product_id",PASS,
+farm_daily_consumptions,컬럼명/순서/개수,PASS,"493020행, 7열"
+farm_daily_consumptions,UTF-8-SIG BOM,PASS,
+farm_daily_consumptions,NOT NULL consumption_id,PASS,빈값 0; 기본값 생략 허용=없음
+farm_daily_consumptions,UNIQUE consumption_id,PASS,
+farm_daily_consumptions,자료형/정밀도 consumption_id,PASS,오류 0
+farm_daily_consumptions,NOT NULL farm_id,PASS,빈값 0; 기본값 생략 허용=없음
+farm_daily_consumptions,FK farm_id → farms,PASS,
+farm_daily_consumptions,자료형/정밀도 farm_id,PASS,오류 0
+farm_daily_consumptions,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+farm_daily_consumptions,FK product_id → products,PASS,
+farm_daily_consumptions,자료형/정밀도 product_id,PASS,오류 0
+farm_daily_consumptions,NOT NULL usage_date,PASS,빈값 0; 기본값 생략 허용=없음
+farm_daily_consumptions,날짜 자료형 usage_date,PASS,
+farm_daily_consumptions,자정 usage_date,PASS,
+farm_daily_consumptions,NOT NULL consumed_kg,PASS,빈값 0; 기본값 생략 허용=없음
+farm_daily_consumptions,자료형/정밀도 consumed_kg,PASS,오류 0
+farm_daily_consumptions,NOT NULL data_source,PASS,빈값 0; 기본값 생략 허용=없음
+farm_daily_consumptions,문자 길이 data_source,PASS,
+farm_daily_consumptions,NOT NULL created_at,PASS,빈값 493020; 기본값 생략 허용=LOCALTIMESTAMP
+farm_daily_consumptions,날짜 자료형 created_at,PASS,
+farm_daily_consumptions,"복합 UK farm_id,product_id,usage_date",PASS,
+suppliers,컬럼명/순서/개수,PASS,"6행, 8열"
+suppliers,UTF-8-SIG BOM,PASS,
+suppliers,NOT NULL supplier_id,PASS,빈값 0; 기본값 생략 허용=없음
+suppliers,UNIQUE supplier_id,PASS,
+suppliers,자료형/정밀도 supplier_id,PASS,오류 0
+suppliers,NOT NULL business_id,PASS,빈값 0; 기본값 생략 허용=없음
+suppliers,FK business_id → businesses,PASS,
+suppliers,자료형/정밀도 business_id,PASS,오류 0
+suppliers,NOT NULL supplier_name,PASS,빈값 0; 기본값 생략 허용=없음
+suppliers,문자 길이 supplier_name,PASS,
+suppliers,문자 길이 contact_number,PASS,
+suppliers,문자 길이 address,PASS,
+suppliers,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+suppliers,문자 길이 is_active,PASS,
+suppliers,활성 코드,PASS,
+suppliers,NOT NULL created_at,PASS,빈값 6; 기본값 생략 허용=LOCALTIMESTAMP
+suppliers,날짜 자료형 created_at,PASS,
+suppliers,날짜 자료형 updated_at,PASS,
+supplier_products,컬럼명/순서/개수,PASS,"54행, 7열"
+supplier_products,UTF-8-SIG BOM,PASS,
+supplier_products,NOT NULL supplier_product_id,PASS,빈값 0; 기본값 생략 허용=없음
+supplier_products,UNIQUE supplier_product_id,PASS,
+supplier_products,자료형/정밀도 supplier_product_id,PASS,오류 0
+supplier_products,NOT NULL supplier_id,PASS,빈값 0; 기본값 생략 허용=없음
+supplier_products,FK supplier_id → suppliers,PASS,
+supplier_products,자료형/정밀도 supplier_id,PASS,오류 0
+supplier_products,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+supplier_products,FK product_id → products,PASS,
+supplier_products,자료형/정밀도 product_id,PASS,오류 0
+supplier_products,NOT NULL lead_time_days,PASS,빈값 0; 기본값 생략 허용=없음
+supplier_products,자료형/정밀도 lead_time_days,PASS,오류 0
+supplier_products,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+supplier_products,문자 길이 is_active,PASS,
+supplier_products,활성 코드,PASS,
+supplier_products,NOT NULL created_at,PASS,빈값 54; 기본값 생략 허용=LOCALTIMESTAMP
+supplier_products,날짜 자료형 created_at,PASS,
+supplier_products,날짜 자료형 updated_at,PASS,
+supplier_products,"복합 UK supplier_id,product_id",PASS,
+purchase_orders,컬럼명/순서/개수,PASS,"2518행, 5열"
+purchase_orders,UTF-8-SIG BOM,PASS,
+purchase_orders,NOT NULL purchase_order_id,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_orders,UNIQUE purchase_order_id,PASS,
+purchase_orders,자료형/정밀도 purchase_order_id,PASS,오류 0
+purchase_orders,날짜 자료형 ordered_at,PASS,
+purchase_orders,NOT NULL purchase_order_status,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_orders,문자 길이 purchase_order_status,PASS,
+purchase_orders,NOT NULL created_at,PASS,빈값 2518; 기본값 생략 허용=LOCALTIMESTAMP
+purchase_orders,날짜 자료형 created_at,PASS,
+purchase_orders,날짜 자료형 updated_at,PASS,
+purchase_order_items,컬럼명/순서/개수,PASS,"7554행, 5열"
+purchase_order_items,UTF-8-SIG BOM,PASS,
+purchase_order_items,NOT NULL purchase_order_item_id,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_order_items,UNIQUE purchase_order_item_id,PASS,
+purchase_order_items,자료형/정밀도 purchase_order_item_id,PASS,오류 0
+purchase_order_items,NOT NULL purchase_order_id,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_order_items,FK purchase_order_id → purchase_orders,PASS,
+purchase_order_items,자료형/정밀도 purchase_order_id,PASS,오류 0
+purchase_order_items,NOT NULL supplier_product_id,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_order_items,FK supplier_product_id → supplier_products,PASS,
+purchase_order_items,자료형/정밀도 supplier_product_id,PASS,오류 0
+purchase_order_items,NOT NULL ordered_qty_kg,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_order_items,자료형/정밀도 ordered_qty_kg,PASS,오류 0
+purchase_order_items,NOT NULL expected_receipt_date,PASS,빈값 0; 기본값 생략 허용=없음
+purchase_order_items,날짜 자료형 expected_receipt_date,PASS,
+purchase_order_items,자정 expected_receipt_date,PASS,
+receipts,컬럼명/순서/개수,PASS,"2816행, 5열"
+receipts,UTF-8-SIG BOM,PASS,
+receipts,NOT NULL receipt_id,PASS,빈값 0; 기본값 생략 허용=없음
+receipts,UNIQUE receipt_id,PASS,
+receipts,자료형/정밀도 receipt_id,PASS,오류 0
+receipts,NOT NULL receipt_status,PASS,빈값 0; 기본값 생략 허용=없음
+receipts,문자 길이 receipt_status,PASS,
+receipts,날짜 자료형 received_at,PASS,
+receipts,NOT NULL created_at,PASS,빈값 2816; 기본값 생략 허용=LOCALTIMESTAMP
+receipts,날짜 자료형 created_at,PASS,
+receipts,날짜 자료형 updated_at,PASS,
+receipt_items,컬럼명/순서/개수,PASS,"8448행, 6열"
+receipt_items,UTF-8-SIG BOM,PASS,
+receipt_items,NOT NULL receipt_item_id,PASS,빈값 0; 기본값 생략 허용=없음
+receipt_items,UNIQUE receipt_item_id,PASS,
+receipt_items,자료형/정밀도 receipt_item_id,PASS,오류 0
+receipt_items,NOT NULL receipt_id,PASS,빈값 0; 기본값 생략 허용=없음
+receipt_items,FK receipt_id → receipts,PASS,
+receipt_items,자료형/정밀도 receipt_id,PASS,오류 0
+receipt_items,NOT NULL purchase_order_item_id,PASS,빈값 0; 기본값 생략 허용=없음
+receipt_items,FK purchase_order_item_id → purchase_order_items,PASS,
+receipt_items,자료형/정밀도 purchase_order_item_id,PASS,오류 0
+receipt_items,NOT NULL lot_id,PASS,빈값 0; 기본값 생략 허용=없음
+receipt_items,FK lot_id → lots,PASS,
+receipt_items,자료형/정밀도 lot_id,PASS,오류 0
+receipt_items,NOT NULL received_qty_kg,PASS,빈값 0; 기본값 생략 허용=없음
+receipt_items,자료형/정밀도 received_qty_kg,PASS,오류 0
+receipt_items,UNIQUE movement_id,PASS,
+receipt_items,FK movement_id → stock_movements,PASS,
+receipt_items,자료형/정밀도 movement_id,PASS,오류 0
+lots,컬럼명/순서/개수,PASS,"8475행, 10열"
+lots,UTF-8-SIG BOM,PASS,
+lots,NOT NULL lot_id,PASS,빈값 0; 기본값 생략 허용=없음
+lots,UNIQUE lot_id,PASS,
+lots,자료형/정밀도 lot_id,PASS,오류 0
+lots,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+lots,FK product_id → products,PASS,
+lots,자료형/정밀도 product_id,PASS,오류 0
+lots,NOT NULL lot_number,PASS,빈값 0; 기본값 생략 허용=없음
+lots,문자 길이 lot_number,PASS,
+lots,날짜 자료형 manufactured_on,PASS,
+lots,자정 manufactured_on,PASS,
+lots,NOT NULL expires_on,PASS,빈값 0; 기본값 생략 허용=없음
+lots,날짜 자료형 expires_on,PASS,
+lots,자정 expires_on,PASS,
+lots,NOT NULL quality_status,PASS,빈값 0; 기본값 생략 허용=없음
+lots,문자 길이 quality_status,PASS,
+lots,문자 길이 block_reason,PASS,
+lots,NOT NULL quality_status_changed_at,PASS,빈값 0; 기본값 생략 허용=없음
+lots,날짜 자료형 quality_status_changed_at,PASS,
+lots,NOT NULL created_at,PASS,빈값 8475; 기본값 생략 허용=LOCALTIMESTAMP
+lots,날짜 자료형 created_at,PASS,
+lots,날짜 자료형 updated_at,PASS,
+lots,"복합 UK product_id,lot_number",PASS,
+stock_movements,컬럼명/순서/개수,PASS,"99135행, 6열"
+stock_movements,UTF-8-SIG BOM,PASS,
+stock_movements,NOT NULL movement_id,PASS,빈값 0; 기본값 생략 허용=없음
+stock_movements,UNIQUE movement_id,PASS,
+stock_movements,자료형/정밀도 movement_id,PASS,오류 0
+stock_movements,NOT NULL lot_id,PASS,빈값 0; 기본값 생략 허용=없음
+stock_movements,FK lot_id → lots,PASS,
+stock_movements,자료형/정밀도 lot_id,PASS,오류 0
+stock_movements,NOT NULL quantity_delta_kg,PASS,빈값 0; 기본값 생략 허용=없음
+stock_movements,자료형/정밀도 quantity_delta_kg,PASS,오류 0
+stock_movements,NOT NULL idempotency_key,PASS,빈값 0; 기본값 생략 허용=없음
+stock_movements,UNIQUE idempotency_key,PASS,
+stock_movements,문자 길이 idempotency_key,PASS,
+stock_movements,문자 길이 reason,PASS,
+stock_movements,NOT NULL occurred_at,PASS,빈값 0; 기본값 생략 허용=없음
+stock_movements,날짜 자료형 occurred_at,PASS,
+orders,컬럼명/순서/개수,PASS,"27421행, 8열"
+orders,UTF-8-SIG BOM,PASS,
+orders,NOT NULL order_id,PASS,빈값 0; 기본값 생략 허용=없음
+orders,UNIQUE order_id,PASS,
+orders,자료형/정밀도 order_id,PASS,오류 0
+orders,NOT NULL farm_id,PASS,빈값 0; 기본값 생략 허용=없음
+orders,FK farm_id → farms,PASS,
+orders,자료형/정밀도 farm_id,PASS,오류 0
+orders,날짜 자료형 ordered_at,PASS,
+orders,NOT NULL expected_delivery_date,PASS,빈값 0; 기본값 생략 허용=없음
+orders,날짜 자료형 expected_delivery_date,PASS,
+orders,자정 expected_delivery_date,PASS,
+orders,NOT NULL order_status,PASS,빈값 0; 기본값 생략 허용=없음
+orders,문자 길이 order_status,PASS,
+orders,NOT NULL data_source,PASS,빈값 0; 기본값 생략 허용=없음
+orders,문자 길이 data_source,PASS,
+orders,NOT NULL created_at,PASS,빈값 27421; 기본값 생략 허용=LOCALTIMESTAMP
+orders,날짜 자료형 created_at,PASS,
+orders,날짜 자료형 updated_at,PASS,
+order_items,컬럼명/순서/개수,PASS,"82263행, 4열"
+order_items,UTF-8-SIG BOM,PASS,
+order_items,NOT NULL order_item_id,PASS,빈값 0; 기본값 생략 허용=없음
+order_items,UNIQUE order_item_id,PASS,
+order_items,자료형/정밀도 order_item_id,PASS,오류 0
+order_items,NOT NULL order_id,PASS,빈값 0; 기본값 생략 허용=없음
+order_items,FK order_id → orders,PASS,
+order_items,자료형/정밀도 order_id,PASS,오류 0
+order_items,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+order_items,FK product_id → products,PASS,
+order_items,자료형/정밀도 product_id,PASS,오류 0
+order_items,NOT NULL ordered_qty_kg,PASS,빈값 0; 기본값 생략 허용=없음
+order_items,자료형/정밀도 ordered_qty_kg,PASS,오류 0
+order_items,"복합 UK order_id,product_id",PASS,
+shipments,컬럼명/순서/개수,PASS,"30220행, 5열"
+shipments,UTF-8-SIG BOM,PASS,
+shipments,NOT NULL shipment_id,PASS,빈값 0; 기본값 생략 허용=없음
+shipments,UNIQUE shipment_id,PASS,
+shipments,자료형/정밀도 shipment_id,PASS,오류 0
+shipments,NOT NULL shipment_status,PASS,빈값 0; 기본값 생략 허용=없음
+shipments,문자 길이 shipment_status,PASS,
+shipments,날짜 자료형 shipped_at,PASS,
+shipments,NOT NULL created_at,PASS,빈값 30220; 기본값 생략 허용=LOCALTIMESTAMP
+shipments,날짜 자료형 created_at,PASS,
+shipments,날짜 자료형 updated_at,PASS,
+shipment_items,컬럼명/순서/개수,PASS,"90660행, 6열"
+shipment_items,UTF-8-SIG BOM,PASS,
+shipment_items,NOT NULL shipment_item_id,PASS,빈값 0; 기본값 생략 허용=없음
+shipment_items,UNIQUE shipment_item_id,PASS,
+shipment_items,자료형/정밀도 shipment_item_id,PASS,오류 0
+shipment_items,NOT NULL shipment_id,PASS,빈값 0; 기본값 생략 허용=없음
+shipment_items,FK shipment_id → shipments,PASS,
+shipment_items,자료형/정밀도 shipment_id,PASS,오류 0
+shipment_items,NOT NULL order_item_id,PASS,빈값 0; 기본값 생략 허용=없음
+shipment_items,FK order_item_id → order_items,PASS,
+shipment_items,자료형/정밀도 order_item_id,PASS,오류 0
+shipment_items,NOT NULL lot_id,PASS,빈값 0; 기본값 생략 허용=없음
+shipment_items,FK lot_id → lots,PASS,
+shipment_items,자료형/정밀도 lot_id,PASS,오류 0
+shipment_items,NOT NULL shipped_qty_kg,PASS,빈값 0; 기본값 생략 허용=없음
+shipment_items,자료형/정밀도 shipped_qty_kg,PASS,오류 0
+shipment_items,UNIQUE movement_id,PASS,
+shipment_items,FK movement_id → stock_movements,PASS,
+shipment_items,자료형/정밀도 movement_id,PASS,오류 0
+forecast_configs,컬럼명/순서/개수,PASS,"54행, 7열"
+forecast_configs,UTF-8-SIG BOM,PASS,
+forecast_configs,NOT NULL config_id,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_configs,UNIQUE config_id,PASS,
+forecast_configs,자료형/정밀도 config_id,PASS,오류 0
+forecast_configs,NOT NULL product_id,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_configs,FK product_id → products,PASS,
+forecast_configs,자료형/정밀도 product_id,PASS,오류 0
+forecast_configs,NOT NULL model_code,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_configs,문자 길이 model_code,PASS,
+forecast_configs,NOT NULL horizon_days,PASS,빈값 0; 기본값 생략 허용=7
+forecast_configs,자료형/정밀도 horizon_days,PASS,오류 0
+forecast_configs,NOT NULL is_active,PASS,빈값 0; 기본값 생략 허용=Y
+forecast_configs,문자 길이 is_active,PASS,
+forecast_configs,활성 코드,PASS,
+forecast_configs,NOT NULL created_at,PASS,빈값 54; 기본값 생략 허용=LOCALTIMESTAMP
+forecast_configs,날짜 자료형 created_at,PASS,
+forecast_configs,날짜 자료형 updated_at,PASS,
+forecast_configs,"복합 UK product_id,model_code",PASS,
+forecast_runs,컬럼명/순서/개수,PASS,"0행, 16열"
+forecast_runs,UTF-8-SIG BOM,PASS,
+forecast_runs,NOT NULL run_id,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,UNIQUE run_id,PASS,
+forecast_runs,자료형/정밀도 run_id,PASS,오류 0
+forecast_runs,NOT NULL config_id,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,FK config_id → forecast_configs,PASS,
+forecast_runs,자료형/정밀도 config_id,PASS,오류 0
+forecast_runs,NOT NULL forecast_base_date,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,날짜 자료형 forecast_base_date,PASS,
+forecast_runs,자정 forecast_base_date,PASS,
+forecast_runs,NOT NULL applied_model_version,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,문자 길이 applied_model_version,PASS,
+forecast_runs,NOT NULL applied_horizon_days,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,자료형/정밀도 applied_horizon_days,PASS,오류 0
+forecast_runs,NOT NULL training_from,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,날짜 자료형 training_from,PASS,
+forecast_runs,자정 training_from,PASS,
+forecast_runs,NOT NULL training_to,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,날짜 자료형 training_to,PASS,
+forecast_runs,자정 training_to,PASS,
+forecast_runs,날짜 자료형 evaluation_from,PASS,
+forecast_runs,자정 evaluation_from,PASS,
+forecast_runs,날짜 자료형 evaluation_to,PASS,
+forecast_runs,자정 evaluation_to,PASS,
+forecast_runs,NOT NULL training_data_source,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,문자 길이 training_data_source,PASS,
+forecast_runs,NOT NULL run_status,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,문자 길이 run_status,PASS,
+forecast_runs,자료형/정밀도 evaluation_mae_kg,PASS,오류 0
+forecast_runs,자료형/정밀도 evaluation_rmse_kg,PASS,오류 0
+forecast_runs,NOT NULL started_at,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,날짜 자료형 started_at,PASS,
+forecast_runs,날짜 자료형 completed_at,PASS,
+forecast_runs,NOT NULL error_message,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_runs,문자 길이 error_message,PASS,
+forecast_results,컬럼명/순서/개수,PASS,"0행, 4열"
+forecast_results,UTF-8-SIG BOM,PASS,
+forecast_results,NOT NULL forecast_id,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_results,UNIQUE forecast_id,PASS,
+forecast_results,자료형/정밀도 forecast_id,PASS,오류 0
+forecast_results,NOT NULL run_id,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_results,FK run_id → forecast_runs,PASS,
+forecast_results,자료형/정밀도 run_id,PASS,오류 0
+forecast_results,NOT NULL forecast_date,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_results,날짜 자료형 forecast_date,PASS,
+forecast_results,자정 forecast_date,PASS,
+forecast_results,NOT NULL predicted_demand_kg,PASS,빈값 0; 기본값 생략 허용=없음
+forecast_results,자료형/정밀도 predicted_demand_kg,PASS,오류 0
+forecast_results,"복합 UK run_id,forecast_date",PASS,
+accounts,CHECK role,PASS,
+products,CHECK supply_status,PASS,
+farm_feed_profiles,CHECK data_source,PASS,
+farm_daily_consumptions,CHECK data_source,PASS,
+purchase_orders,CHECK purchase_order_status,PASS,
+receipts,CHECK receipt_status,PASS,
+orders,CHECK order_status,PASS,
+orders,CHECK data_source,PASS,
+shipments,CHECK shipment_status,PASS,
+lots,CHECK quality_status,PASS,
+forecast_configs,CHECK model_code,PASS,
+forecast_runs,CHECK training_data_source,PASS,
+forecast_runs,CHECK run_status,PASS,
+products,CHECK 수량 package_weight_kg,PASS,
+purchase_order_items,CHECK 수량 ordered_qty_kg,PASS,
+receipt_items,CHECK 수량 received_qty_kg,PASS,
+order_items,CHECK 수량 ordered_qty_kg,PASS,
+shipment_items,CHECK 수량 shipped_qty_kg,PASS,
+forecast_configs,CHECK 수량 horizon_days,PASS,
+forecast_runs,CHECK 수량 applied_horizon_days,PASS,
+products,CHECK 수량 safety_stock_kg,PASS,
+farms,CHECK 수량 delivery_lead_days,PASS,
+supplier_products,CHECK 수량 lead_time_days,PASS,
+farm_feed_profiles,CHECK 수량 reported_stock_kg,PASS,
+farm_daily_consumptions,CHECK 수량 consumed_kg,PASS,
+forecast_results,CHECK 수량 predicted_demand_kg,PASS,
+forecast_runs,CHECK 수량 evaluation_mae_kg,PASS,
+forecast_runs,CHECK 수량 evaluation_rmse_kg,PASS,
+전체,CHECK 원장 증감 0 금지,PASS,
+products,CHECK 차단 사유,PASS,
+lots,CHECK 차단 사유,PASS,
+전체,CHECK 역할/사업자,PASS,
+orders,CHECK 확정 시각,PASS,
+purchase_orders,CHECK 확정 시각,PASS,
+receipts,CHECK 확정 시각,PASS,
+shipments,CHECK 확정 시각,PASS,
+businesses,V4 확정 행 수,PASS,3/3
+products,V4 확정 행 수,PASS,27/27
+farms,V4 확정 행 수,PASS,30/30
+suppliers,V4 확정 행 수,PASS,6/6
+supplier_products,V4 확정 행 수,PASS,54/54
+forecast_configs,V4 확정 행 수,PASS,54/54
+전체,사업자별 9상품/10농가/2공급업체,PASS,
+전체,상품코드 9종/단계 3종,PASS,
+전체,업체별 9상품,PASS,
+farm_daily_consumptions,농가/상품 사업자,PASS,
+farm_feed_profiles,농가/상품 사업자,PASS,
+전체,공급업체/상품 사업자,PASS,
+전체,주문 농가/상품 사업자,PASS,
+전체,입고 발주상품/LOT 상품,PASS,
+전체,출고 주문상품/LOT 상품,PASS,
+전체,발주별 공급업체 단일,PASS,
+전체,입고별 공급업체 단일,PASS,
+전체,출고별 주문 단일,PASS,
+전체,확정 상세 원장 필수,PASS,
+전체,상세 원장 LOT,PASS,
+전체,상세 원장 수량,PASS,
+전체,확정 상세 원장 필수,PASS,
+전체,상세 원장 LOT,PASS,
+전체,상세 원장 수량,PASS,
+전체,입출고 원장 중복 없음,PASS,
+전체,초기/조정 사유,PASS,
+전체,가상 조정 없음,PASS,
+전체,발주 초과입고 없음,PASS,
+전체,주문 초과출고 없음,PASS,
+전체,LOT 최종/원장 순서 음수 없음,PASS,
+전체,초기+입고-출고=재고,PASS,
+전체,원장 일자 시간순서,PASS,
+전체,주문/예정/출고 시간순서,PASS,
+전체,발주/예정/입고 시간순서,PASS,
+전체,LOT 입고/출고/만료 시간순서,PASS,
+전체,출고 상품/LOT 상태,PASS,
+전체,사업자별 상품 UK/코드/단계 대응,PASS,
+order_items,원거래 행별 수량 정확 보존,PASS,
+order_items,거래 대응표 누락 없음,PASS,
+purchase_order_items,원거래 행별 수량 정확 보존,PASS,
+purchase_order_items,거래 대응표 누락 없음,PASS,
+receipt_items,원거래 행별 수량 정확 보존,PASS,
+receipt_items,거래 대응표 누락 없음,PASS,
+shipment_items,원거래 행별 수량 정확 보존,PASS,
+shipment_items,거래 대응표 누락 없음,PASS,
+stock_movements,원거래 행별 수량 정확 보존,PASS,
+stock_movements,거래 대응표 누락 없음,PASS,
+order_items,원본 참조/일자 order_id,PASS,
+purchase_order_items,원본 참조/일자 purchase_order_id,PASS,
+purchase_order_items,원본 참조/일자 expected_receipt_date,PASS,
+receipt_items,원본 참조/일자 receipt_id,PASS,
+shipment_items,원본 참조/일자 shipment_id,PASS,
+stock_movements,원본 참조/일자 occurred_at,PASS,
+stock_movements,원본 참조/일자 reason,PASS,
+receipt_items,원본 거래 FK 연결 보존,PASS,
+receipt_items,원본 LOT 연결 보존,PASS,
+shipment_items,원본 거래 FK 연결 보존,PASS,
+shipment_items,원본 LOT 연결 보존,PASS,
+전체,LOT 상품/날짜/유통기한 보존,PASS,
+전체,LOT 사료/사업자 원연결 보존,PASS,
+전체,원 LOT별 기말재고 정확 보존,PASS,
+전체,주문 원거래 미이행량/완료상태 보존,PASS,
+전체,발주 원거래 미이행량/완료상태 보존,PASS,
+businesses,재사용 파일 바이트 보존,PASS,
+accounts,재사용 파일 바이트 보존,PASS,
+farms,재사용 파일 바이트 보존,PASS,
+suppliers,재사용 파일 바이트 보존,PASS,
+forecast_runs,재사용 파일 바이트 보존,PASS,
+forecast_results,재사용 파일 바이트 보존,PASS,
+orders,재사용 파일 바이트 보존,PASS,
+purchase_orders,재사용 파일 바이트 보존,PASS,
+receipts,재사용 파일 바이트 보존,PASS,
+shipments,재사용 파일 바이트 보존,PASS,
+farm_feed_profiles,재사용 파일 바이트 보존,PASS,
+product_substitutes,재사용 파일 바이트 보존,PASS,
+전체,소비량 원행별 정확 합계,PASS,
+전체,소비일 동일/단일 1421일 이동,PASS,
+전체,493020행/270조합/1826일,PASS,
+전체,0두수 단계 직접소비 0,PASS,
+전체,재현 검증 5개 통과,PASS,
+전체,소비량 사업자/기존사료 정확 보존,PASS,
+전체,주문량 사업자/기존사료 정확 보존,PASS,
+전체,발주량 사업자/기존사료 정확 보존,PASS,
+전체,입고량 사업자/기존사료 정확 보존,PASS,
+전체,출고량 사업자/기존사료 정확 보존,PASS,
+전체,미입고량 전체 합계,PASS,
+전체,미출고량 전체 합계,PASS,
+전체,최종재고 전체 합계,PASS,
+전체,초기재고 전체 정확 보존,PASS,
+전체,안전재고 구상품별 합계 보존,PASS,
+전체,포장 중량/공급상태 보존,PASS,
+전체,공급업체 소속/납기 보존,PASS,
+전체,원본/V2/V3/분석/기존 결과/V3 ZIP 보호,PASS,
+businesses,한글/UTF8 대체문자 없음,PASS,
+accounts,한글/UTF8 대체문자 없음,PASS,
+products,한글/UTF8 대체문자 없음,PASS,
+product_substitutes,한글/UTF8 대체문자 없음,PASS,
+farms,한글/UTF8 대체문자 없음,PASS,
+farm_feed_profiles,한글/UTF8 대체문자 없음,PASS,
+farm_daily_consumptions,한글/UTF8 대체문자 없음,PASS,
+suppliers,한글/UTF8 대체문자 없음,PASS,
+supplier_products,한글/UTF8 대체문자 없음,PASS,
+purchase_orders,한글/UTF8 대체문자 없음,PASS,
+purchase_order_items,한글/UTF8 대체문자 없음,PASS,
+receipts,한글/UTF8 대체문자 없음,PASS,
+receipt_items,한글/UTF8 대체문자 없음,PASS,
+lots,한글/UTF8 대체문자 없음,PASS,
+stock_movements,한글/UTF8 대체문자 없음,PASS,
+orders,한글/UTF8 대체문자 없음,PASS,
+order_items,한글/UTF8 대체문자 없음,PASS,
+shipments,한글/UTF8 대체문자 없음,PASS,
+shipment_items,한글/UTF8 대체문자 없음,PASS,
+forecast_configs,한글/UTF8 대체문자 없음,PASS,
+forecast_runs,한글/UTF8 대체문자 없음,PASS,
+forecast_results,한글/UTF8 대체문자 없음,PASS,

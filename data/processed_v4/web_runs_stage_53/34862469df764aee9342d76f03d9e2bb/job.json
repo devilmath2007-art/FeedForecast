@@ -1,0 +1,32 @@
+{
+  "run_id": "34862469df764aee9342d76f03d9e2bb",
+  "state": "FAILED",
+  "operations": [
+    "research_evaluation"
+  ],
+  "scope": {
+    "business_id": null,
+    "product_id": null,
+    "farm_id": null,
+    "forecast_base_date": null,
+    "date_from": null,
+    "date_to": null,
+    "is_partial": true,
+    "research_model": "WRONG_MODEL",
+    "research_origin_date": "2025-11-20"
+  },
+  "data_version": "V4",
+  "created_at": "2026-12-01T16:46:18.674027+09:00",
+  "started_at": "2026-12-01T16:46:18.693563+09:00",
+  "completed_at": "2026-12-01T16:46:20.307455+09:00",
+  "elapsed_seconds": 1.6285967000294477,
+  "error": "선택 모델과 등록 예측 자료가 다릅니다.",
+  "tables": [],
+  "automatic_training": false,
+  "analysis_stage": "55",
+  "research_request": {
+    "dataset_id": "research55_025",
+    "model": "WRONG_MODEL",
+    "origin_date": "2025-11-20"
+  }
+}

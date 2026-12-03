@@ -1,0 +1,7 @@
+﻿purchase_order_item_id,purchase_order_id,supplier_product_id,ordered_qty_kg,expected_receipt_date,remaining_kg,overdue_2026-11-26,overdue_2026-12-03
+2511,2511,10,4000.00,2026-11-22,4000.00,True,True
+2512,2512,18,44000.00,2026-11-24,44000.00,True,True
+2513,2513,2,28000.00,2026-11-21,28000.00,True,True
+2515,2515,13,5000.00,2026-11-22,5000.00,True,True
+2517,2517,6,46000.00,2026-11-26,46000.00,False,True
+2518,2518,9,40000.00,2026-11-24,40000.00,True,True

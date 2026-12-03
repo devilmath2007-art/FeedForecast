@@ -1,0 +1,2 @@
+﻿business_id,farm_id,product_id,order_days,qty_mean_kg,order_total_kg,interval_mean,interval_std,interval_median,interval_min,interval_max,consumption_total_kg,consumption_days,daily_consumption_mean_kg
+1,1,1,3,241.11666666666667,723.35,9.0,0.0,9.0,9.0,9.0,564.63,21,26.887142857142855

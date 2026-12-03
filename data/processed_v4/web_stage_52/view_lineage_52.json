@@ -1,0 +1,83 @@
+{
+  "source_files": {
+    "data/oracle_v4/products.csv": "aab1f71093a5fd900502bb77c4a95b39e6a125685d02709bb8f93d927138e604",
+    "data/oracle_v4/farms.csv": "276f748c2b172502efacd4230dc44953c9e871f0bcbbaad7fc254340b296a7f1",
+    "data/processed_v4/daily_demand_v4.csv": "fd724a6dc474f1991fcca9eda10ddb6b5e67002416ee2878904f633be2c906e6",
+    "data/oracle_v4/orders.csv": "87543c4373429e4ed4be4387648004cac9f00c5108948979b398b38c8cd1be2a",
+    "data/oracle_v4/order_items.csv": "1975b785ca5cc5f6f1a28691fc9ed71c36b57e780bb89abec80ff5a7ed3f819c",
+    "data/oracle_v4/farm_daily_consumptions.csv": "0fcda11a2ff741b6b760cd88539d83a6b706584752aac7b8204cc3cdde3ecbe8",
+    "data/original/farm_monthly_herd.csv": "64dda2156226a618a918f004ab5cdf6f81e6c5953c155562191ee6ad610dc58c",
+    "data/processed_v4/logs/09_herd_order_relationship.txt": "058b723bce222e9a8fa80196f769db6dc4522a84099da46c6caef9b00628b040"
+  },
+  "outputs": [
+    {
+      "id": "monthly",
+      "path": "data/processed_v4/web_stage_52/views/monthly.csv",
+      "rows": 1647,
+      "sha256": "b97cb071deb90a744e438b0edd1050d67253ae33c67618cb911a59eb73bf3a39"
+    },
+    {
+      "id": "yearly",
+      "path": "data/processed_v4/web_stage_52/views/yearly.csv",
+      "rows": 162,
+      "sha256": "993944adff85adadbabb47e96a08f53c8dafa363295a83eb2695b9116c4c9f80"
+    },
+    {
+      "id": "statistics",
+      "path": "data/processed_v4/web_stage_52/views/statistics.csv",
+      "rows": 27,
+      "sha256": "7863a35124c0fe3f8dd72087461b23905c2c3fb87a56f6e381f1b61e579b9f37"
+    },
+    {
+      "id": "moving_average",
+      "path": "data/processed_v4/web_stage_52/views/moving_average.csv",
+      "rows": 49302,
+      "sha256": "c3811c863818d67c95ec663de12a2be85edbc24a86671937a4a642ce32e4f0bc"
+    },
+    {
+      "id": "product_correlation",
+      "path": "data/processed_v4/web_stage_52/views/product_correlation.csv",
+      "rows": 216,
+      "sha256": "fe895e526fa8600834b2a857a8d86fae384ed77a3da879800979c9852ffbe9a5"
+    },
+    {
+      "id": "weekday",
+      "path": "data/processed_v4/web_stage_52/views/weekday.csv",
+      "rows": 189,
+      "sha256": "a8423953788ac1502957524b017d1369af7c973c7966abba1c275d7b6cd87630"
+    },
+    {
+      "id": "herd_monthly",
+      "path": "data/processed_v4/web_stage_52/views/herd_monthly.csv",
+      "rows": 1800,
+      "sha256": "a8f1dec65cef34d08b0915f42d7fd76db62e60f3b4224584e1c44b4dd1953438"
+    },
+    {
+      "id": "herd_mean",
+      "path": "data/processed_v4/web_stage_52/views/herd_mean.csv",
+      "rows": 30,
+      "sha256": "e8663fbaebb5be5f97cd9bab5b01b5104df0dab4397eaedcc18fa42fa5b711ac"
+    },
+    {
+      "id": "farm_statistics",
+      "path": "data/processed_v4/web_stage_52/views/farm_statistics.csv",
+      "rows": 270,
+      "sha256": "ec8769e0ab053bb1b35baa3549783496f8a88e994550c990f9fc9d2ddc4804fa"
+    },
+    {
+      "id": "regression_saved",
+      "path": "data/processed_v4/web_stage_52/views/regression_saved.csv",
+      "rows": 36,
+      "sha256": "5ceda429827a33097b53a8a300612d39713bcd18d05a0e98bf504046c1e895b4"
+    }
+  ],
+  "data_version": "V4",
+  "status": "PASS",
+  "research_main_executed": false,
+  "model_fit": false,
+  "purpose": "월/연/분산/MA14 등 기존 미저장 항목의 조회용 기술통계. 원본·연구 결과 보존.",
+  "source_from": "2021-11-22",
+  "source_to": "2026-11-21",
+  "farm_product_combinations": 270,
+  "source_shift_days": 1421
+}

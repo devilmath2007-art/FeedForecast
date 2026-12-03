@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "two_stage_rf 지표 독립 재계산",
+      "status": "PASS",
+      "detail": "54개 사업자/상품/모형 지표"
+    },
+    {
+      "check": "hybrid 지표 독립 재계산",
+      "status": "PASS",
+      "detail": "27개 사업자/상품/모형 지표"
+    },
+    {
+      "check": "farm_stock_depletion 지표 독립 재계산",
+      "status": "PASS",
+      "detail": "27개 사업자/상품/모형 지표"
+    },
+    {
+      "check": "분류 혼동행렬 독립 재계산",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "분류 Brier 독립 재계산",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "0.5 hard gate/expected 식",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "TWO_STAGE_RF_HARD 농가 합계 독립 대조",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "TWO_STAGE_RF_EXPECTED 농가 합계 독립 대조",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Hybrid 최종식",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Hybrid 농가 합계 독립 대조",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "신규 모델 수 및 기존 RF 재학습 없음",
+      "status": "PASS",
+      "detail": "[27, 27, 27]"
+    },
+    {
+      "check": "two_stage_rf_training_runs_v4.csv 고정 설정",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "hybrid_training_runs_v4.csv 고정 설정",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "기존 파일 SHA-256",
+      "status": "PASS",
+      "detail": "309개 원본/분석/OracleCSV/ZIP 보존"
+    }
+  ],
+  "hybrid_zero_actual_day_correction": {
+    "cases": 566865,
+    "positive_cases": 277357,
+    "mean_all_zero_cases_kg": 0.030558619143508676,
+    "median_kg": 0.0,
+    "p95_kg": 0.1603147962395498,
+    "max_kg": 62.82511544604508,
+    "sum_overlapping_cases_kg": 17322.611640785046
+  },
+  "absolute_stock_depletion": "NOT_IDENTIFIABLE",
+  "model_selection": "NOT_PERFORMED"
+}

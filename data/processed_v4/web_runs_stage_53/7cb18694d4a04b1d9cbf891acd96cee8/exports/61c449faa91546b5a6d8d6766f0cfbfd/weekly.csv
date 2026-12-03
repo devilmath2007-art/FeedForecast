@@ -1,0 +1,2 @@
+﻿business_id,product_id,predicted_weekly_kg,product_code,product_name,feed_type,feeding_stage,model,model_version,model_training_to,forecast_base_date,forecast_from,forecast_to
+1,1,0.0,P001-G,육성기용 볏짚,볏짚,GROWING,TWO_STAGE_RF_HARD,tsrfh_20261120_20261127T150105_ffd792f4,2026-11-20,2026-11-21,2026-11-22,2026-11-28

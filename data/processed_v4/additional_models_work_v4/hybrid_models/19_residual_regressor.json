@@ -1,0 +1,15 @@
+{
+  "signature": "13f041744a085d479c5b43443e7bdb98abd4f78a9b941906b9a9fce473ba14d1",
+  "role": "cycle_residual_regressor",
+  "rows": 99680,
+  "features": 23,
+  "elapsed_seconds": 8.344,
+  "product_id": 19,
+  "business_id": 3,
+  "farms": 10,
+  "n_estimators": 100,
+  "max_depth": 12,
+  "min_samples_leaf": 5,
+  "random_state": 42,
+  "n_jobs": -1
+}

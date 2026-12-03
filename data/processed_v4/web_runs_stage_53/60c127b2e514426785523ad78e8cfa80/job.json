@@ -1,0 +1,197 @@
+{
+  "run_id": "60c127b2e514426785523ad78e8cfa80",
+  "state": "COMPLETED",
+  "operations": [
+    "research_evaluation"
+  ],
+  "scope": {
+    "business_id": null,
+    "product_id": null,
+    "farm_id": null,
+    "forecast_base_date": "2025-11-20",
+    "date_from": null,
+    "date_to": null,
+    "is_partial": true,
+    "research_model": "TWO_STAGE_RF_HARD",
+    "research_origin_date": "2025-11-20"
+  },
+  "data_version": "V4",
+  "created_at": "2026-12-01T16:33:45.993307+09:00",
+  "started_at": "2026-12-01T16:33:46.011308+09:00",
+  "completed_at": "2026-12-01T16:33:54.104241+09:00",
+  "elapsed_seconds": 8.104767500073649,
+  "error": null,
+  "tables": [
+    {
+      "id": "job_60c127b2e514426785523ad78e8cfa80_evaluation_overall",
+      "title": "evaluation_overall",
+      "path": "data/processed_v4/web_runs_stage_53/60c127b2e514426785523ad78e8cfa80/exports/6239f9c2b88e48b3a22a22b9db1c9f58/evaluation_overall.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": null,
+      "numeric_columns": [
+        "MAE",
+        "RMSE",
+        "MAE_7days",
+        "Bias",
+        "WAPE",
+        "evaluation_rows",
+        "origins",
+        "actual_evaluation_case_kg",
+        "predicted_evaluation_case_kg",
+        "actual_unique_target_kg"
+      ],
+      "filter_support": [],
+      "column_terms": {
+        "model": "research-model",
+        "scope": "macro",
+        "MAE": "MAE",
+        "RMSE": "RMSE",
+        "MAE_7days": "weekly-MAE",
+        "Bias": "Bias",
+        "WAPE": "WAPE",
+        "evaluation_rows": "research-condition",
+        "origins": "research-condition",
+        "actual_evaluation_case_kg": "research-condition",
+        "predicted_evaluation_case_kg": "research-condition",
+        "actual_unique_target_kg": "research-condition"
+      },
+      "sha256": "a4c03defa12f8b96eecaffd806dfb5289caaba812bc6d4ef3e743fea75091c20"
+    },
+    {
+      "id": "job_60c127b2e514426785523ad78e8cfa80_evaluation_product",
+      "title": "evaluation_product",
+      "path": "data/processed_v4/web_runs_stage_53/60c127b2e514426785523ad78e8cfa80/exports/6239f9c2b88e48b3a22a22b9db1c9f58/evaluation_product.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": null,
+      "numeric_columns": [
+        "MAE",
+        "RMSE",
+        "MAE_7days",
+        "Bias",
+        "WAPE",
+        "evaluation_rows",
+        "origins",
+        "actual_evaluation_case_kg",
+        "predicted_evaluation_case_kg",
+        "actual_unique_target_kg"
+      ],
+      "filter_support": [
+        "business_id",
+        "product_id"
+      ],
+      "column_terms": {
+        "business_id": "identifier",
+        "product_id": "identifier",
+        "model": "research-model",
+        "MAE": "MAE",
+        "RMSE": "RMSE",
+        "MAE_7days": "weekly-MAE",
+        "Bias": "Bias",
+        "WAPE": "WAPE",
+        "evaluation_rows": "research-condition",
+        "origins": "research-condition",
+        "actual_evaluation_case_kg": "research-condition",
+        "predicted_evaluation_case_kg": "research-condition",
+        "actual_unique_target_kg": "research-condition"
+      },
+      "sha256": "fd0f668f742910ceec96740c7fa6d5a99d19ef1f9569c743788b3f8dac3046da"
+    },
+    {
+      "id": "job_60c127b2e514426785523ad78e8cfa80_evaluation_business",
+      "title": "evaluation_business",
+      "path": "data/processed_v4/web_runs_stage_53/60c127b2e514426785523ad78e8cfa80/exports/6239f9c2b88e48b3a22a22b9db1c9f58/evaluation_business.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": null,
+      "numeric_columns": [
+        "MAE",
+        "RMSE",
+        "MAE_7days",
+        "Bias",
+        "WAPE",
+        "evaluation_rows",
+        "origins",
+        "actual_evaluation_case_kg",
+        "predicted_evaluation_case_kg",
+        "actual_unique_target_kg"
+      ],
+      "filter_support": [
+        "business_id"
+      ],
+      "column_terms": {
+        "business_id": "identifier",
+        "model": "research-model",
+        "scope": "macro",
+        "MAE": "MAE",
+        "RMSE": "RMSE",
+        "MAE_7days": "weekly-MAE",
+        "Bias": "Bias",
+        "WAPE": "WAPE",
+        "evaluation_rows": "research-condition",
+        "origins": "research-condition",
+        "actual_evaluation_case_kg": "research-condition",
+        "predicted_evaluation_case_kg": "research-condition",
+        "actual_unique_target_kg": "research-condition"
+      },
+      "sha256": "81d7bff0b19ce507cf05a537016b18406fa1b6f92ce3c7ff6f630b325e9eb10d"
+    },
+    {
+      "id": "job_60c127b2e514426785523ad78e8cfa80_evaluation_matched",
+      "title": "evaluation_matched",
+      "path": "data/processed_v4/web_runs_stage_53/60c127b2e514426785523ad78e8cfa80/exports/6239f9c2b88e48b3a22a22b9db1c9f58/evaluation_matched.csv",
+      "kind": "csv",
+      "data_version": "V4",
+      "unit": "kg",
+      "date_column": "forecast_date",
+      "numeric_columns": [
+        "horizon_day",
+        "predicted_kg",
+        "actual_kg"
+      ],
+      "filter_support": [
+        "business_id",
+        "product_id"
+      ],
+      "column_terms": {
+        "business_id": "identifier",
+        "product_id": "identifier",
+        "product_name": "research-condition",
+        "model": "research-model",
+        "origin_date": "origin",
+        "forecast_date": "research-condition",
+        "horizon_day": "research-condition",
+        "predicted_kg": "forecast",
+        "error": "research-condition",
+        "absolute_error": "research-condition",
+        "squared_error": "research-condition",
+        "actual_kg": "actuals"
+      },
+      "sha256": "ee16febe84d7174d735362eae292dfc52a5b57bebdf1473f29f033917fe5fb69"
+    }
+  ],
+  "automatic_training": false,
+  "analysis_stage": "55",
+  "research_request": {
+    "dataset_id": "research55_025",
+    "model": "TWO_STAGE_RF_HARD",
+    "origin_date": "2025-11-20"
+  },
+  "data_id": "f29fc0d85396580e9338dff411f72d31c94fca2ca881b0a526d15a0996793f6f",
+  "source_hashes": {
+    "data/processed_v4/two_stage_rf_forecast_results_v4.csv": "c410acfee7ba8efc0413abae6ce1c8ab1a4cfa42ae650c9547e1f65ea2673c41",
+    "data/processed_v4/test_demand_v4.csv": "761a89187e1a90b8cc0d0c90bf4b82308f0b8f7f4796b29b87f8d037a3069435"
+  },
+  "model_version": null,
+  "research_model": "TWO_STAGE_RF_HARD",
+  "forecast_base_date": "2025-11-20",
+  "evaluation_actual_complete_through": "2026-11-21",
+  "analysis_status": "OK",
+  "analysis_warnings": [
+    "기존 저장 예측의 선택 원점 지표 재집계. 모델 재학습·예측·연구 재실행 없음. 직렬화 모델 버전은 이 CSV에 기록되지 않아 미확인."
+  ]
+}
