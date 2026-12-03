@@ -1,0 +1,11 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "checks": 45,
+  "failed": 0,
+  "protected_files": 1817,
+  "complete_asof_reconstruction": false,
+  "final_procurement_policy_confirmed": false,
+  "actual_oracle_access": false,
+  "actual_purchase_created": false,
+  "model_training": false
+}

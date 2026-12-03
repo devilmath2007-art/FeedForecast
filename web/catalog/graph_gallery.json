@@ -1,0 +1,1389 @@
+[
+  {
+    "id": "basic_graph_01",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_01",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_02",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_02",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_03",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_03",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_03.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_04",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_04",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_04.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_05",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_05",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_05.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_06",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_06",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_06.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_07",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_07",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_07.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_08",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_08",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_08.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_09",
+    "title": "상품별 평균 주문 간격과 주문량 · 기존 산점도 / 07_order_interval_quantity_09",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/07_order_interval_quantity_09.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_10",
+    "title": "농가별 사육 두수·성장 단계 · 기존 그림 / 08_farm_herd_analysis_01",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/08_farm_herd_analysis_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_11",
+    "title": "농가별 사육 두수·성장 단계 · 기존 그림 / 08_farm_herd_analysis_02",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/08_farm_herd_analysis_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_12",
+    "title": "사육 두수·주기·주문량 회귀 · 기존 그림 / 09_herd_order_relationship_01",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/09_herd_order_relationship_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_13",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_01",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_14",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_02",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_15",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_03",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_03.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_16",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_04",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_04.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_17",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_05",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_05.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_18",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_06",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_06.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_19",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_07",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_07.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_20",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_08",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_08.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_21",
+    "title": "상품별 일평균 소비량과 주문량 · 기존 산점도 / 10_order_consumption_analysis_09",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/10_order_consumption_analysis_09.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_22",
+    "title": "요일별 주문 패턴 · 기존 그림 / 11_order_pattern_analysis_01",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/11_order_pattern_analysis_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_23",
+    "title": "요일별 주문 패턴 · 기존 그림 / 11_order_pattern_analysis_02",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/11_order_pattern_analysis_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_24",
+    "title": "요일별 주문 패턴 · 기존 그림 / 11_order_pattern_analysis_03",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/11_order_pattern_analysis_03.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_25",
+    "title": "요일별 주문 패턴 · 기존 그림 / 11_order_pattern_analysis_04",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/11_order_pattern_analysis_04.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_26",
+    "title": "저장된 대표 상품의 이동평균 · 기존 그림 / 12_demand_time_series_01",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/12_demand_time_series_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_27",
+    "title": "저장된 대표 상품의 이동평균 · 기존 그림 / 12_demand_time_series_02",
+    "menu_id": "M05",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/12_demand_time_series_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_005",
+    "title": "14_moving_average_forecast_01",
+    "menu_id": "M07",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/14_moving_average_forecast_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_006",
+    "title": "14_moving_average_forecast_02",
+    "menu_id": "M07",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/14_moving_average_forecast_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_007",
+    "title": "14_moving_average_forecast_03",
+    "menu_id": "M07",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/14_moving_average_forecast_03.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_059",
+    "title": "15_random_forest_forecast_01",
+    "menu_id": "M09",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/15_random_forest_forecast_01.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_060",
+    "title": "15_random_forest_forecast_02",
+    "menu_id": "M09",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/15_random_forest_forecast_02.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_061",
+    "title": "15_random_forest_forecast_03",
+    "menu_id": "M09",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/15_random_forest_forecast_03.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_062",
+    "title": "15_random_forest_forecast_04",
+    "menu_id": "M09",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/15_random_forest_forecast_04.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_048",
+    "title": "16_3_classification",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_3_classification.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_049",
+    "title": "16_3_two_stage_comparison",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_3_two_stage_comparison.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_050",
+    "title": "16_4_hybrid_comparison",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_4_hybrid_comparison.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_051",
+    "title": "16_5_additional_daily_mae",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_5_additional_daily_mae.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_052",
+    "title": "16_5_additional_weekly_mae",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_5_additional_weekly_mae.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_122",
+    "title": "16_5_relative_stock_orders",
+    "menu_id": "M14",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_5_relative_stock_orders.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_125",
+    "title": "16_5_threshold_sensitivity",
+    "menu_id": "M14",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_5_threshold_sensitivity.png",
+    "source_run_id": null
+  },
+  {
+    "id": "basic_graph_28",
+    "title": "농가·상품 주문 간격 분포 · 기존 그림 / 16_farm_cycle_01_interval_distribution",
+    "menu_id": "M06",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_farm_cycle_01_interval_distribution.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_008",
+    "title": "16_farm_cycle_02_daily_metrics",
+    "menu_id": "M07",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_farm_cycle_02_daily_metrics.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_009",
+    "title": "16_farm_cycle_03_weekly_metrics",
+    "menu_id": "M07",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_farm_cycle_03_weekly_metrics.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_010",
+    "title": "16_farm_cycle_04_stage_concentrate_forecast",
+    "menu_id": "M07",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/16_farm_cycle_04_stage_concentrate_forecast.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_026",
+    "title": "17_01_overall_MAE",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_01_overall_MAE.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_027",
+    "title": "17_02_overall_RMSE",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_02_overall_RMSE.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_028",
+    "title": "17_03_overall_MAE_7days",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_03_overall_MAE_7days.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_029",
+    "title": "17_04_overall_WAPE",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_04_overall_WAPE.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_030",
+    "title": "17_05_bias",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_05_bias.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_031",
+    "title": "17_06_top_three",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_06_top_three.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_032",
+    "title": "17_07_business",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_07_business.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_033",
+    "title": "17_08_feed_type",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_08_feed_type.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_034",
+    "title": "17_09_growth_stage",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_09_growth_stage.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_035",
+    "title": "17_10_product_heatmap",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_10_product_heatmap.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_036",
+    "title": "17_11_horizon",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_11_horizon.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_037",
+    "title": "17_12_under_over",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_12_under_over.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_038",
+    "title": "17_13_bootstrap_ci",
+    "menu_id": "M11",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_13_bootstrap_ci.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_039",
+    "title": "17_14_development_path",
+    "menu_id": "M08",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/17_14_development_path.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_090",
+    "title": "18_01_total_daily",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_01_total_daily.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_091",
+    "title": "18_02_business_id",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_02_business_id.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_092",
+    "title": "18_03_feed_type",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_03_feed_type.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_093",
+    "title": "18_04_feeding_stage",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_04_feeding_stage.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_094",
+    "title": "18_05_product_weekly",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_05_product_weekly.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_095",
+    "title": "18_06_product_date_heatmap",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_06_product_date_heatmap.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_096",
+    "title": "18_07_farm_probability_quantity",
+    "menu_id": "M12",
+    "kind": "research",
+    "group": "data/processed_v4",
+    "path": "data/processed_v4/figures/18_07_farm_probability_quantity.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_251",
+    "title": "39_1_01_total",
+    "menu_id": "M07",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_01_total.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "business_forecast_png",
+    "title": "사업자별 7일 예상 주문량 · 기존 PNG",
+    "menu_id": "M07",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_02_business.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_079",
+    "title": "39_1_03_date",
+    "menu_id": "M12",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_03_date.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_080",
+    "title": "39_1_04_product_change",
+    "menu_id": "M12",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_04_product_change.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_081",
+    "title": "39_1_05_occurrence_quantity",
+    "menu_id": "M12",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_05_occurrence_quantity.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_082",
+    "title": "39_1_06_historical_errors",
+    "menu_id": "M12",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_06_historical_errors.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_083",
+    "title": "39_1_07_Bias",
+    "menu_id": "M12",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_07_Bias.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_084",
+    "title": "39_1_08_WAPE",
+    "menu_id": "M12",
+    "kind": "archived_run",
+    "group": "data/processed_v4/date_rule_39_1",
+    "path": "data/processed_v4/date_rule_39_1/figures/39_1_08_WAPE.png",
+    "source_run_id": "forecast_20261127T150809_457c7484"
+  },
+  {
+    "id": "research55_207",
+    "title": "18_01_total_daily",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_01_total_daily.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_208",
+    "title": "18_02_business_id",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_02_business_id.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_209",
+    "title": "18_03_feed_type",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_03_feed_type.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_210",
+    "title": "18_04_feeding_stage",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_04_feeding_stage.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_211",
+    "title": "18_05_product_weekly",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_05_product_weekly.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_212",
+    "title": "18_06_product_date_heatmap",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_06_product_date_heatmap.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_213",
+    "title": "18_07_farm_probability_quantity",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141003_14ca1035/figures/18_07_farm_probability_quantity.png",
+    "source_run_id": "forecast_20261127T141003_14ca1035"
+  },
+  {
+    "id": "research55_214",
+    "title": "18_01_total_daily",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_01_total_daily.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_215",
+    "title": "18_02_business_id",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_02_business_id.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_216",
+    "title": "18_03_feed_type",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_03_feed_type.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_217",
+    "title": "18_04_feeding_stage",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_04_feeding_stage.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_218",
+    "title": "18_05_product_weekly",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_05_product_weekly.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_219",
+    "title": "18_06_product_date_heatmap",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_06_product_date_heatmap.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_220",
+    "title": "18_07_farm_probability_quantity",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de",
+    "path": "data/processed_v4/future_demand_runs_v4/tsrfh_20261121_20261127T140107_d8c80dd7/2026-11-21/forecast_20261127T141216_f78d56de/figures/18_07_farm_probability_quantity.png",
+    "source_run_id": "forecast_20261127T141216_f78d56de"
+  },
+  {
+    "id": "research55_252",
+    "title": "40_01_business_current",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_01_business_current.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_253",
+    "title": "40_02_product_current",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_02_product_current.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_254",
+    "title": "40_03_demand_receipts",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_03_demand_receipts.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_255",
+    "title": "40_04_business_projection",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_04_business_projection.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_256",
+    "title": "40_05_product_projection",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_05_product_projection.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_257",
+    "title": "40_06_safety_margin",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_06_safety_margin.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_258",
+    "title": "40_07_shortage_heatmap",
+    "menu_id": "M16",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_07_shortage_heatmap.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_259",
+    "title": "40_08_expiring",
+    "menu_id": "M15",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_08_expiring.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_260",
+    "title": "40_09_scenarios",
+    "menu_id": "M18",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_09_scenarios.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_261",
+    "title": "40_10_recommendation",
+    "menu_id": "M17",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_10_recommendation.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_262",
+    "title": "40_11_recommendation_effect",
+    "menu_id": "M17",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_11_recommendation_effect.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_263",
+    "title": "40_12_order_timing",
+    "menu_id": "M17",
+    "kind": "research",
+    "group": "data/processed_v4/inventory_stage_40",
+    "path": "data/processed_v4/inventory_stage_40/figures/40_12_order_timing.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_221",
+    "title": "40_01_business_current",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_01_business_current.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_222",
+    "title": "40_02_product_current",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_02_product_current.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_223",
+    "title": "40_03_demand_receipts",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_03_demand_receipts.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_224",
+    "title": "40_04_business_projection",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_04_business_projection.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_225",
+    "title": "40_05_product_projection",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_05_product_projection.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_226",
+    "title": "40_06_safety_margin",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_06_safety_margin.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_227",
+    "title": "40_07_shortage_heatmap",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_07_shortage_heatmap.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_228",
+    "title": "40_08_expiring",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_08_expiring.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_229",
+    "title": "40_09_scenarios",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_09_scenarios.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_230",
+    "title": "40_10_recommendation",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_10_recommendation.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_231",
+    "title": "40_11_recommendation_effect",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_11_recommendation_effect.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_232",
+    "title": "40_12_order_timing",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155056_1817e92d/figures/40_12_order_timing.png",
+    "source_run_id": "20261127T155056_1817e92d"
+  },
+  {
+    "id": "research55_233",
+    "title": "40_01_business_current",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_01_business_current.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_234",
+    "title": "40_02_product_current",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_02_product_current.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_235",
+    "title": "40_03_demand_receipts",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_03_demand_receipts.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_236",
+    "title": "40_04_business_projection",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_04_business_projection.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_237",
+    "title": "40_05_product_projection",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_05_product_projection.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_238",
+    "title": "40_06_safety_margin",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_06_safety_margin.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_239",
+    "title": "40_07_shortage_heatmap",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_07_shortage_heatmap.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_240",
+    "title": "40_08_expiring",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_08_expiring.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_241",
+    "title": "40_09_scenarios",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_09_scenarios.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_242",
+    "title": "40_10_recommendation",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_10_recommendation.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_243",
+    "title": "40_11_recommendation_effect",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_11_recommendation_effect.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "research55_244",
+    "title": "40_12_order_timing",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T155815_3736c602/figures/40_12_order_timing.png",
+    "source_run_id": "20261127T155815_3736c602"
+  },
+  {
+    "id": "inventory54_05",
+    "title": "사업자별 현재 장부·가용 재고",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_01_business_current.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_06",
+    "title": "상품별 현재 가용 재고",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_02_product_current.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_10",
+    "title": "BASE 신규 예측·MAX 수요·입고",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_03_demand_receipts.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_11",
+    "title": "BASE 사업자별 예상 순재고",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_04_business_projection.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_12",
+    "title": "BASE 상품별 예상 순재고",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_05_product_projection.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_13",
+    "title": "BASE 안전재고 여유",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_06_safety_margin.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_17",
+    "title": "BASE 이월 미충족 위험",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_07_shortage_heatmap.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_07",
+    "title": "현재 LOT 유통기한 임박",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_08_expiring.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_29",
+    "title": "7개 시나리오 미충족 수요",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_09_scenarios.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_23",
+    "title": "BASE 부분 발주 검토량",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_10_recommendation.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_27",
+    "title": "BASE 가상 권장 입고 전후",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_11_recommendation_effect.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "inventory54_24",
+    "title": "BASE 발주·목표 입고 일정",
+    "menu_id": "M19",
+    "kind": "archived_run",
+    "group": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2",
+    "path": "data/processed_v4/inventory_stage_40/runs/tsrfh_20261120_20261127T150105_ffd792f4/2026-11-21/20261127T160036_1cf964b2/figures/40_12_order_timing.png",
+    "source_run_id": "20261127T160036_1cf964b2"
+  },
+  {
+    "id": "research55_069",
+    "title": "40_4_01_expanding_windows",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_01_expanding_windows.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_103",
+    "title": "40_4_02_MAE",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_02_MAE.png",
+    "source_run_id": null,
+    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_02_MAE.png",
+    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+  },
+  {
+    "id": "research55_104",
+    "title": "40_4_03_RMSE",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_03_RMSE.png",
+    "source_run_id": null,
+    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_03_RMSE.png",
+    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+  },
+  {
+    "id": "research55_105",
+    "title": "40_4_04_MAE_7days",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_04_MAE_7days.png",
+    "source_run_id": null,
+    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_04_MAE_7days.png",
+    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+  },
+  {
+    "id": "research55_106",
+    "title": "40_4_05_Bias",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_05_Bias.png",
+    "source_run_id": null,
+    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_05_Bias.png",
+    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+  },
+  {
+    "id": "research55_107",
+    "title": "40_4_06_WAPE",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/web_visual_stage_60_4/figures/40_4_06_WAPE.png",
+    "source_run_id": null,
+    "original_path": "data/processed_v4/model_stability_40_4/figures/40_4_06_WAPE.png",
+    "correction": "60-4: A=파랑 막대, B=주황 막대. 회색 0 기준선은 범례 제외. 원본 별도 보존."
+  },
+  {
+    "id": "research55_108",
+    "title": "40_4_07_temporal_errors",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_07_temporal_errors.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_109",
+    "title": "40_4_08_business",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_08_business.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_110",
+    "title": "40_4_09_feed_type",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_09_feed_type.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_111",
+    "title": "40_4_10_stage",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_10_stage.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_112",
+    "title": "40_4_11_product_effects",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_11_product_effects.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_113",
+    "title": "40_4_12_classification",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_12_classification.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_114",
+    "title": "40_4_13_conditional_regression",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_13_conditional_regression.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_063",
+    "title": "40_4_14_importance",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_14_importance.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_073",
+    "title": "40_4_15_bootstrap",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_15_bootstrap.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_115",
+    "title": "40_4_16_examples",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_16_examples.png",
+    "source_run_id": null
+  },
+  {
+    "id": "research55_116",
+    "title": "40_4_17_execution",
+    "menu_id": "M13",
+    "kind": "research",
+    "group": "data/processed_v4/model_stability_40_4",
+    "path": "data/processed_v4/model_stability_40_4/figures/40_4_17_execution.png",
+    "source_run_id": null
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "core_csv_count": 22,
+  "unchanged_sha256": true,
+  "scope": "지침의 핵심 CSV 재현성 검증을 위한 전체 변환 1회 재실행. AI 모델 재학습 반복 없음.",
+  "hashes": {
+    "accounts.csv": "b0b72fa99095d067bdfbe674cfdd6c21a91858dfeff84b391ae33715ea648ac9",
+    "businesses.csv": "2f6331b6aee55485a4a7da17c690aa1d02b8c5d854236e3b490dffec55c5c533",
+    "farms.csv": "276f748c2b172502efacd4230dc44953c9e871f0bcbbaad7fc254340b296a7f1",
+    "farm_daily_consumptions.csv": "0fcda11a2ff741b6b760cd88539d83a6b706584752aac7b8204cc3cdde3ecbe8",
+    "farm_feed_profiles.csv": "75e595fc0116a7b0af7f2467f633f29587e41b8a12feba7576c707acd3318d47",
+    "forecast_configs.csv": "7ef87f36a10cec0c943b6184cacee3d2980a008da9b04034c8a084bc907dba40",
+    "forecast_results.csv": "39735a36f0c93d2e7ce76e9768fd1fa71b858323b447015ff6e94980046abd59",
+    "forecast_runs.csv": "26df1bfb53136300655009ad450ddd9e3328ef7b01ac039853b0d82f91d11963",
+    "lots.csv": "63bade5e0cb2c51713db8245450ed90f1fd463e442739bf9ac38a15c50369485",
+    "orders.csv": "87543c4373429e4ed4be4387648004cac9f00c5108948979b398b38c8cd1be2a",
+    "order_items.csv": "1975b785ca5cc5f6f1a28691fc9ed71c36b57e780bb89abec80ff5a7ed3f819c",
+    "products.csv": "aab1f71093a5fd900502bb77c4a95b39e6a125685d02709bb8f93d927138e604",
+    "product_substitutes.csv": "36f28e8dddbbcbd1aadc4e9d375b19bcbc5127afcdaa58d9bf46f6487b7b6ca8",
+    "purchase_orders.csv": "9d363dedfd911b3f13e278d5fde1548f0fa5afaa73c632328d63b2de0f4dc757",
+    "purchase_order_items.csv": "ecc7ca55890403958a205f33fb67ef7966b1cec96228a3b9d88c8c62016518fc",
+    "receipts.csv": "a53073fe21f37cc8240c7922183851f1f7a6a089aa587e0e7dbf7659c7742f6b",
+    "receipt_items.csv": "4bdd7e4ce9d200e2d642395426d0608596434f1d85f6efab386f6a967d2db50f",
+    "shipments.csv": "6951193c0a07a82bc293a15a30f38cb6f2072d8e32380c374c0ee54da69b2fe8",
+    "shipment_items.csv": "1bf9aaa6cbbb44b2fe3e1ea777c257ee1f6306800ad99ca6fc1dae6986d2d26c",
+    "stock_movements.csv": "f750c8af84a2c80e63200e932da45d49bc57f5d4667eaf3e1ee593b1a3bc4649",
+    "suppliers.csv": "4fa2a18524d59e2fddeeb8824fe19b7541c2eee8ced81930ea0c93846348386f",
+    "supplier_products.csv": "d0619a8094296ab66c62c1a3fc8a2e56a567070254fac44db675051f71b5c581"
+  }
+}

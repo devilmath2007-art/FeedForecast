@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": 565,
+  "passed": 565,
+  "failed": 0,
+  "tables": {
+    "businesses": 3,
+    "accounts": 0,
+    "products": 27,
+    "product_substitutes": 0,
+    "farms": 30,
+    "farm_feed_profiles": 0,
+    "farm_daily_consumptions": 493020,
+    "suppliers": 6,
+    "supplier_products": 54,
+    "purchase_orders": 2518,
+    "purchase_order_items": 7554,
+    "receipts": 2816,
+    "receipt_items": 8448,
+    "lots": 8475,
+    "stock_movements": 99135,
+    "orders": 27421,
+    "order_items": 82263,
+    "shipments": 30220,
+    "shipment_items": 90660,
+    "forecast_configs": 54,
+    "forecast_runs": 0,
+    "forecast_results": 0
+  },
+  "protected_files": 129
+}

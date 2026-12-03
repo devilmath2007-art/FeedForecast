@@ -1,0 +1,6 @@
+﻿file,rows,status,method
+farm_daily_consumption.csv,164340,PASS,원본 난수/샘플링/계산 순서 재현; 원본 쓰기 없음
+farm_monthly_herd.csv,1800,PASS,원본 난수/샘플링/계산 순서 재현; 원본 쓰기 없음
+farm_orders.csv,27421,PASS,원본 난수/샘플링/계산 순서 재현; 원본 쓰기 없음
+farms.csv,30,PASS,원본 난수/샘플링/계산 순서 재현; 원본 쓰기 없음
+stage_profiles.csv,3,PASS,원본 난수/샘플링/계산 순서 재현; 원본 쓰기 없음

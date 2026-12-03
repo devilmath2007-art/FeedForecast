@@ -1,0 +1,65 @@
+{
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\User\\.conda\\envs\\condamin\\python.exe",
+  "architecture": "64-bit",
+  "tested_os": "Windows",
+  "direct": [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "joblib"
+  ],
+  "versions": {
+    "joblib": "1.6.0",
+    "cloudpickle": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.8.0",
+    "narwhals": "2.28.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "tzdata": "2026.6",
+    "python-dateutil": "4.0.0",
+    "pydantic": "2.14.3",
+    "typing-inspection": "0.4.5",
+    "typing-extensions": "4.16.0",
+    "pydantic-core": "2.50.4",
+    "annotated-types": "0.8.0",
+    "uvicorn": "0.54.0",
+    "h11": "0.16.0",
+    "click": "8.5.1",
+    "fastapi": "0.163.1",
+    "opentelemetry-api": "1.45.2",
+    "annotated-doc": "0.0.6",
+    "anyio": "4.16.0",
+    "idna": "3.20",
+    "starlette": "1.10.0"
+  },
+  "web_additional_libraries": [],
+  "research_plot_only": {
+    "matplotlib": "3.11.2"
+  },
+  "test_only": {
+    "httpx": "0.28.1",
+    "packaging": "26.3"
+  },
+  "old_runtime_versions_unchanged": true,
+  "launch_entry": "run_api.py",
+  "default_host": "127.0.0.1",
+  "default_port": 8000,
+  "workers": 1,
+  "reload": false,
+  "timezone": "Asia/Seoul",
+  "writable_directory": "data/processed_v4/web_runs_stage_53",
+  "requirements_reference": "data/processed_v4/standalone_stage_43/standalone_requirements_43.txt",
+  "new_computer_verified": false,
+  "new_environment_installed": false,
+  "uvicorn_optional_auto_protocols": {
+    "httptools": "0.9.0",
+    "websockets": "17.4"
+  },
+  "optional_protocol_note": "현재 auto가 httptools/websockets를 선택한다.43단계 requirements 후보에 포함. h11 대체/선택 모듈 생략 새환경은 이번 단계 미검증."
+}

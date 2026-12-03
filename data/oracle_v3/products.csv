@@ -1,0 +1,10 @@
+﻿product_id,business_id,product_code,product_name,livestock_type,feeding_stage,package_weight_kg,safety_stock_kg,supply_status,supply_block_reason,supply_status_changed_at,is_active,created_at,updated_at
+1,1,P001,볏짚,한우,ALL,20.00,1329.16,AVAILABLE,,2021-11-22,Y,,
+2,1,P002,배합사료,한우,ALL,25.00,7199.83,AVAILABLE,,2021-11-22,Y,,
+3,1,P003,옥수수 사일리지,한우,ALL,500.00,21404.97,AVAILABLE,,2021-11-22,Y,,
+4,2,P001,볏짚,한우,ALL,20.00,1291.25,AVAILABLE,,2021-11-22,Y,,
+5,2,P002,배합사료,한우,ALL,25.00,6821.70,AVAILABLE,,2021-11-22,Y,,
+6,2,P003,옥수수 사일리지,한우,ALL,500.00,19953.78,AVAILABLE,,2021-11-22,Y,,
+7,3,P001,볏짚,한우,ALL,20.00,1301.55,AVAILABLE,,2021-11-22,Y,,
+8,3,P002,배합사료,한우,ALL,25.00,8129.77,AVAILABLE,,2021-11-22,Y,,
+9,3,P003,옥수수 사일리지,한우,ALL,500.00,22030.47,AVAILABLE,,2021-11-22,Y,,

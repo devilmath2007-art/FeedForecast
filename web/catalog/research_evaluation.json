@@ -1,0 +1,23 @@
+{
+  "model_sources": {
+    "Historical Mean": "research55_004",
+    "MA7": "research55_004",
+    "MA14": "research55_004",
+    "MA30": "research55_004",
+    "Random Forest": "research55_024",
+    "Farm Cycle A": "research55_002",
+    "Farm Cycle B": "research55_002",
+    "RF-0": "research55_011",
+    "RF-A": "research55_011",
+    "RF-B": "research55_011",
+    "RF-C": "research55_011",
+    "Farm Cycle C": "research55_012",
+    "TWO_STAGE_RF_HARD": "research55_025",
+    "TWO_STAGE_RF_EXPECTED": "research55_025",
+    "HYBRID_FARM_CYCLE_RF": "research55_014",
+    "RELATIVE_STOCK_THRESHOLD_PROXY": "research55_013"
+  },
+  "actual_source": "data/processed_v4/test_demand_v4.csv",
+  "actual_from": "2025-11-21",
+  "actual_complete_through": "2026-11-21"
+}

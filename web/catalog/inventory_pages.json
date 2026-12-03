@@ -1,0 +1,273 @@
+[
+  {
+    "menu_id": "M15",
+    "datasets": [
+      "inventory54_01",
+      "inventory54_02",
+      "inventory54_03",
+      "inventory54_04",
+      "inventory54_08",
+      "inventory54_30",
+      "inventory54_31"
+    ],
+    "documents": [
+      "inventory54_09"
+    ],
+    "graphs": [
+      "inventory54_05",
+      "inventory54_06",
+      "inventory54_07",
+      "inventory54_10",
+      "inventory54_11",
+      "inventory54_12",
+      "inventory54_13"
+    ],
+    "checklist_ids": [
+      "A026",
+      "A027"
+    ],
+    "roles": [
+      "inventory_available",
+      "inventory_expected_receipts",
+      "inventory_lot_balance",
+      "inventory_pending_shipments",
+      "inventory_daily",
+      "inventory_expiry",
+      "inventory_shipping_conversion"
+    ],
+    "purpose": "자료 기준일의 장부·가용·제외 LOT 재고, 미입고·미출고 및7일 예상 재고를 확인합니다.",
+    "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+    "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+    "term_ids": [
+      "LOT",
+      "FEFO",
+      "expiry",
+      "book-stock",
+      "available-stock",
+      "unavailable-stock",
+      "physical-stock",
+      "net-stock",
+      "safety-stock",
+      "shortage",
+      "unmet-demand",
+      "backlog",
+      "receipts",
+      "pending-shipment",
+      "fulfillment",
+      "projection",
+      "risk",
+      "partial",
+      "supplier",
+      "lead-time",
+      "MOQ",
+      "order-multiple",
+      "order-timing",
+      "protection-period",
+      "review-period",
+      "reference-policy",
+      "supply-status",
+      "counterfactual",
+      "assumption",
+      "scenario",
+      "BASE",
+      "MAX",
+      "SUM",
+      "delay"
+    ]
+  },
+  {
+    "menu_id": "M16",
+    "datasets": [
+      "inventory54_14",
+      "inventory54_15",
+      "inventory54_32",
+      "inventory54_33"
+    ],
+    "documents": [
+      "inventory54_16"
+    ],
+    "graphs": [
+      "inventory54_17"
+    ],
+    "checklist_ids": [
+      "A028"
+    ],
+    "roles": [
+      "risk_product",
+      "risk_business",
+      "risk_scenarios"
+    ],
+    "purpose": "안전재고 미달과 실제 수요 미충족을 구분하고 부족일·미충족 수량을 확인합니다.",
+    "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+    "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+    "term_ids": [
+      "LOT",
+      "FEFO",
+      "expiry",
+      "book-stock",
+      "available-stock",
+      "unavailable-stock",
+      "physical-stock",
+      "net-stock",
+      "safety-stock",
+      "shortage",
+      "unmet-demand",
+      "backlog",
+      "receipts",
+      "pending-shipment",
+      "fulfillment",
+      "projection",
+      "risk",
+      "partial",
+      "supplier",
+      "lead-time",
+      "MOQ",
+      "order-multiple",
+      "order-timing",
+      "protection-period",
+      "review-period",
+      "reference-policy",
+      "supply-status",
+      "counterfactual",
+      "assumption",
+      "scenario",
+      "BASE",
+      "MAX",
+      "SUM",
+      "delay"
+    ]
+  },
+  {
+    "menu_id": "M17",
+    "datasets": [
+      "inventory54_18",
+      "inventory54_19",
+      "inventory54_21",
+      "inventory54_22",
+      "inventory54_25",
+      "inventory54_26",
+      "inventory54_34",
+      "inventory54_35"
+    ],
+    "documents": [
+      "inventory54_20"
+    ],
+    "graphs": [
+      "inventory54_23",
+      "inventory54_24",
+      "inventory54_27"
+    ],
+    "checklist_ids": [
+      "A029",
+      "A030"
+    ],
+    "roles": [
+      "purchase_recommendations",
+      "purchase_candidates",
+      "purchase_comparison",
+      "purchase_projection_with_recommendation"
+    ],
+    "purpose": "순수7일 부분 발주 검토량, 공급업체·조달 소요일·검토 시점과 가상 입고 효과를 확인합니다.",
+    "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+    "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+    "term_ids": [
+      "LOT",
+      "FEFO",
+      "expiry",
+      "book-stock",
+      "available-stock",
+      "unavailable-stock",
+      "physical-stock",
+      "net-stock",
+      "safety-stock",
+      "shortage",
+      "unmet-demand",
+      "backlog",
+      "receipts",
+      "pending-shipment",
+      "fulfillment",
+      "projection",
+      "risk",
+      "partial",
+      "supplier",
+      "lead-time",
+      "MOQ",
+      "order-multiple",
+      "order-timing",
+      "protection-period",
+      "review-period",
+      "reference-policy",
+      "supply-status",
+      "counterfactual",
+      "assumption",
+      "scenario",
+      "BASE",
+      "MAX",
+      "SUM",
+      "delay"
+    ]
+  },
+  {
+    "menu_id": "M18",
+    "datasets": [
+      "inventory54_08",
+      "inventory54_28",
+      "inventory54_36",
+      "inventory54_37"
+    ],
+    "documents": [
+      "inventory54_38",
+      "inventory54_39"
+    ],
+    "graphs": [
+      "inventory54_29"
+    ],
+    "checklist_ids": [
+      "A031"
+    ],
+    "roles": [
+      "risk_scenarios",
+      "inventory_daily",
+      "risk_product"
+    ],
+    "purpose": "동일 예측·자료·기준일에서 정상 입고와 입고 미확보 등7개 가정의 차이를 비교합니다.",
+    "interpretation": "현재란 달력 오늘이 아니라 자료 기준일입니다. 안전재고 미달은 반드시 미충족 수요를 뜻하지 않습니다. 공급업체·발주일·소요일은 기존 자료와 달력일 가정입니다.",
+    "limitations": "부분 발주량은 확정 발주량이 아닙니다. 운영 검토주기·신규 상품 발주배수·MOQ와 전체 보호기간 수요가 미확정이므로 최종 발주량은 NULL입니다. FEFO·상태 스냅샷·미래 LOT 가용성·지연 회수는 연구 가정이며 실제 거래를 생성하지 않습니다.",
+    "term_ids": [
+      "LOT",
+      "FEFO",
+      "expiry",
+      "book-stock",
+      "available-stock",
+      "unavailable-stock",
+      "physical-stock",
+      "net-stock",
+      "safety-stock",
+      "shortage",
+      "unmet-demand",
+      "backlog",
+      "receipts",
+      "pending-shipment",
+      "fulfillment",
+      "projection",
+      "risk",
+      "partial",
+      "supplier",
+      "lead-time",
+      "MOQ",
+      "order-multiple",
+      "order-timing",
+      "protection-period",
+      "review-period",
+      "reference-policy",
+      "supply-status",
+      "counterfactual",
+      "assumption",
+      "scenario",
+      "BASE",
+      "MAX",
+      "SUM",
+      "delay"
+    ]
+  }
+]

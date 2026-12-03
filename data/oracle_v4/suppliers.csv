@@ -1,0 +1,7 @@
+﻿supplier_id,business_id,supplier_name,contact_number,address,is_active,created_at,updated_at
+1,1,가상 볏짚 공급업체 1,,,Y,,
+2,1,가상 볏짚 공급업체 2,,,Y,,
+3,2,가상 배합사료 공급업체 1,,,Y,,
+4,2,가상 배합사료 공급업체 2,,,Y,,
+5,3,가상 옥수수 사일리지 공급업체 1,,,Y,,
+6,3,가상 옥수수 사일리지 공급업체 2,,,Y,,

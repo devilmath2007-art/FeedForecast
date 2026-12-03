@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "version": "tsrfh_20261120_20261127T150105_ffd792f4",
+  "archive_directory": "C:\\PythonStudy\\FeedForecast\\data\\processed_v4\\date_rule_39_1\\runs\\tsrfh_20261120_20261127T150105_ffd792f4\\2026-11-21\\forecast_20261127T150809_457c7484",
+  "forecast_base_date": "2026-11-21",
+  "forecast_from": "2026-11-22",
+  "forecast_to": "2026-11-28",
+  "training_from": "2021-11-22",
+  "training_to": "2026-11-20",
+  "total_predicted_kg": 282379.08949029783,
+  "farm_rows": 1890,
+  "product_rows": 189,
+  "weekly_rows": 27,
+  "prediction_seconds": 15.047,
+  "trained_during_prediction": false,
+  "Oracle_mapping_status": "DATE_RULE_COMPATIBLE_NOT_INSERTED",
+  "actual_insert_performed": false
+}

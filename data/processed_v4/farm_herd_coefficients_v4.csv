@@ -1,0 +1,10 @@
+﻿product_code,feeding_stage,coefficient_kg_per_head_day,training_rows,training_from,training_to,fit_intercept,positive,head_information,reference_generator_mean,difference_from_reference
+P001,GROWING,1.6357337796864098,42870,2021-11-22,2025-11-20,False,True,previous completed original month,1.7951,-0.15936622031359016
+P001,EARLY_FATTENING,1.414922584919051,42870,2021-11-22,2025-11-20,False,True,previous completed original month,1.4044,0.010522584919050892
+P001,LATE_FATTENING,1.139948079692249,42870,2021-11-22,2025-11-20,False,True,previous completed original month,1.0061,0.133848079692249
+P002,GROWING,5.249051816785565,42870,2021-11-22,2025-11-20,False,True,previous completed original month,3.9493,1.299751816785565
+P002,EARLY_FATTENING,7.136987404599918,42870,2021-11-22,2025-11-20,False,True,previous completed original month,7.4363,-0.2993125954000817
+P002,LATE_FATTENING,8.980058223703312,42870,2021-11-22,2025-11-20,False,True,previous completed original month,10.2107,-1.2306417762966877
+P003,GROWING,12.997877282504863,42870,2021-11-22,2025-11-20,False,True,previous completed original month,12.9811,0.016777282504863322
+P003,EARLY_FATTENING,13.0910439690552,42870,2021-11-22,2025-11-20,False,True,previous completed original month,13.1334,-0.04235603094480034
+P003,LATE_FATTENING,12.9488551642744,42870,2021-11-22,2025-11-20,False,True,previous completed original month,12.9359,0.012955164274400133

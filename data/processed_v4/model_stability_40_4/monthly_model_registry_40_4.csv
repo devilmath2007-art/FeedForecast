@@ -1,0 +1,4 @@
+﻿month,model_root,version,training_from,training_to,training_seconds,model_count,new_models,reused_previous_stage_models
+2026-08,C:\PythonStudy\FeedForecast\data\validation_models_v4_40_4\2026-08,tsrfh_20260730_20261127T162603_26d34f4d,2021-11-22,2026-07-30,203.5,54,54,0
+2026-09,C:\PythonStudy\FeedForecast\data\validation_models_v4_40_4\2026-09,tsrfh_20260830_20261127T162926_62adfc40,2021-11-22,2026-08-30,207.344,54,54,0
+2026-10,C:\PythonStudy\FeedForecast\data\validation_models_v4_40_4\2026-10,tsrfh_20260929_20261127T163254_d1d6b1e0,2021-11-22,2026-09-29,195.562,54,54,0

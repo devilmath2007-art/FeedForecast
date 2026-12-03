@@ -1,0 +1,4 @@
+﻿business_id,business_number,business_name,contact_number,address,is_active,created_at,updated_at
+1,0000000001,가상 사료 유통업체 1,,,Y,,
+2,0000000002,가상 사료 유통업체 2,,,Y,,
+3,0000000003,가상 사료 유통업체 3,,,Y,,

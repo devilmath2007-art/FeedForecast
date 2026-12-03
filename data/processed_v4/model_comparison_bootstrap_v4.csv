@@ -1,0 +1,10 @@
+﻿new_model,reference_model,metric,scope,difference_new_minus_reference,CI95_low,CI95_high,includes_zero,reused_existing,resamples,block_origins,seed,paired_same_origins_products,source
+TWO_STAGE_RF_HARD,RF-B,MAE,product_macro_equal_weight,-0.21893006405575705,-0.4679248506028295,0.021341289545579196,True,True,1000,7,42,True,additional_models_paired_block_bootstrap_v4.csv
+TWO_STAGE_RF_HARD,RF-B,RMSE,product_macro_equal_weight,-0.787662515923941,-1.118289961049203,-0.44750546137798686,False,False,1000,7,42,True,38 new missing statistic only
+TWO_STAGE_RF_HARD,RF-B,MAE_7days,product_macro_equal_weight,-2.4028720277788973,-3.7817510474043923,-1.086321629245181,False,True,1000,7,42,True,additional_models_paired_block_bootstrap_v4.csv
+HYBRID_FARM_CYCLE_RF,RF-B,MAE,product_macro_equal_weight,0.520728611124973,-1.2385266513672708,2.3203902909496352,True,True,1000,7,42,True,additional_models_paired_block_bootstrap_v4.csv
+HYBRID_FARM_CYCLE_RF,RF-B,RMSE,product_macro_equal_weight,-1.753781302970026,-5.270781107394611,1.9269606784954787,True,False,1000,7,42,True,38 new missing statistic only
+HYBRID_FARM_CYCLE_RF,RF-B,MAE_7days,product_macro_equal_weight,-3.76289029430604,-15.953076717831918,7.994029274227669,True,True,1000,7,42,True,additional_models_paired_block_bootstrap_v4.csv
+HYBRID_FARM_CYCLE_RF,TWO_STAGE_RF_HARD,MAE,product_macro_equal_weight,0.73965867518073,-1.1610140118058927,2.6191794717748698,True,False,1000,7,42,True,38 new missing statistic only
+HYBRID_FARM_CYCLE_RF,TWO_STAGE_RF_HARD,RMSE,product_macro_equal_weight,-0.966118787046085,-4.4256790449123535,2.760123234262017,True,False,1000,7,42,True,38 new missing statistic only
+HYBRID_FARM_CYCLE_RF,TWO_STAGE_RF_HARD,MAE_7days,product_macro_equal_weight,-1.360018266527142,-13.771767724208372,10.866139566940626,True,False,1000,7,42,True,38 new missing statistic only

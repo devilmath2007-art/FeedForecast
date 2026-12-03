@@ -1,0 +1,184 @@
+
+테이블: orders
+데이터 크기: (27421, 8)
+컬럼명: ['order_id', 'farm_id', 'ordered_at', 'expected_delivery_date', 'order_status', 'data_source', 'created_at', 'updated_at']
+
+테이블: order_items
+데이터 크기: (82263, 4)
+컬럼명: ['order_item_id', 'order_id', 'product_id', 'ordered_qty_kg']
+
+테이블: farms
+데이터 크기: (30, 9)
+컬럼명: ['farm_id', 'business_id', 'farm_name', 'contact_number', 'address', 'delivery_lead_days', 'is_active', 'created_at', 'updated_at']
+
+테이블: products
+데이터 크기: (27, 14)
+컬럼명: ['product_id', 'business_id', 'product_code', 'product_name', 'livestock_type', 'feeding_stage', 'package_weight_kg', 'safety_stock_kg', 'supply_status', 'supply_block_reason', 'supply_status_changed_at', 'is_active', 'created_at', 'updated_at']
+
+주문 및 주문 상세 결합 결과
+   order_id  farm_id  ordered_at expected_delivery_date order_status data_source  created_at  updated_at  order_item_id  product_id  ordered_qty_kg
+0         1        2  2021-11-22             2021-11-24    CONFIRMED   SIMULATED         NaN         NaN              1          10           22.03
+1         1        2  2021-11-22             2021-11-24    CONFIRMED   SIMULATED         NaN         NaN              2          11           10.67
+2         1        2  2021-11-22             2021-11-24    CONFIRMED   SIMULATED         NaN         NaN              3          12            9.58
+3         2        2  2021-11-22             2021-11-22    CONFIRMED   SIMULATED         NaN         NaN              4          16          169.74
+4         2        2  2021-11-22             2021-11-22    CONFIRMED   SIMULATED         NaN         NaN              5          17          108.19
+결합 후 데이터 크기: (82263, 11)
+
+농가 정보 결합 결과
+   order_id  farm_id  business_id  product_id  ordered_qty_kg
+0         1        2            2          10           22.03
+1         1        2            2          11           10.67
+2         1        2            2          12            9.58
+3         2        2            2          16          169.74
+4         2        2            2          17          108.19
+결합 후 데이터 크기: (82263, 12)
+
+상품 정보 결합 결과
+   order_id  farm_id  business_id  product_id  product_business_id     product_name  ordered_qty_kg
+0         1        2            2          10                    2          육성기용 볏짚           22.03
+1         1        2            2          11                    2        비육 전기용 볏짚           10.67
+2         1        2            2          12                    2        비육 후기용 볏짚            9.58
+3         2        2            2          16                    2    육성기용 옥수수 사일리지          169.74
+4         2        2            2          17                    2  비육 전기용 옥수수 사일리지          108.19
+결합 전 행 수: 82263
+결합 후 데이터 크기: (82263, 14)
+
+사업자 불일치 건수: 0
+
+주문 상태별 건수
+order_status
+CONFIRMED    82263
+Name: count, dtype: int64
+
+데이터 출처별 건수
+data_source
+SIMULATED    82263
+Name: count, dtype: int64
+
+확정 주문 데이터 크기: (82263, 14)
+전체 확정 주문량: 67,463,598.61 kg
+
+날짜 변환 전 자료형:
+str
+
+날짜 변환 후 자료형:
+datetime64[us]
+
+최초 주문일: 2021-11-22
+최종 주문일: 2026-11-21
+전체 분석 기간: 1826 일
+주문 발생 날짜 수: 1826
+
+날짜 변환 결과
+  ordered_at       date  business_id  product_id  ordered_qty_kg
+0 2021-11-22 2021-11-22            2          10           22.03
+1 2021-11-22 2021-11-22            2          11           10.67
+2 2021-11-22 2021-11-22            2          12            9.58
+3 2021-11-22 2021-11-22            2          16          169.74
+4 2021-11-22 2021-11-22            2          17          108.19
+
+일별 주문량 집계 결과
+        date  business_id  product_id  demand_kg
+0 2021-11-22            1           1      15.05
+1 2021-11-23            1           1      79.55
+2 2021-11-25            1           1     114.05
+3 2021-11-26            1           1     225.06
+4 2021-11-27            1           1     531.07
+5 2021-11-28            1           1     460.52
+6 2021-11-29            1           1      99.95
+7 2021-11-30            1           1     162.49
+8 2021-12-01            1           1     505.58
+9 2021-12-02            1           1     199.60
+
+집계 전 데이터 크기: (82263, 15)
+집계 후 데이터 크기: (38898, 4)
+
+집계 전 주문량: 67,463,598.61 kg
+집계 후 주문량: 67,463,598.61 kg
+수량 차이: 0.00 kg
+
+사업자별, 상품별 주문 발생 일수
+business_id  product_id
+1            1             1324
+             2             1324
+             3             1324
+             4             1392
+             5             1392
+             6             1392
+             7             1704
+             8             1704
+             9             1704
+2            10            1167
+             11            1167
+             12            1167
+             13            1408
+             14            1408
+             15            1408
+             16            1826
+             17            1826
+             18            1826
+3            19            1150
+             20            1150
+             21            1150
+             22            1379
+             23            1379
+             24            1379
+             25            1616
+             26            1616
+             27            1616
+dtype: int64
+
+전체 날짜 생성 결과
+        date  business_id  product_id  demand_kg
+0 2021-11-22            1           1      15.05
+1 2021-11-23            1           1      79.55
+2 2021-11-24            1           1       0.00
+3 2021-11-25            1           1     114.05
+4 2021-11-26            1           1     225.06
+5 2021-11-27            1           1     531.07
+6 2021-11-28            1           1     460.52
+7 2021-11-29            1           1      99.95
+8 2021-11-30            1           1     162.49
+9 2021-12-01            1           1     505.58
+
+추가된 날짜·상품 조합: 10404
+최종 데이터 크기: (49302, 4)
+
+사업자별, 상품별 데이터 일수
+business_id  product_id
+1            1             1826
+             2             1826
+             3             1826
+             4             1826
+             5             1826
+             6             1826
+             7             1826
+             8             1826
+             9             1826
+2            10            1826
+             11            1826
+             12            1826
+             13            1826
+             14            1826
+             15            1826
+             16            1826
+             17            1826
+             18            1826
+3            19            1826
+             20            1826
+             21            1826
+             22            1826
+             23            1826
+             24            1826
+             25            1826
+             26            1826
+             27            1826
+dtype: int64
+
+최종 전체 주문량: 67,463,598.61 kg
+
+AI 학습용 데이터 저장 완료
+저장 위치: C:\PythonStudy\FeedForecast\data\processed_v4\daily_demand_v4.csv
+저장된 데이터 크기: (49302, 4)
+컬럼명: ['date', 'business_id', 'product_id', 'demand_kg']
+저장된 전체 주문량: 67,463,598.61 kg

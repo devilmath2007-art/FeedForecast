@@ -1,0 +1,3 @@
+﻿model,rows,underprediction_cases,overprediction_cases,total_underprediction_kg,total_overprediction_kg,zero_actual_cases,positive_prediction_on_zero_cases,positive_prediction_on_zero_kg
+Farm Cycle B,680400,55763,57772,5535011.232666667,5503917.329,566865,0,0.0
+HYBRID_FARM_CYCLE_RF,680400,53309,337583,3223466.39988398,3249012.452532918,566865,277357,17322.611640785046

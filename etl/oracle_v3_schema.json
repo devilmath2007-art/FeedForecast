@@ -1,0 +1,868 @@
+{
+  "businesses": {
+    "columns": {
+      "business_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "business_number": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true,
+        "unique": true
+      },
+      "business_name": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true
+      },
+      "contact_number": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": false
+      },
+      "address": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": false
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "accounts": {
+    "columns": {
+      "account_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "business_id": {
+        "type": "NUMBER(19)",
+        "nn": false,
+        "fk": "businesses"
+      },
+      "login_id": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true,
+        "unique": true
+      },
+      "password_hash": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": true
+      },
+      "role": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "products": {
+    "columns": {
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "business_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "businesses"
+      },
+      "product_code": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": true
+      },
+      "product_name": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true
+      },
+      "livestock_type": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": true
+      },
+      "feeding_stage": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": true
+      },
+      "package_weight_kg": {
+        "type": "NUMBER(10,2)",
+        "nn": true
+      },
+      "safety_stock_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true,
+        "default": "0"
+      },
+      "supply_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true,
+        "default": "AVAILABLE"
+      },
+      "supply_block_reason": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": false
+      },
+      "supply_status_changed_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    },
+    "unique": [
+      [
+        "business_id",
+        "product_code"
+      ]
+    ]
+  },
+  "product_substitutes": {
+    "columns": {
+      "substitute_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "substitute_product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    },
+    "unique": [
+      [
+        "product_id",
+        "substitute_product_id"
+      ]
+    ]
+  },
+  "farms": {
+    "columns": {
+      "farm_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "business_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "businesses"
+      },
+      "farm_name": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true
+      },
+      "contact_number": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": false
+      },
+      "address": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": false
+      },
+      "delivery_lead_days": {
+        "type": "NUMBER(10)",
+        "nn": true,
+        "default": "0"
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "farm_feed_profiles": {
+    "columns": {
+      "profile_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "farm_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "farms"
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "reported_stock_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      },
+      "reported_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true
+      },
+      "data_source": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      }
+    },
+    "unique": [
+      [
+        "farm_id",
+        "product_id"
+      ]
+    ]
+  },
+  "farm_daily_consumptions": {
+    "columns": {
+      "consumption_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "farm_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "farms"
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "usage_date": {
+        "type": "DATE",
+        "nn": true
+      },
+      "consumed_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      },
+      "data_source": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      }
+    },
+    "unique": [
+      [
+        "farm_id",
+        "product_id",
+        "usage_date"
+      ]
+    ]
+  },
+  "suppliers": {
+    "columns": {
+      "supplier_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "business_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "businesses"
+      },
+      "supplier_name": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true
+      },
+      "contact_number": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": false
+      },
+      "address": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": false
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "supplier_products": {
+    "columns": {
+      "supplier_product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "supplier_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "suppliers"
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "lead_time_days": {
+        "type": "NUMBER(10)",
+        "nn": true
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    },
+    "unique": [
+      [
+        "supplier_id",
+        "product_id"
+      ]
+    ]
+  },
+  "purchase_orders": {
+    "columns": {
+      "purchase_order_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "ordered_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      },
+      "purchase_order_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "purchase_order_items": {
+    "columns": {
+      "purchase_order_item_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "purchase_order_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "purchase_orders"
+      },
+      "supplier_product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "supplier_products"
+      },
+      "ordered_qty_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      },
+      "expected_receipt_date": {
+        "type": "DATE",
+        "nn": true
+      }
+    }
+  },
+  "receipts": {
+    "columns": {
+      "receipt_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "receipt_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "received_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "receipt_items": {
+    "columns": {
+      "receipt_item_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "receipt_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "receipts"
+      },
+      "purchase_order_item_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "purchase_order_items"
+      },
+      "lot_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "lots"
+      },
+      "received_qty_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      },
+      "movement_id": {
+        "type": "NUMBER(19)",
+        "nn": false,
+        "fk": "stock_movements",
+        "unique": true
+      }
+    }
+  },
+  "lots": {
+    "columns": {
+      "lot_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "lot_number": {
+        "type": "VARCHAR2(50 CHAR)",
+        "nn": true
+      },
+      "manufactured_on": {
+        "type": "DATE",
+        "nn": false
+      },
+      "expires_on": {
+        "type": "DATE",
+        "nn": true
+      },
+      "quality_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "block_reason": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": false
+      },
+      "quality_status_changed_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    },
+    "unique": [
+      [
+        "product_id",
+        "lot_number"
+      ]
+    ]
+  },
+  "stock_movements": {
+    "columns": {
+      "movement_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "lot_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "lots"
+      },
+      "quantity_delta_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      },
+      "idempotency_key": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true,
+        "unique": true
+      },
+      "reason": {
+        "type": "VARCHAR2(255 CHAR)",
+        "nn": false
+      },
+      "occurred_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true
+      }
+    }
+  },
+  "orders": {
+    "columns": {
+      "order_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "farm_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "farms"
+      },
+      "ordered_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      },
+      "expected_delivery_date": {
+        "type": "DATE",
+        "nn": true
+      },
+      "order_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "data_source": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "order_items": {
+    "columns": {
+      "order_item_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "order_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "orders"
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "ordered_qty_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      }
+    },
+    "unique": [
+      [
+        "order_id",
+        "product_id"
+      ]
+    ]
+  },
+  "shipments": {
+    "columns": {
+      "shipment_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "shipment_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "shipped_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    }
+  },
+  "shipment_items": {
+    "columns": {
+      "shipment_item_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "shipment_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "shipments"
+      },
+      "order_item_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "order_items"
+      },
+      "lot_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "lots"
+      },
+      "shipped_qty_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      },
+      "movement_id": {
+        "type": "NUMBER(19)",
+        "nn": false,
+        "fk": "stock_movements",
+        "unique": true
+      }
+    }
+  },
+  "forecast_configs": {
+    "columns": {
+      "config_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "product_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "products"
+      },
+      "model_code": {
+        "type": "VARCHAR2(30 CHAR)",
+        "nn": true
+      },
+      "horizon_days": {
+        "type": "NUMBER(10)",
+        "nn": true,
+        "default": "7"
+      },
+      "is_active": {
+        "type": "CHAR(1)",
+        "nn": true,
+        "default": "Y"
+      },
+      "created_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true,
+        "default": "LOCALTIMESTAMP"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      }
+    },
+    "unique": [
+      [
+        "product_id",
+        "model_code"
+      ]
+    ]
+  },
+  "forecast_runs": {
+    "columns": {
+      "run_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "config_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "forecast_configs"
+      },
+      "forecast_base_date": {
+        "type": "DATE",
+        "nn": true
+      },
+      "applied_model_version": {
+        "type": "VARCHAR2(100 CHAR)",
+        "nn": true
+      },
+      "applied_horizon_days": {
+        "type": "NUMBER(10)",
+        "nn": true
+      },
+      "training_from": {
+        "type": "DATE",
+        "nn": true
+      },
+      "training_to": {
+        "type": "DATE",
+        "nn": true
+      },
+      "evaluation_from": {
+        "type": "DATE",
+        "nn": false
+      },
+      "evaluation_to": {
+        "type": "DATE",
+        "nn": false
+      },
+      "training_data_source": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "run_status": {
+        "type": "VARCHAR2(20 CHAR)",
+        "nn": true
+      },
+      "evaluation_mae_kg": {
+        "type": "NUMBER(12,4)",
+        "nn": false
+      },
+      "evaluation_rmse_kg": {
+        "type": "NUMBER(12,4)",
+        "nn": false
+      },
+      "started_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": true
+      },
+      "completed_at": {
+        "type": "TIMESTAMP(6)",
+        "nn": false
+      },
+      "error_message": {
+        "type": "VARCHAR2(1000 CHAR)",
+        "nn": true
+      }
+    }
+  },
+  "forecast_results": {
+    "columns": {
+      "forecast_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "pk": true
+      },
+      "run_id": {
+        "type": "NUMBER(19)",
+        "nn": true,
+        "fk": "forecast_runs"
+      },
+      "forecast_date": {
+        "type": "DATE",
+        "nn": true
+      },
+      "predicted_demand_kg": {
+        "type": "NUMBER(12,2)",
+        "nn": true
+      }
+    },
+    "unique": [
+      [
+        "run_id",
+        "forecast_date"
+      ]
+    ]
+  }
+}

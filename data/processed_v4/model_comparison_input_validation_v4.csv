@@ -1,0 +1,17 @@
+﻿model,source,rows,origins,products,actual_max_difference_kg,status
+Historical Mean,ma_forecast_results_v4.csv,68040,360,27,0.0,PASS
+MA7,ma_forecast_results_v4.csv,68040,360,27,0.0,PASS
+MA14,ma_forecast_results_v4.csv,68040,360,27,0.0,PASS
+MA30,ma_forecast_results_v4.csv,68040,360,27,0.0,PASS
+Random Forest,rf_forecast_results_v4.csv,68040,360,27,0.0,PASS
+Farm Cycle A,farm_cycle_forecast_results_v4.csv,68040,360,27,0.0,PASS
+Farm Cycle B,farm_cycle_forecast_results_v4.csv,68040,360,27,0.0,PASS
+RF-0,extended_rf_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+RF-A,extended_rf_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+RF-B,extended_rf_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+RF-C,extended_rf_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+Farm Cycle C,farm_herd_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+TWO_STAGE_RF_HARD,two_stage_rf_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+TWO_STAGE_RF_EXPECTED,two_stage_rf_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+HYBRID_FARM_CYCLE_RF,hybrid_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS
+RELATIVE_STOCK_THRESHOLD_PROXY,farm_stock_depletion_forecast_results_v4.csv,68040,360,27,1.8189894035458565e-12,PASS

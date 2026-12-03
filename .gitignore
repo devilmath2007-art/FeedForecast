@@ -1,0 +1,37 @@
+# Plan 3: complete research preservation. No size-based exclusions.
+/.feedforecast_runtime/
+/.idea/
+*.iml
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+/.venv/
+/venv/
+.env
+.env.*
+*.tmp
+*.lock
+/*.zip
+/data/*.hwp
+/release_audit/
+/data/processed_v4/launcher_stage_57/copy_launch_state_57.json
+/data/processed_v4/launcher_stage_57/launcher_checks_57.json
+# Preserve current seeds, exclude future private runs only.
+/data/processed_v4/web_runs_stage_53/*
+!/data/processed_v4/web_runs_stage_53/0ae249ddd2cf4cd08d153e85c1ec5c3b/
+!/data/processed_v4/web_runs_stage_53/275afd58646a4b4f91f589b496843d37/
+!/data/processed_v4/web_runs_stage_53/34862469df764aee9342d76f03d9e2bb/
+!/data/processed_v4/web_runs_stage_53/3ed6d5bcc6104eb2a6ae66ea047b7600/
+!/data/processed_v4/web_runs_stage_53/60c127b2e514426785523ad78e8cfa80/
+!/data/processed_v4/web_runs_stage_53/6eeb6260b1644c488f34e36e8a8d5f0b/
+!/data/processed_v4/web_runs_stage_53/737573912aff4d9ab804d31b959db9cd/
+!/data/processed_v4/web_runs_stage_53/7cb18694d4a04b1d9cbf891acd96cee8/
+!/data/processed_v4/web_runs_stage_53/8621ec839e3c4ffc88ecd2d1610a627c/
+!/data/processed_v4/web_runs_stage_53/b5b94d757b374290b79496aa83733dd6/
+!/data/processed_v4/web_runs_stage_53/d1ab4e5ba5f54b90b332d7ce3883be5c/
+# Preserve current seeds, exclude future private runs only.
+/data/processed_v4/modularization_stage_41/exports/*
+# Preserve current seeds, exclude future private runs only.
+/data/approved_versions/*
+# Preserve current seeds, exclude future private runs only.
+/data/model_candidates_v4/*

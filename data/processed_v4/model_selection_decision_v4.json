@@ -1,0 +1,18 @@
+{
+  "stage": 38,
+  "status": "PROPOSAL_PENDING_USER_REVIEW",
+  "primary_operating_candidate": "TWO_STAGE_RF_HARD",
+  "daily_precision_candidate": "TWO_STAGE_RF_HARD",
+  "weekly_shadow_candidate": "HYBRID_FARM_CYCLE_RF",
+  "simple_regression_research_alternative": "RF-B (serialized artifact unavailable)",
+  "no_consumption_fallback": "Farm Cycle A; RF-A after approved artifact preparation",
+  "Oracle_current_codes": [
+    "BASELINE",
+    "RANDOM_FOREST"
+  ],
+  "direct_research_code_registration": false,
+  "operating_settings_changed": false,
+  "deployment_completed": false,
+  "new_training": false,
+  "future_forecasting_performed": false
+}

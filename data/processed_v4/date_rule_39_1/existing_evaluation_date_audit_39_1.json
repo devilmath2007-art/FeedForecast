@@ -1,0 +1,13 @@
+{
+  "training_to": "2025-11-20",
+  "first_origin": "2025-11-20",
+  "last_origin": "2026-11-14",
+  "all_origins": 360,
+  "equal_origins": 1,
+  "strict_origins": 359,
+  "all_rows": 68040,
+  "strict_rows": 67851,
+  "excluded_rows": 189,
+  "existing_model_files": 54,
+  "note": "기존 평가를 엄격 날짜 조건으로 재집계한 결과이며 운영 모델의 마지막 하루 학습 제외 효과가 아님."
+}

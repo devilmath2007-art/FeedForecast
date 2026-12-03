@@ -1,0 +1,9 @@
+﻿item,available,evidence
+전체/성장 단계 두수,True,original/farm_monthly_herd.csv: 1800행; 공개 시점 미상; 이번 재고 예측에는 미사용
+일별 소비,True,493020개 농가/상품/일 관측 모의값; 누계 결측 없음
+주문 날짜/수량,True,CONFIRMED SIMULATED 주문 및 상세
+확정 출고 날짜/수량,True,"90660개 출고 상세, 원 주문/농가/상품 FK 연결"
+실제 농가 수령 날짜,False,"해당 컬럼 없음: 출고일 대용, 1/2일 배송 민감도는 가정"
+초기 농가 보유량,False,기존 자료 없음. 사업자 창고 초기재고를 사용하지 않음
+실제 보고 농가 잔량,False,farm_feed_profiles 0행
+실제 주문 기준 재고,False,관측 없음: 학습 상대값 중앙값은 실제 기준 재고가 아닌 추정치

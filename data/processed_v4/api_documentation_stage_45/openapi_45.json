@@ -1,0 +1,1728 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeedForecast AI Analysis API",
+    "description": "로컬 내부 분석 서비스. V4 모의 데이터와 기존 AnalysisService를 재사용합니다. 단위 kg. 기준일은 최신 완료일이며 학습 종료일보다 뒤입니다. 부분 발주량은 확정 발주가 아닙니다. 사업자 필터는 권한 검증이 아니며 자동 학습·거래 생성·파일 저장을 하지 않습니다.",
+    "version": "v1"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "가벼운 서버 생존 확인",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/status": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "데이터 확보·확정 상태 확인",
+        "operationId": "get_data_status_api_v1_data_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/current": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "현재 운영 모델 메타데이터와 파일 해시 조회",
+        "operationId": "model_current_api_v1_models_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "서버와 별개인 실제 분석 준비 상태",
+        "operationId": "status_api_v1_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/demand": {
+      "post": {
+        "tags": [
+          "Forecast"
+        ],
+        "summary": "기존 HARD 모델의 7일 예상 주문량(kg)",
+        "description": "최신 완료일 기준. training_to < forecast_base_date. 농가 상세는 detail=farm. 자동 학습·저장 없음.",
+        "operationId": "forecast_api_v1_forecast_demand_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/projection": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "LOT·MAX 정책의 예상 재고(kg)",
+        "operationId": "projection_api_v1_inventory_projection_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/risk": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "안전재고 미달과 실제 수요 미충족 구분",
+        "operationId": "risk_api_v1_inventory_risk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/purchase/recommendation": {
+      "post": {
+        "tags": [
+          "Purchase"
+        ],
+        "summary": "부분 발주 검토량과 공급업체 후보",
+        "description": "검토주기·발주단위·MOQ 미확정: PARTIAL, 최종 발주량 null. 실제 거래를 생성하지 않습니다.",
+        "operationId": "purchase_api_v1_purchase_recommendation_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analysis/run": {
+      "post": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "한 번의 예측으로 재고·위험·발주 통합 분석",
+        "operationId": "full_api_v1_analysis_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evaluation/forecast": {
+      "post": {
+        "tags": [
+          "Evaluation"
+        ],
+        "summary": "확정 실제값을 이용한 과거 예측 성능 평가",
+        "description": "동일 키의 7일 전체 자료 필요. WAPE 분모 0은 null. 모델 학습은 호출하지 않습니다.",
+        "operationId": "evaluate_api_v1_evaluation_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "업무 입력/평가 키 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "업무 입력/평가 키 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "사업자/상품 없음",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "사업자/상품 없음",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "날짜/버전 충돌",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "날짜/버전 충돌",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 스키마 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "INVALID_INPUT",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "REQUEST_SCHEMA_INVALID",
+                    "message": "요청 스키마 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "데이터/모델 사용 불가",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "MODEL_UNAVAILABLE",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "데이터/모델 사용 불가",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "내부 오류",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "FAILED",
+                  "operation": "http_request",
+                  "run_id": "실행 식별자",
+                  "data": {},
+                  "error": {
+                    "code": "업무별 오류 코드",
+                    "message": "내부 오류",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "APIResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version",
+            "default": "v1"
+          },
+          "data_version": {
+            "type": "string",
+            "title": "Data Version",
+            "default": "V4"
+          },
+          "data_type": {
+            "type": "string",
+            "title": "Data Type",
+            "default": "SIMULATED"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status",
+          "operation",
+          "run_id",
+          "data"
+        ],
+        "title": "APIResponse",
+        "description": "AnalysisResult 필드를 보존하고 HTTP 전달 정보만 추가한다.",
+        "example": {
+          "api_version": "v1",
+          "data": {
+            "설명": "실제 요청의 계산 결과를 반환합니다. 단위 kg, 미확정 최종량 null."
+          },
+          "data_type": "SIMULATED",
+          "data_version": "V4",
+          "operation": "run_full_analysis",
+          "run_id": "요청별 실행 식별자",
+          "status": "PARTIAL",
+          "warnings": [
+            "검토주기·발주단위·MOQ 미확정"
+          ]
+        }
+      },
+      "ActualRow": {
+        "properties": {
+          "business_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Business Id"
+          },
+          "product_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Product Id"
+          },
+          "farm_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Farm Id"
+          },
+          "origin_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Origin Date"
+          },
+          "forecast_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Forecast Date"
+          },
+          "horizon_day": {
+            "type": "integer",
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Horizon Day"
+          },
+          "actual_kg": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Actual Kg"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "business_id",
+          "product_id",
+          "origin_date",
+          "forecast_date",
+          "horizon_day",
+          "actual_kg"
+        ],
+        "title": "ActualRow"
+      },
+      "AnalysisRequest": {
+        "properties": {
+          "forecast_base_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Base Date",
+            "description": "생략 시 공통 최신 완료일. 학습 종료일보다 뒤여야 합니다."
+          },
+          "horizon_days": {
+            "type": "integer",
+            "const": 7,
+            "title": "Horizon Days",
+            "description": "기존 검증 범위인 7일만 지원합니다.",
+            "default": 7
+          },
+          "business_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Id",
+            "description": "출력 사업자 필터이며 접근 권한 검증이 아닙니다."
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id",
+            "description": "기존 상품 ID. 사업자 소속을 확인합니다."
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "product",
+              "farm"
+            ],
+            "title": "Detail",
+            "description": "기본 상품 단위, 농가 상세는 farm으로 명시합니다.",
+            "default": "product"
+          },
+          "scenarios": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "BASE",
+                "RECEIPT_DELAY_1D",
+                "NO_FUTURE_RECEIPTS",
+                "OVERDUE_RECEIPTS_NEXT_DAY",
+                "OVERDUE_SHIPMENTS_UNSCHEDULED",
+                "SUM_INDEPENDENT",
+                "SUM_EMPIRICAL_DELIVERY"
+              ]
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Scenarios",
+            "description": "기존 공급 시나리오. 발생 확률이 아닙니다."
+          },
+          "reuse_saved_forecast": {
+            "type": "boolean",
+            "title": "Reuse Saved Forecast",
+            "description": "인증된 동일 입력/날짜/운영모델의 39-1 결과만 재사용합니다.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AnalysisRequest",
+        "example": {
+          "detail": "product",
+          "horizon_days": 7,
+          "scenarios": [
+            "BASE"
+          ]
+        }
+      },
+      "EvaluationRequest": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionRow"
+            },
+            "type": "array",
+            "maxItems": 100000,
+            "minItems": 1,
+            "title": "Predictions"
+          },
+          "actuals": {
+            "items": {
+              "$ref": "#/components/schemas/ActualRow"
+            },
+            "type": "array",
+            "maxItems": 100000,
+            "minItems": 1,
+            "title": "Actuals"
+          },
+          "actual_complete_through": {
+            "type": "string",
+            "format": "date",
+            "title": "Actual Complete Through",
+            "description": "실제값 수집이 확정된 마지막 날짜"
+          },
+          "actual_confirmed": {
+            "type": "boolean",
+            "title": "Actual Confirmed",
+            "description": "미확정이면 평가를 거부합니다."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "predictions",
+          "actuals",
+          "actual_complete_through",
+          "actual_confirmed"
+        ],
+        "title": "EvaluationRequest",
+        "example": {
+          "actual_complete_through": "2020-01-08",
+          "actual_confirmed": true,
+          "actuals": [
+            {
+              "actual_kg": 1.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-02",
+              "horizon_day": 1,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            },
+            {
+              "actual_kg": 2.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-03",
+              "horizon_day": 2,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            },
+            {
+              "actual_kg": 3.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-04",
+              "horizon_day": 3,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            },
+            {
+              "actual_kg": 4.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-05",
+              "horizon_day": 4,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            },
+            {
+              "actual_kg": 5.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-06",
+              "horizon_day": 5,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            },
+            {
+              "actual_kg": 6.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-07",
+              "horizon_day": 6,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            },
+            {
+              "actual_kg": 7.0,
+              "business_id": 1,
+              "forecast_date": "2020-01-08",
+              "horizon_day": 7,
+              "origin_date": "2020-01-01",
+              "product_id": 1
+            }
+          ],
+          "predictions": [
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-02",
+              "horizon_day": 1,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 2.0,
+              "product_id": 1
+            },
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-03",
+              "horizon_day": 2,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 3.0,
+              "product_id": 1
+            },
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-04",
+              "horizon_day": 3,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 4.0,
+              "product_id": 1
+            },
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-05",
+              "horizon_day": 4,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 5.0,
+              "product_id": 1
+            },
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-06",
+              "horizon_day": 5,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 6.0,
+              "product_id": 1
+            },
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-07",
+              "horizon_day": 6,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 7.0,
+              "product_id": 1
+            },
+            {
+              "business_id": 1,
+              "forecast_date": "2020-01-08",
+              "horizon_day": 7,
+              "origin_date": "2020-01-01",
+              "predicted_kg": 8.0,
+              "product_id": 1
+            }
+          ]
+        }
+      },
+      "PredictionRow": {
+        "properties": {
+          "business_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Business Id"
+          },
+          "product_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Product Id"
+          },
+          "farm_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Farm Id"
+          },
+          "origin_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Origin Date"
+          },
+          "forecast_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Forecast Date"
+          },
+          "horizon_day": {
+            "type": "integer",
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Horizon Day"
+          },
+          "predicted_kg": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Predicted Kg"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "default": "MODEL"
+          },
+          "order_probability": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Probability"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "business_id",
+          "product_id",
+          "origin_date",
+          "forecast_date",
+          "horizon_day",
+          "predicted_kg"
+        ],
+        "title": "PredictionRow"
+      }
+    }
+  }
+}
