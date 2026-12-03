@@ -1,0 +1,16 @@
+{
+  "signature": "efb2439aeba5ef82a3dbda2f8671bad0c5e147d6e76f1cea8d066cc3f1420a61",
+  "business_id": 2,
+  "product_id": 11,
+  "role": "regressor",
+  "rows": 10891,
+  "features": 21,
+  "elapsed_seconds": 1.531,
+  "sha256": "b0ec81049be6c2878b41073f3d7a84a99d03a692f82d569fd946dfe86da209f4",
+  "file": "b2_p11_regressor.joblib",
+  "n_estimators": 100,
+  "max_depth": 12,
+  "min_samples_leaf": 5,
+  "random_state": 42,
+  "n_jobs": -1
+}
